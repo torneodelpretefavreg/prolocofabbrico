@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://torneodelpretefavreg.github.io/prolocofabbrico/sitemap.xml
