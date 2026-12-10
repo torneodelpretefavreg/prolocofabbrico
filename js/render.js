@@ -297,8 +297,8 @@
       '</label><input id="' + id + '" name="' + id + '" type="' + (opt.type || "text") + '"' + (opt.ac ? ' autocomplete="' + opt.ac + '"' : "") +
       (opt.max ? ' maxlength="' + opt.max + '"' : ' maxlength="120"') + (req ? " required" : "") + "></div>";
   }
-  function choice(name, val, label, checked) {
-    return '<label class="choice"><input type="radio" name="' + name + '" value="' + val + '"' + (checked ? " checked" : "") + ">" + label + "</label>";
+  function choice(name, val, label, checked, req) {
+    return '<label class="choice"><input type="radio" name="' + name + '" value="' + val + '"' + (checked ? " checked" : "") + (req ? " required" : "") + ">" + label + "</label>";
   }
   function check(id, label, req) {
     return '<label class="check" for="' + id + '"><input id="' + id + '" name="' + id + '" type="checkbox"' + (req ? " required" : "") + "><span>" + label + (req ? ' <span class="req" aria-hidden="true">*</span>' : "") + "</span></label>";
@@ -307,29 +307,44 @@
     return '<fieldset class="step reveal"><legend><span>' + n + "</span>" + title + '</legend><div class="grid">' + (note ? '<p class="note">' + note + "</p>" : "") + inner + "</div></fieldset>";
   }
 
+  /* testo del modulo ufficiale "Domanda di adesione alla Pro Loco di Fabbrico APS" (usato anche per la stampa nell'area riservata) */
+  var MODULO = {
+    domanda: "di essere ammessa/o in qualità di socio alla “Pro Loco di Fabbrico APS” con sede in Fabbrico (RE) via Piave nr. 56/b. Mi impegno al rispetto dello Statuto Sociale. Dichiaro di non avere pendenze penali e di avere il pieno godimento dei Diritti Civili.",
+    informativa_titolo: "Informativa ai sensi del Regolamento (UE) 2016/679 del Parlamento europeo e del Consiglio del 27 aprile 2016 – GDPR (General Data Protection Regulation) – Pro Loco di Fabbrico APS.",
+    informativa: [
+      "Titolare del trattamento è la Pro Loco di Fabbrico APS, con sede in via Piave nr. 56/b – Fabbrico (RE), dati di contatto – e-mail: prolocofabbrico@gmail.com",
+      "I dati conferiti saranno trattati nel rispetto del GDPR garantendo la riservatezza e la protezione dei dati raccolti. Il conferimento dei dati è necessario per l’instaurazione o il mantenimento del rapporto associativo e il raggiungimento delle finalità dell’associazione, e i dati conferiti saranno utilizzati esclusivamente per lo svolgimento dell’attività istituzionale, ed in particolare si informa:"],
+    punti: [
+      "che i dati personali raccolti con la domanda di adesione alla Pro Loco verranno trattati per esclusive finalità associative, mediante elaborazione con criteri prefissati e l’acquisizione dei dati personali è presupposto per l’instaurazione e mantenimento del contratto associativo e lo svolgimento dei rapporti cui la acquisizione è finalizzata;",
+      "Il trattamento sarà svolto manualmente (es. compilazione di registri, libri sociali ecc.) e anche mediante strumenti elettronici, e previa adozione delle misure tecniche e organizzative adeguate per garantire un livello di sicurezza adeguato al rischio.",
+      "Il trattamento sarà svolto dal Titolare del Trattamento. I dati raccolti saranno conservati per la durata del rapporto associativo.",
+      "Si informa che l’associato ha il diritto di ottenere senza ritardo la conferma dell’esistenza dei dati personali che lo riguardano, la comunicazione in forma intelligibile dei medesimi e della loro origine. Inoltre, l’associato ha il diritto di accesso ai dati, il diritto di chiederne la rettifica, la cancellazione o la limitazione del trattamento, il diritto di opporsi al trattamento, il diritto di revocare il consenso al trattamento, in qualsiasi momento, il diritto di fare reclami al Garante della Privacy."],
+    assicurazione: "La Pro Loco si riserva la facoltà di assicurare l’associato che presta attività di volontariato per la Pro Loco stessa. I suoi dati saranno comunicati alla compagnia di assicurazione e verranno utilizzati per attivare una polizza assicurativa sugli infortuni a suo nome come da condizioni allegate. Qualora non dia il consenso, la assicurazione non sarà attivata.",
+  };
+
   function signupSlot(C) {
-    var S = C.sito || {};
+    var info = '<details class="infopriv"><summary>Leggi l’informativa privacy del modulo (GDPR)</summary><p><strong>' + t(MODULO.informativa_titolo) + "</strong></p>" +
+      MODULO.informativa.map(function (x) { return "<p>" + t(x) + "</p>"; }).join("") + "<ul>" + MODULO.punti.map(function (x) { return "<li>" + t(x) + "</li>"; }).join("") + "</ul></details>";
     var form = '<form class="form" data-iscrizione novalidate>\n' +
-      step(1, "Tipo di iscrizione", '<div class="choices">' + choice("tipo", "persona", "Persona", true) + choice("tipo", "impresa", "Impresa") + choice("tipo", "associazione", "Associazione") +
-        '</div><div class="choices">' + choice("categoria", "ordinario", "Socio ordinario", true) + choice("categoria", "sostenitore", "Socio sostenitore (quota libera in più)") + "</div>", "Quota annuale: " + t(S.quote_dettaglio)) + "\n" +
-      step(2, "I tuoi dati", field("nome", "Nome", { ac: "given-name" }) + field("cognome", "Cognome", { ac: "family-name" }) + field("nascita_luogo", "Luogo di nascita") +
-        field("nascita_data", "Data di nascita", { type: "date" }) + field("cf", "Codice fiscale", { size: "full", max: 16 })) + "\n" +
-      step(3, "Residenza e contatti", field("indirizzo", "Via e numero civico", { size: "full", ac: "street-address" }) + field("cap", "CAP", { size: "small", ac: "postal-code", max: 5 }) +
-        field("comune", "Comune", { ac: "address-level2" }) + field("provincia", "Provincia", { size: "third", ac: "address-level1", max: 30 }) +
+      step(1, "I tuoi dati", field("nome", "Nome", { ac: "given-name" }) + field("cognome", "Cognome", { ac: "family-name" }) +
+        field("nascita_luogo", "Nata/o a (comune)") + field("nascita_prov", "Prov.", { size: "small", max: 30 }) + field("nascita_data", "Il (data di nascita)", { type: "date", size: "third" }) +
+        field("cf", "Codice fiscale", { size: "full", max: 16 }), "Se sei nata/o all’estero, al posto della provincia scrivi lo Stato.") + "\n" +
+      step(2, "Residenza e contatti", field("comune", "Residente a (comune)", { size: "wide", ac: "address-level2" }) + field("provincia", "Prov.", { size: "small", ac: "address-level1", max: 30 }) +
+        field("indirizzo", "In via (via e numero civico)", { size: "full", ac: "street-address" }) +
         field("telefono", "Telefono", { type: "tel", ac: "tel", max: 30 }) + field("email", "Email", { type: "email", ac: "email" })) + "\n" +
-      step(4, "Solo per i minorenni", field("genitore", "Nome e cognome del genitore o tutore", { size: "full", req: false }) + field("genitore_cf", "Codice fiscale del genitore", { size: "full", req: false, max: 16 }),
-        "I soci minorenni si iscrivono con il consenso di un genitore, che vota in assemblea al loro posto.") + "\n" +
-      step(5, "Pagamento", '<div class="choices">' + choice("pagamento", "contanti", "In contanti alla consegna della tessera", true) + choice("pagamento", "bonifico", "Bonifico: IBAN " + t(S.iban)) + "</div>") + "\n" +
-      step(6, "Consensi", '<div class="checks">' + check("c_statuto", 'Ho letto lo <a href="#trasparenza">statuto</a> e ne condivido le finalità', true) +
-        check("c_privacy", 'Ho letto l’<a href="privacy.html">informativa privacy</a> e acconsento al trattamento dei miei dati', true) +
-        check("c_foto", "Acconsento alla pubblicazione di foto e video degli eventi in cui compaio") +
-        check("c_newsletter", "Voglio ricevere via email le novità della Pro Loco e de La Piazza") +
+      step(3, "Domanda di adesione", '<p class="quote"><strong>Chiedo</strong> ' + t(MODULO.domanda) + "</p>" +
+        '<div class="checks">' + check("c_statuto", 'Confermo la domanda: chiedo di diventare socio, mi impegno a rispettare lo <a href="#trasparenza">Statuto</a> e dichiaro di non avere pendenze penali e di avere il pieno godimento dei diritti civili', true) + "</div>") + "\n" +
+      step(4, "Privacy e assicurazione", info + '<div class="checks">' + check("c_privacy", "Ho letto l’informativa e acconsento al trattamento dei miei dati per le finalità associative", true) + "</div>" +
+        '<p class="quote">' + t(MODULO.assicurazione) + "</p>" +
+        '<div class="choices" role="radiogroup" aria-label="Consenso per l’assicurazione">' + choice("assicurazione", "consento", "Consento", false, true) + choice("assicurazione", "non consento", "Non consento", false, true) + "</div>") + "\n" +
+      step(5, "Se ti fa piacere", '<div class="checks">' + check("c_newsletter", "Voglio ricevere via email le novità della Pro Loco e de La Piazza") +
         check("c_volontario", "Mi piacerebbe dare una mano come volontario agli eventi") + "</div>") + "\n" +
       '<input class="hp" name="sito_web" tabindex="-1" autocomplete="off" aria-hidden="true">\n' +
-      '<div class="submit-row">\n<button class="btn btn-sky" type="submit">Invia la richiesta ' + I.arrow + "</button>\n<span>La domanda viene approvata dal Consiglio Direttivo.</span>\n</div>\n" +
+      '<div class="submit-row">\n<button class="btn btn-sky" type="submit">Invia la domanda ' + I.arrow + "</button>\n<span>La domanda viene approvata dal Consiglio Direttivo. Firmerai il modulo stampato quando ritiri la tessera.</span>\n</div>\n" +
       '<p class="form-notice" role="status" tabindex="-1" hidden></p>\n</form>';
     return '<section class="section signup on-dark" id="tesseramento">\n<div class="wrap">\n<span class="eyebrow reveal">Tesseramento</span>\n<h2 class="reveal d1">Iscriviti alla Pro Loco.</h2>\n' +
-      '<p class="intro reveal d2">Bastano 3 minuti. Compila il modulo e ti contatteremo per consegnarti la tessera. I campi con <span class="req">*</span> sono obbligatori.</p>\n' + form + "\n</div>\n</section>";
+      '<p class="intro reveal d2">È la domanda di adesione ufficiale, da compilare online in 3 minuti: ti contatteremo per la tessera. I campi con <span class="req">*</span> sono obbligatori. ' +
+      'Preferisci la carta? <a href="files/modulo-adesione-pro-loco-fabbrico.pdf" download>Scarica il modulo (PDF)</a>.</p>\n' + form + "\n</div>\n</section>";
   }
 
   function docRow(d, ctx) {
@@ -381,7 +396,7 @@
     function ul(items) { return "<ul>" + items.map(function (i) { return "<li>" + i + "</li>"; }).join("") + "</ul>"; }
     return "<h2>Chi tratta i tuoi dati</h2><p>Titolare del trattamento è la <strong>Pro Loco Fabbrico APS</strong>, " + t(S.sede) + ", C.F. " + t(S.codice_fiscale) + ". Per qualsiasi richiesta: " + mail + ".</p>" +
       "<h2>Quali dati raccogliamo</h2>" + ul([
-        "<strong>Tesseramento:</strong> i dati che inserisci nel modulo online (nome e cognome, luogo e data di nascita, codice fiscale, indirizzo, telefono, email; per i minorenni anche nome e codice fiscale di un genitore o tutore) e le tue scelte sui consensi.",
+        "<strong>Tesseramento:</strong> i dati della domanda di adesione che compili online o su carta (nome e cognome, luogo e data di nascita, codice fiscale, residenza, telefono, email) e le tue scelte sui consensi, compreso quello per l’assicurazione dei volontari.",
         "<strong>Newsletter:</strong> l’indirizzo email che ci lasci per ricevere le novità.",
         "<strong>Contatti:</strong> i dati che ci scrivi quando ci mandi una email.",
         "<strong>Statistiche:</strong> contiamo le visite solo come numeri complessivi per giorno (pagine viste, sito di provenienza come Google o Instagram, telefono o computer). Non usiamo cookie, non salviamo nulla sul tuo dispositivo e non registriamo indirizzi IP o altri dati che ti identifichino.",
@@ -390,9 +405,9 @@
       "<h2>Perché li usiamo e su quale base</h2>" + ul([
         "Gestire la tua iscrizione e il rapporto associativo (convocazioni, quote, tessera): è necessario per l’adesione all’associazione (art. 6.1.b GDPR).",
         "Tenere il libro soci e rispettare gli obblighi di legge e dello statuto, anche contabili e fiscali (art. 6.1.c GDPR).",
-        "Pubblicare foto e video degli eventi in cui compari, inviarti le novità via email, contattarti come volontario: solo se ci dai il consenso, che puoi ritirare quando vuoi (art. 6.1.a GDPR).",
+        "Attivare a tuo nome la polizza infortuni per chi fa volontariato con la Pro Loco, inviarti le novità via email, contattarti come volontario: solo se ci dai il consenso, che puoi ritirare quando vuoi (art. 6.1.a GDPR).",
         "Contare le visite in forma anonima e aggregata, per capire quali pagine sono utili: legittimo interesse dell’associazione (art. 6.1.f GDPR)."]) +
-      "<h2>Chi può vederli</h2><p>I dati sono trattati dai componenti del Consiglio Direttivo e dai volontari incaricati, solo per le finalità indicate. Non li vendiamo e non li cediamo ad altri, salvo quando lo richiede la legge. [INDICARE EVENTUALI ALTRI DESTINATARI, AD ESEMPIO UNPLI PER LA TESSERA]</p>" +
+      "<h2>Chi può vederli</h2><p>I dati sono trattati dai componenti del Consiglio Direttivo e dai volontari incaricati, solo per le finalità indicate. Se acconsenti all’assicurazione, i tuoi dati vengono comunicati alla compagnia di assicurazione per attivare la polizza infortuni. Per il resto non li vendiamo e non li cediamo ad altri, salvo quando lo richiede la legge. [INDICARE EVENTUALI ALTRI DESTINATARI, AD ESEMPIO UNPLI PER LA TESSERA]</p>" +
       "<h2>Per quanto tempo li conserviamo</h2><p>Per tutta la durata dell’iscrizione e, dopo, per il tempo richiesto dagli obblighi di legge. Le richieste di iscrizione non accolte vengono cancellate. L’email della newsletter resta finché non chiedi di toglierla. [DA CONFERMARE CON IL DIRETTIVO]</p>" +
       "<h2>I tuoi diritti</h2><p>Puoi chiedere in ogni momento di vedere, correggere o cancellare i tuoi dati, limitarne l’uso, opporti al trattamento o riceverne una copia (artt. 15-22 GDPR), scrivendo a " + mail +
       ". Se ritieni che i tuoi dati siano trattati in modo non corretto puoi presentare reclamo al Garante per la protezione dei dati personali.</p>";
@@ -463,6 +478,6 @@
   return {
     BASE: BASE, SECTIONS: SECTIONS, PAGES: PAGES, CAT: CAT,
     renderPage: renderPage, renderSlots: renderSlots, hash: hash, mediaIds: mediaIds, placeholders: placeholders,
-    parseStart: parseStart, dataIt: dataIt, esc: t, attr: a, safeUrl: safeUrl, icons: I,
+    parseStart: parseStart, dataIt: dataIt, MODULO: MODULO, esc: t, attr: a, safeUrl: safeUrl, icons: I,
   };
 });

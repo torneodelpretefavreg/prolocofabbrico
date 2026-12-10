@@ -280,6 +280,15 @@ a.sticker:hover { color: var(--ink); }
 .field.full { grid-column: 1 / -1; }
 .field.third { grid-column: span 2; }
 .field.small { grid-column: span 1; }
+.field.wide { grid-column: span 5; }
+.step .quote { grid-column: 1 / -1; margin: 0; padding: 16px 18px; border-radius: 16px; background: var(--mist); color: var(--ink); font-size: 15px; line-height: 1.6; }
+.infopriv { grid-column: 1 / -1; border: 2px solid var(--line); border-radius: 16px; padding: 0 18px; font-size: 14px; color: var(--muted); }
+.infopriv summary { cursor: pointer; padding: 14px 0; font-weight: 700; color: var(--navy); }
+.infopriv[open] summary { border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+.infopriv p, .infopriv li { margin: 0 0 10px; line-height: 1.55; }
+.infopriv ul { padding-left: 18px; margin: 0 0 12px; }
+.signup .intro a { color: var(--white); text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
+.form.checked .choices:has(input:invalid) .choice { border-color: #D64545; background: #FFF6F6; }
 .field label { font-size: 14px; font-weight: 700; }
 .req { color: var(--red); }
 .field input { height: 54px; padding: 0 16px; border: 2px solid var(--line); border-radius: 14px; font: inherit; font-size: 16px; color: var(--ink); background: var(--paper); transition: border-color .2s ease, background .2s ease; width: 100%; }
@@ -428,7 +437,7 @@ a.tool:hover { border-color: var(--sky); transform: translateY(-2px); color: var
   .step { padding: 22px; }
   .step .grid { grid-template-columns: minmax(0, 1fr); }
   .step legend { font-size: 22px; }
-  .field, .field.third, .field.small { grid-column: 1 / -1; }
+  .field, .field.third, .field.small, .field.wide { grid-column: 1 / -1; }
   .join { padding: 30px; }
   .join h3 { font-size: 34px; }
   .hero-art { min-height: 0; padding-top: 56px; }

@@ -145,21 +145,19 @@
     }
     var cf = val(form, "cf").toUpperCase().replace(/\s+/g, "");
     if (!/^[A-Z0-9]{11,16}$/.test(cf)) { notice(msg, "Il codice fiscale non sembra corretto: 16 caratteri, senza spazi.", false); form.elements.cf.focus(); return; }
+    if (!radio(form, "assicurazione")) { notice(msg, "Scegli se consenti o no l’assicurazione per i volontari.", false); form.querySelector('[name="assicurazione"]').focus(); return; }
     var data = {
-      tipo: radio(form, "tipo"), categoria: radio(form, "categoria"), nome: val(form, "nome"), cognome: val(form, "cognome"),
-      nascita_luogo: val(form, "nascita_luogo"), nascita_data: val(form, "nascita_data"), cf: cf,
-      indirizzo: val(form, "indirizzo"), cap: val(form, "cap"), comune: val(form, "comune"), provincia: val(form, "provincia"),
-      telefono: val(form, "telefono"), email: val(form, "email").toLowerCase(), genitore: val(form, "genitore"),
-      genitore_cf: val(form, "genitore_cf").toUpperCase().replace(/\s+/g, ""), pagamento: radio(form, "pagamento"),
-      c_statuto: flag(form, "c_statuto"), c_privacy: flag(form, "c_privacy"), c_foto: flag(form, "c_foto"),
-      c_newsletter: flag(form, "c_newsletter"), c_volontario: flag(form, "c_volontario"), stato: "nuova",
+      nome: val(form, "nome"), cognome: val(form, "cognome"), nascita_luogo: val(form, "nascita_luogo"), nascita_prov: val(form, "nascita_prov").toUpperCase(),
+      nascita_data: val(form, "nascita_data"), cf: cf, comune: val(form, "comune"), provincia: val(form, "provincia").toUpperCase(), indirizzo: val(form, "indirizzo"),
+      telefono: val(form, "telefono"), email: val(form, "email").toLowerCase(), c_statuto: flag(form, "c_statuto"), c_privacy: flag(form, "c_privacy"),
+      assicurazione: radio(form, "assicurazione"), c_newsletter: flag(form, "c_newsletter"), c_volontario: flag(form, "c_volontario"), stato: "nuova",
     };
     var button = form.querySelector('button[type="submit"]');
     button.disabled = true;
     createDoc("sito_iscrizioni", data).then(function () {
       if (data.c_newsletter) createDoc("sito_newsletter", { email: data.email, fonte: "tesseramento" }).catch(function () {});
       form.reset(); formDirty = false; form.classList.remove("checked");
-      notice(msg, "Richiesta inviata, grazie " + data.nome + "! Ti contatteremo per la tessera e la quota.", true);
+      notice(msg, "Domanda inviata, grazie " + data.nome + "! Ti contatteremo per la tessera e la quota.", true);
     }).catch(function () {
       notice(msg, "Non sono riuscito a inviare la richiesta. Riprova tra poco oppure scrivi a info@prolocofabbrico.it.", false);
     }).then(function () { button.disabled = false; });

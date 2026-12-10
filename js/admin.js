@@ -513,7 +513,7 @@
     }).catch(function (e) { $("#il").innerHTML = '<p class="box">Richieste non leggibili (' + esc(e.code || e.message) + ").</p>"; });
     $$("[data-st]", v).forEach(function (b) { b.addEventListener("click", function () { $$("[data-st]", v).forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); drawSignups(b.getAttribute("data-st")); }); });
     $("#iscsv").addEventListener("click", function () {
-      var cols = ["stato", "ts", "cognome", "nome", "tipo", "categoria", "nascita_luogo", "nascita_data", "cf", "indirizzo", "cap", "comune", "provincia", "telefono", "email", "genitore", "genitore_cf", "pagamento", "c_foto", "c_newsletter", "c_volontario"];
+      var cols = ["stato", "ts", "cognome", "nome", "nascita_luogo", "nascita_prov", "nascita_data", "cf", "comune", "provincia", "indirizzo", "cap", "telefono", "email", "assicurazione", "c_newsletter", "c_volontario", "tipo", "categoria", "genitore", "genitore_cf", "pagamento", "c_foto"];
       download("iscrizioni-pro-loco.csv", csv([cols].concat(signups.map(function (x) { return cols.map(function (c) { return c === "ts" ? fmtTs(x.ts) : typeof x[c] === "boolean" ? (x[c] ? "sì" : "no") : x[c]; }); }))));
     });
   }
@@ -522,12 +522,12 @@
     $("#il").innerHTML = list.length ? '<div class="rows">' + list.map(function (x) {
       return '<details class="row-card"><summary><span class="who"><strong>' + esc(x.cognome + " " + x.nome) + "</strong><small>" + esc([fmtTs(x.ts), x.tipo, x.categoria].filter(Boolean).join(" · ")) + "</small></span>" +
         '<span class="pill st-' + esc(x.stato) + '">' + esc((STATI.filter(function (s) { return s[0] === x.stato; })[0] || [0, x.stato])[1]) + "</span></summary>" +
-        '<dl class="kv">' + [["Nato/a a", (x.nascita_luogo || "") + (x.nascita_data ? ", " + PLF.dataIt(x.nascita_data) : "")], ["Codice fiscale", x.cf], ["Indirizzo", [x.indirizzo, x.cap, x.comune, x.provincia ? "(" + x.provincia + ")" : ""].join(" ")],
-          ["Telefono", x.telefono], ["Email", x.email], ["Genitore", x.genitore ? x.genitore + " · " + x.genitore_cf : ""], ["Pagamento", x.pagamento],
-          ["Consensi", ["statuto e privacy", x.c_foto ? "foto" : "", x.c_newsletter ? "newsletter" : "", x.c_volontario ? "volontario" : ""].filter(Boolean).join(", ")]]
+        '<dl class="kv">' + [["Nato/a a", nascita(x)], ["Codice fiscale", x.cf], ["Residenza", residenza(x)],
+          ["Telefono", x.telefono], ["Email", x.email], ["Assicurazione", x.assicurazione], ["Genitore", x.genitore ? x.genitore + " · " + x.genitore_cf : ""], ["Pagamento", x.pagamento],
+          ["Consensi", ["domanda e privacy", x.c_foto ? "foto" : "", x.c_newsletter ? "newsletter" : "", x.c_volontario ? "volontario" : ""].filter(Boolean).join(", ")]]
           .filter(function (r) { return String(r[1] || "").trim(); }).map(function (r) { return "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("") + "</dl>" +
         '<div class="row-actions"><label>Stato <select data-set="' + x.id + '">' + STATI.map(function (s) { return '<option value="' + s[0] + '"' + (s[0] === x.stato ? " selected" : "") + ">" + s[1] + "</option>"; }).join("") + "</select></label>" +
-        '<button class="btn btn-outline" type="button" data-print="' + x.id + '">Stampa scheda</button>' +
+        '<button class="btn btn-outline" type="button" data-print="' + x.id + '">Stampa il modulo</button>' +
         '<a class="btn btn-outline" href="mailto:' + attr(x.email) + '?subject=Tesseramento%20Pro%20Loco%20Fabbrico">Scrivi</a>' +
         '<button class="link-btn danger" type="button" data-rm="' + x.id + '">Elimina</button></div></details>';
     }).join("") + "</div>" : '<p class="box">Nessuna richiesta' + (st === "tutte" ? " per ora." : " in questo stato.") + "</p>";
@@ -545,17 +545,43 @@
     }); });
     $$("[data-print]").forEach(function (b) { b.addEventListener("click", function () { printSignup(signups.filter(function (x) { return x.id === b.getAttribute("data-print"); })[0]); }); });
   }
+  function nascita(x) {
+    return [x.nascita_luogo, x.nascita_prov ? "(" + x.nascita_prov + ")" : ""].filter(Boolean).join(" ") + (x.nascita_data ? ", " + PLF.dataIt(x.nascita_data) : "");
+  }
+  function residenza(x) {
+    return [x.indirizzo, [x.cap, x.comune, x.provincia ? "(" + x.provincia + ")" : ""].filter(Boolean).join(" ")].filter(Boolean).join(", ");
+  }
+  /* il modulo ufficiale "Domanda di adesione" compilato con i dati inviati dal sito, pronto da stampare e firmare */
   function printSignup(x) {
     var w = window.open("", "_blank");
     if (!w) { toast("Il browser ha bloccato la finestra di stampa.", true); return; }
-    var rows = [["Tipo", x.tipo + " · socio " + x.categoria], ["Cognome e nome", x.cognome + " " + x.nome], ["Nato/a a", x.nascita_luogo], ["Data di nascita", PLF.dataIt(x.nascita_data)],
-      ["Codice fiscale", x.cf], ["Residenza", [x.indirizzo, [x.cap, x.comune].filter(Boolean).join(" "), x.provincia ? "(" + x.provincia + ")" : ""].filter(Boolean).join(", ")], ["Telefono", x.telefono], ["Email", x.email],
-      ["Genitore o tutore", x.genitore ? x.genitore + " · C.F. " + x.genitore_cf : "—"], ["Pagamento", x.pagamento],
-      ["Statuto e privacy", "accettati"], ["Foto e video", x.c_foto ? "sì" : "no"], ["Newsletter", x.c_newsletter ? "sì" : "no"], ["Volontario", x.c_volontario ? "sì" : "no"], ["Richiesta del", fmtTs(x.ts)]];
-    w.document.write('<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Richiesta di tesseramento – ' + esc(x.cognome + " " + x.nome) + '</title><style>body{font:14px/1.5 system-ui,sans-serif;margin:40px;color:#0A1F3D}h1{font-size:22px;margin:0 0 4px}p{margin:0 0 24px;color:#3F5470}table{border-collapse:collapse;width:100%}td{border-bottom:1px solid #CFE3F4;padding:8px 6px;vertical-align:top}td:first-child{width:34%;color:#3F5470}.sign{margin-top:56px;display:flex;justify-content:space-between}.sign div{width:42%;border-top:1px solid #0A1F3D;padding-top:6px;color:#3F5470}</style></head><body>' +
-      "<h1>Pro Loco Fabbrico APS – Richiesta di tesseramento</h1><p>Scheda compilata online dal sito. Il modulo ufficiale verrà generato appena caricato il modello.</p><table>" +
-      rows.map(function (r) { return "<tr><td>" + esc(r[0]) + "</td><td>" + esc(r[1]) + "</td></tr>"; }).join("") +
-      '</table><div class="sign"><div>Data</div><div>Firma</div></div><script>window.print()<\/script></body></html>');
+    var M = PLF.MODULO, logo = new URL("img/logo-proloco-fabbrico.png", location.href).href;
+    var day = x.ts && x.ts.toDate ? x.ts.toDate().toLocaleDateString("it-IT", { timeZone: "Europe/Rome" }) : "";
+    function v(s, min) { return '<span class="v" style="min-width:' + (min || 120) + 'px">' + esc(s || "") + "</span>"; }
+    function box(on) { return '<span class="box">' + (on ? "X" : "") + "</span>"; }
+    var extra = [x.c_newsletter ? "newsletter: sì" : "", x.c_volontario ? "disponibile come volontario" : "", x.genitore ? "genitore: " + x.genitore + " " + (x.genitore_cf || "") : ""].filter(Boolean).join(" · ");
+    w.document.write('<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Domanda di adesione – ' + esc(x.cognome + " " + x.nome) + "</title><style>" +
+      "@page{size:A4;margin:14mm 16mm}*{box-sizing:border-box}body{font:11.5px/1.45 Arial,Helvetica,sans-serif;color:#000;margin:0 auto;max-width:180mm}" +
+      ".head{display:flex;gap:16px;align-items:center}.head img{width:92px;height:auto}.head div{font-size:11px;line-height:1.35}.head b{color:#1F5FA8;font-size:12px}" +
+      "h1{text-align:center;font-size:18px;margin:16px 0 14px}.f{font-weight:700;line-height:2.2;margin:0}.v{display:inline-block;border-bottom:1px solid #000;padding:0 4px;font-weight:400;font-family:'Courier New',monospace;font-size:12.5px;line-height:1.4}" +
+      ".c{text-align:center;font-weight:700;letter-spacing:.35em;margin:10px 0}.b{font-weight:700;margin:0 0 12px}.row{display:flex;justify-content:space-between;align-items:flex-end;font-weight:700;margin:14px 0 18px}" +
+      ".line{display:inline-block;width:240px;border-bottom:1px solid #000}.legal{font-size:9.6px;line-height:1.4}.legal p{margin:0 0 6px}.box{display:inline-block;width:13px;height:13px;border:1px solid #000;text-align:center;line-height:12px;font-weight:700;margin-right:4px;vertical-align:-2px}" +
+      ".sig{margin:12px 0 0;font-size:11px}.note{margin-top:16px;font-size:9.5px;color:#555;border-top:1px solid #bbb;padding-top:6px}</style></head><body>" +
+      '<div class="head"><img src="' + logo + '" alt=""><div><b>Pro Loco di Fabbrico APS</b><br>Via Piave n°56/b<br>42042 Fabbrico (RE)<br>prolocofabbrico@gmail.com<br>PEC: info@pec.prolocofabbrico.it<br>Telefono: 370 3518540<br>Codice fiscale: 91178240353</div></div>' +
+      "<h1>Domanda di adesione alla Pro Loco di Fabbrico APS</h1>" +
+      '<p class="f">Io sottoscritta/o ' + v(x.nome + " " + x.cognome, 230) + " nata/o a " + v(x.nascita_luogo, 150) + " ( " + v(x.nascita_prov, 28) + " ) il " + v(x.nascita_data ? PLF.dataIt(x.nascita_data) : "", 90) + "</p>" +
+      '<p class="f">residente a ' + v(x.comune, 150) + " ( " + v(x.provincia, 28) + " ) in via " + v([x.indirizzo, x.cap].filter(Boolean).join(" – "), 300) + "</p>" +
+      '<p class="f">codice fiscale: ' + v(x.cf, 170) + ", telefono: " + v(x.telefono, 110) + ", e-mail: " + v(x.email, 170) + "</p>" +
+      '<p class="c">c h i e d o</p><p class="b">' + esc(M.domanda) + "</p>" +
+      '<div class="row"><span>Fabbrico lì, ' + v(day, 110) + '</span><span>Firma <span class="line"></span></span></div>' +
+      '<div class="legal"><p><b>' + esc(M.informativa_titolo) + "</b> " + esc(M.informativa[0]) + "</p><p>" + esc(M.informativa[1]) + "</p>" +
+      M.punti.map(function (p) { return "<p>* " + esc(p) + "</p>"; }).join("") + "<p>* " + esc(M.assicurazione) + "</p></div>" +
+      '<p class="sig">' + box(x.assicurazione === "consento") + " consento &nbsp; " + box(x.assicurazione === "non consento") + ' non consento &nbsp; <b>firma</b> <span class="line"></span></p>' +
+      '<p class="sig" style="margin-top:22px">Per la Pro Loco: il Presidente Pro Loco <b>firma</b> <span class="line"></span></p>' +
+      '<p class="sig">Per presa visione e accettazione: il Socio <b>firma</b> <span class="line"></span></p>' +
+      '<p class="sig"><b>Fabbrico lì,</b> <span class="line" style="width:160px"></span></p>' +
+      '<p class="note">Domanda inviata online dal sito il ' + esc(fmtTs(x.ts)) + (extra ? " · " + esc(extra) : "") + ".</p>" +
+      '<script>var i=document.images[0],d=0;function p(){if(!d){d=1;window.print()}}if(i.complete)p();else{i.onload=p;i.onerror=p;setTimeout(p,2500)}<\/script></body></html>');
     w.document.close();
   }
 
