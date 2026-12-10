@@ -585,3 +585,84 @@ a.tool:hover { border-color: var(--sky); transform: translateY(-2px); color: var
 }
 .admin-page .footer-top, .admin-page .footer-info { display: none; }
 .admin-page .site-footer { padding-top: 40px; }
+
+/* ---------- Ritocchi per il telefono ---------- */
+@media (max-width: 640px) {
+  .section { padding: 64px 0; }
+  .section.tight { padding-top: 0; }
+  .wrap { padding: 0 20px; }
+  .section-head { margin-bottom: 28px; gap: 16px; }
+  .section-head p { font-size: 16px; }
+  .stats { margin-bottom: 64px; }
+  .stat strong { font-size: clamp(36px, 11vw, 48px); }
+  .hero { padding-top: 116px; }
+  .hero .lead { margin: 20px 0 26px; }
+  .hero-art { padding-top: 48px; }
+  .arch { width: min(64%, 230px); padding: 22% 10% 10%; }
+  .sticker { padding: 10px 14px; border-radius: 16px; }
+  .sticker strong { font-size: 18px; }
+  .marquee span { padding: 12px 0; }
+  .marquee span::after { width: 12px; height: 12px; margin: 0 20px; }
+  .event { padding: 24px; gap: 8px; }
+  .event h3 { font-size: 26px; }
+  .event.big h3 { font-size: 34px; }
+  .event.big p { max-width: none; font-size: 16px; }
+  .ticket-main, .ticket-stub { padding: 28px 24px; }
+  .ticket-stub .big-num { font-size: 84px; }
+  .posts { gap: 12px; }
+  .post { padding: 22px; min-height: 0; }
+  .post h3 { font-size: 22px; }
+  .piazza { padding: 28px 22px; gap: 28px; border-radius: 28px; }
+  .paper-mock { max-width: 190px; padding: 16px; gap: 8px; }
+  .paper-mock .mast { font-size: 28px; }
+  .piazza .masthead { font-size: 56px; margin: 6px 0 4px; }
+  .piazza .copy > p { font-size: 17px; }
+  .piazza .row .btn, .join .btn, .next-info .actions .btn, .ticket .actions .btn { width: 100%; justify-content: center; }
+  .about { gap: 40px; }
+  .about h2 { margin: 10px 0 18px; }
+  .join h3 { font-size: 30px; }
+  .signup { border-radius: 28px; }
+  .signup .wrap { padding: 0 14px; }
+  .form { margin-top: 32px; gap: 14px; }
+  .step legend { font-size: 20px; gap: 10px; margin-bottom: 14px; }
+  .step legend span { width: 34px; height: 34px; font-size: 16px; }
+  .choice { min-height: 52px; padding: 0 14px; }
+  .submit-row .btn { width: 100%; justify-content: center; }
+  .docs { gap: 28px; }
+  .doc { flex-wrap: wrap; gap: 12px; padding: 16px; }
+  .doc > span:nth-child(2) { flex: 1 1 calc(100% - 60px); }
+  .doc .kind { margin-left: 58px; }
+  .site-footer { margin-top: 64px; }
+  .site-footer h2 { font-size: clamp(34px, 10vw, 44px); }
+  .mail { font-size: clamp(20px, 6.4vw, 28px); overflow-wrap: anywhere; }
+  .footer-top { gap: 36px; }
+  .footer-info { margin-top: 36px; }
+  .wordmark { margin: 40px 0 16px; }
+  .page-hero { padding: 128px 0 56px; border-radius: 0 0 32px 32px; }
+  .page-hero p { font-size: 17px; }
+  .content { padding: 48px 20px 0; }
+  .year h2 { font-size: 44px; }
+  .prize { padding: 14px 16px; }
+  .docs h2, .about h2 { overflow-wrap: anywhere; }
+  .content h2.title { font-size: 30px; }
+}
+@media (max-width: 480px) {
+  .nl-row { flex-direction: column; }
+  .nl-row input[type="email"] { flex: none; width: 100%; }
+  .nl-row .btn { width: 100%; justify-content: center; }
+}
+@media (max-width: 360px) {
+  .brand-text span { display: none; }
+  .brand-text strong { font-size: 16px; }
+  .countdown { gap: 6px; }
+  .countdown > div { padding: 10px 4px; border-radius: 14px; }
+  .countdown small { font-size: 10px; letter-spacing: .04em; }
+  .stats { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .stat { padding: 16px; }
+  .stat strong { font-size: 34px; }
+  .docs h2 { font-size: 28px; }
+}
+
+/* area riservata: intestazione non fissa, avvisi leggibili sul telefono */
+.admin-page .site-header { position: relative; }
+#toast { width: max-content; max-width: calc(100vw - 32px); text-align: center; }

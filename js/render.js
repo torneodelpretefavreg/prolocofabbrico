@@ -148,7 +148,7 @@
       '<input id="nl-email" name="email" type="email" autocomplete="email" placeholder="la-tua@email.it" required>' +
       '<input class="hp" name="sito_web" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<button class="btn btn-sky" type="submit">Iscriviti</button></div>\n' +
-      '<label class="nl-check"><input type="checkbox" name="ok" required> Accetto l’<a href="privacy.html">informativa privacy</a></label>\n' +
+      '<label class="nl-check"><input type="checkbox" name="ok" required><span>Accetto l’<a href="privacy.html">informativa privacy</a></span></label>\n' +
       '<p class="nl-msg" role="status"></p>\n</form>\n</div>\n' +
       '<div class="footer-social reveal d1">\n<span class="footer-label">Seguici</span>\n<div class="social-grid">\n' + cards + "\n</div>\n</div>\n</div>\n" +
       '<div class="footer-info reveal">\n<div>' + I.pin + "<span><small>Sede</small>" + t(S.sede) + "</span></div>\n" +

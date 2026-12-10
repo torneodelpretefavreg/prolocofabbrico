@@ -520,9 +520,9 @@
   function drawSignups(st) {
     var list = signups.filter(function (x) { return st === "tutte" || x.stato === st; });
     $("#il").innerHTML = list.length ? '<div class="rows">' + list.map(function (x) {
-      return '<details class="row-card"><summary><span class="who"><strong>' + esc(x.cognome + " " + x.nome) + "</strong><small>" + esc(fmtTs(x.ts)) + " · " + esc(x.tipo) + " · " + esc(x.categoria) + "</small></span>" +
+      return '<details class="row-card"><summary><span class="who"><strong>' + esc(x.cognome + " " + x.nome) + "</strong><small>" + esc([fmtTs(x.ts), x.tipo, x.categoria].filter(Boolean).join(" · ")) + "</small></span>" +
         '<span class="pill st-' + esc(x.stato) + '">' + esc((STATI.filter(function (s) { return s[0] === x.stato; })[0] || [0, x.stato])[1]) + "</span></summary>" +
-        '<dl class="kv">' + [["Nato/a a", x.nascita_luogo + (x.nascita_data ? ", " + PLF.dataIt(x.nascita_data) : "")], ["Codice fiscale", x.cf], ["Indirizzo", [x.indirizzo, x.cap, x.comune, x.provincia ? "(" + x.provincia + ")" : ""].join(" ")],
+        '<dl class="kv">' + [["Nato/a a", (x.nascita_luogo || "") + (x.nascita_data ? ", " + PLF.dataIt(x.nascita_data) : "")], ["Codice fiscale", x.cf], ["Indirizzo", [x.indirizzo, x.cap, x.comune, x.provincia ? "(" + x.provincia + ")" : ""].join(" ")],
           ["Telefono", x.telefono], ["Email", x.email], ["Genitore", x.genitore ? x.genitore + " · " + x.genitore_cf : ""], ["Pagamento", x.pagamento],
           ["Consensi", ["statuto e privacy", x.c_foto ? "foto" : "", x.c_newsletter ? "newsletter" : "", x.c_volontario ? "volontario" : ""].filter(Boolean).join(", ")]]
           .filter(function (r) { return String(r[1] || "").trim(); }).map(function (r) { return "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("") + "</dl>" +
@@ -549,7 +549,7 @@
     var w = window.open("", "_blank");
     if (!w) { toast("Il browser ha bloccato la finestra di stampa.", true); return; }
     var rows = [["Tipo", x.tipo + " · socio " + x.categoria], ["Cognome e nome", x.cognome + " " + x.nome], ["Nato/a a", x.nascita_luogo], ["Data di nascita", PLF.dataIt(x.nascita_data)],
-      ["Codice fiscale", x.cf], ["Residenza", x.indirizzo + ", " + x.cap + " " + x.comune + " (" + x.provincia + ")"], ["Telefono", x.telefono], ["Email", x.email],
+      ["Codice fiscale", x.cf], ["Residenza", [x.indirizzo, [x.cap, x.comune].filter(Boolean).join(" "), x.provincia ? "(" + x.provincia + ")" : ""].filter(Boolean).join(", ")], ["Telefono", x.telefono], ["Email", x.email],
       ["Genitore o tutore", x.genitore ? x.genitore + " · C.F. " + x.genitore_cf : "—"], ["Pagamento", x.pagamento],
       ["Statuto e privacy", "accettati"], ["Foto e video", x.c_foto ? "sì" : "no"], ["Newsletter", x.c_newsletter ? "sì" : "no"], ["Volontario", x.c_volontario ? "sì" : "no"], ["Richiesta del", fmtTs(x.ts)]];
     w.document.write('<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Richiesta di tesseramento – ' + esc(x.cognome + " " + x.nome) + '</title><style>body{font:14px/1.5 system-ui,sans-serif;margin:40px;color:#0A1F3D}h1{font-size:22px;margin:0 0 4px}p{margin:0 0 24px;color:#3F5470}table{border-collapse:collapse;width:100%}td{border-bottom:1px solid #CFE3F4;padding:8px 6px;vertical-align:top}td:first-child{width:34%;color:#3F5470}.sign{margin-top:56px;display:flex;justify-content:space-between}.sign div{width:42%;border-top:1px solid #0A1F3D;padding-top:6px;color:#3F5470}</style></head><body>' +
