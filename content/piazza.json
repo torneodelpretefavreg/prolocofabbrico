@@ -1,11 +1,11 @@
 {
-  "link": "https://torneodelpretefavreg.github.io/lapiazza/",
   "testo": "Le storie, lo sport, la musica e gli appuntamenti di Fabbrico, raccontati da chi ci vive. Sfoglia i numeri anche online.",
+  "prossima_uscita": "15 gennaio 2027",
   "sezioni": [
     "Vita di paese",
     "Sport",
     "Musica",
     "Storia"
   ],
-  "prossima_uscita": "15 gennaio 2027"
+  "link": "https://torneodelpretefavreg.github.io/lapiazza/"
 }

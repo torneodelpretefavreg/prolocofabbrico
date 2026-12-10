@@ -1,13 +1,4 @@
 {
-  "consiglieri": [
-    "Federico Galaverni",
-    "Matteo Cottafava",
-    "Alessandro Corbetta",
-    "Gianluca Scardovelli",
-    "Michele Ghidetti",
-    "Angelo Alberti",
-    "Pierluigi Zaniboni"
-  ],
   "cariche": [
     {
       "ruolo": "Presidente",
@@ -25,5 +16,14 @@
       "ruolo": "Segretaria",
       "nome": "Maria Grazia Folloni"
     }
+  ],
+  "consiglieri": [
+    "Federico Galaverni",
+    "Matteo Cottafava",
+    "Alessandro Corbetta",
+    "Gianluca Scardovelli",
+    "Michele Ghidetti",
+    "Angelo Alberti",
+    "Pierluigi Zaniboni"
   ]
 }
