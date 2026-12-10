@@ -11,6 +11,9 @@ Sito statico della Pro Loco Fabbrico APS: HTML e CSS, senza WordPress e senza da
 | `lotteria.html` | Lotteria di Idea Verde: edizione 2027, numeri estratti, premi dell'ultima edizione |
 | `privacy.html` | informativa privacy (bozza da far approvare al direttivo) |
 | `404.html` | pagina mostrata quando un indirizzo non esiste |
+| `css/style.css` | tutta la grafica del sito (colori, caratteri, impaginazione) |
+| `js/main.js` | menu sul telefono, animazioni, filtri dell'archivio, avviso del modulo |
+| `fonts/` | caratteri Montserrat, DM Sans e Gelasio (licenza OFL, caricati dal sito stesso) |
 | `img/logo-proloco-fabbrico.png` | logo ufficiale (sfondo trasparente) |
 | `sitemap.xml`, `robots.txt` | aiutano Google a trovare le pagine |
 | `.nojekyll` | dice a GitHub Pages di pubblicare i file così come sono |
@@ -25,9 +28,9 @@ Quando si passa al dominio, cambiare anche l'indirizzo `https://torneodelpretefa
 
 ## Aggiungere un articolo
 
-In `archivio.html` copia un blocco `<article>…</article>` nella sezione dell'anno giusto (in cima, così resta in ordine dal più recente), cambia data, categoria, titolo, testo e link.
-Le categorie usate dai filtri sono: Avvisi ai soci, Trasparenza, Eventi, Notizie.
-In `index.html` aggiorna anche la sezione "Ultimi articoli" (id `notizie`), che mostra solo i 3 più recenti.
+In `archivio.html` copia un blocco `<a class="post" …>…</a>` in cima alla sezione dell'anno giusto, così resta in ordine dal più recente, e cambia data, categoria, titolo, testo e link.
+L'attributo `data-cat` decide il filtro: `soci`, `trasparenza`, `eventi` oppure `notizie`. Aggiorna anche il numero tra parentesi sul pulsante del filtro.
+In `index.html` aggiorna la sezione "Ultimi articoli" (id `notizie`), che mostra solo i 3 più recenti.
 
 ## Ancora da completare
 
@@ -35,7 +38,7 @@ Cerca nei file le parentesi quadre `[` `]`:
 
 - codice fiscale, telefono, orari della sede
 - quote associative, IBAN
-- prezzo dei biglietti e data dell'estrazione della lotteria
+- data di inizio vendita, prezzo dei biglietti e data dell'estrazione della lotteria 2027
 - date di Idea Verde 2027
 - statuto e modulo di adesione in PDF (sezione Trasparenza)
 - nella privacy: data di approvazione, eventuali altri destinatari dei dati, tempi di conservazione
