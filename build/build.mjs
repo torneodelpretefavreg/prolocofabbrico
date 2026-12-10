@@ -127,7 +127,7 @@ for (const name of Object.keys(PLF.PAGES)) {
   console.log("scritto", name);
 }
 
-const pages = ["", "archivio.html", "lotteria.html", "privacy.html"];
+const pages = ["", "eventi.html", "lotteria.html", "archivio.html", "la-piazza.html", "chi-siamo.html", "tesseramento.html", "trasparenza.html", "contatti.html", "privacy.html"];
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"),
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   pages.map((p) => `  <url><loc>${PLF.BASE}${p}</loc></url>\n`).join("") + "</urlset>\n");

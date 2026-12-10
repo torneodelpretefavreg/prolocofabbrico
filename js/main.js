@@ -9,7 +9,15 @@
   var PROJECT = body.getAttribute("data-fb-project");
   var KEY = body.getAttribute("data-fb-key");
   var DOCS = "https://firestore.googleapis.com/v1/projects/" + PROJECT + "/databases/(default)/documents";
-  var PAGE = body.getAttribute("data-page") + ".html";
+  var PAGE = body.getAttribute("data-page") === "home" ? "index.html" : body.getAttribute("data-page") + ".html";
+
+  /* vecchi link alle sezioni della home (es. index.html#tesseramento): ora sono pagine a sé */
+  if (PAGE === "index.html") {
+    var MOVED = { eventi: "eventi.html", lotteria: "lotteria.html", notizie: "archivio.html", lapiazza: "la-piazza.html", associazione: "chi-siamo.html", socio: "chi-siamo.html",
+      tesseramento: "tesseramento.html", trasparenza: "trasparenza.html", contatti: "contatti.html" };
+    var moved = MOVED[location.hash.slice(1)];
+    if (moved) { location.replace(moved); return; }
+  }
   if (PAGE === "home.html") PAGE = "index.html";
 
   /* ------------------------------------------------ Firestore senza librerie (API REST) */
@@ -182,7 +190,8 @@
     if (!PROJECT || body.getAttribute("data-nostats") || navigator.webdriver) return;
     try { if (localStorage.getItem("plf_no_stats")) return; } catch (e) {} // scelto dall'area admin su questo dispositivo
     var day = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Rome" }).format(new Date());
-    var page = { "index.html": "p_home", "archivio.html": "p_archivio", "lotteria.html": "p_lotteria", "privacy.html": "p_privacy" }[PAGE] || "p_altro";
+    var page = { "index.html": "p_home", "archivio.html": "p_archivio", "lotteria.html": "p_lotteria", "privacy.html": "p_privacy", "eventi.html": "p_eventi",
+      "tesseramento.html": "p_tesseramento", "chi-siamo.html": "p_chisiamo", "trasparenza.html": "p_trasparenza", "la-piazza.html": "p_piazza", "contatti.html": "p_contatti" }[PAGE] || "p_altro";
     var keys = ["pv", page, /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) || window.innerWidth < 820 ? "d_mobile" : "d_desktop"];
     try {
       var ref = document.referrer, r = ref ? new URL(ref) : null, here = location.pathname.split("/")[1];
@@ -194,8 +203,12 @@
           : /facebook|fb\.|^fb$/.test(h) ? "f_facebook" : /whatsapp|wa\.me/.test(h) ? "f_whatsapp" : /lapiazza/.test(h) ? "f_piazza" : "f_altro");
       }
     } catch (e) {}
-    commit([{ transform: { document: docName("sito_stats/" + day),
-      fieldTransforms: keys.map(function (k) { return { fieldPath: k, increment: { integerValue: "1" } }; }) } }]).catch(function () {});
+    function send(ks) {
+      return commit([{ transform: { document: docName("sito_stats/" + day),
+        fieldTransforms: ks.map(function (k) { return { fieldPath: k, increment: { integerValue: "1" } }; }) } }]);
+    }
+    // se le regole di Firebase non conoscono ancora questa pagina, la conto tra le "altre pagine"
+    send(keys).catch(function () { if (page !== "p_altro") send(keys.map(function (k) { return k === page ? "p_altro" : k; })).catch(function () {}); });
   }
 
   /* ------------------------------------------------ contenuti aggiornati da Firebase */

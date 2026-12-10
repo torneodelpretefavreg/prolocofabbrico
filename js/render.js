@@ -123,16 +123,16 @@
   /* ---------------------------------------------------------------- parti comuni */
   function slot(name, html) { return '<div data-slot="' + name + '" class="slot">' + html + "</div>"; }
 
-  function header(C, home) {
-    var S = C.sito || {}, h = home ? "" : "index.html";
-    var links = [["Eventi", h + "#eventi"], ["Lotteria", h + "#lotteria"], ["Notizie", "archivio.html"], ["La Piazza", h + "#lapiazza"], ["Chi siamo", h + "#associazione"], ["Contatti", "#contatti"]];
+  var MENU = [["Eventi", "eventi.html"], ["Lotteria", "lotteria.html"], ["Notizie", "archivio.html"], ["La Piazza", "la-piazza.html"], ["Chi siamo", "chi-siamo.html"], ["Contatti", "contatti.html"]];
+  function header(C, current) {
+    var S = C.sito || {}, links = MENU;
     return '<a class="skip" href="#contenuto">Vai al contenuto</a>\n<header class="site-header">\n<div class="wrap header-row">\n' +
       '<a class="brand" href="index.html" aria-label="Pro Loco Fabbrico, home">\n<img src="' + LOGO + '" alt="" width="78" height="60">\n' +
       '<span class="brand-text"><strong>Pro Loco Fabbrico</strong><span>APS · Fabbrico (RE)</span></span>\n</a>\n' +
       '<button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu">' + I.menu + "</button>\n" +
       '<nav class="nav" id="menu" aria-label="Menu principale">\n' +
-      links.map(function (l) { return '<a href="' + l[1] + '">' + l[0] + "</a>"; }).join("\n") + "\n" +
-      socialIcons(S, "nav-social") + '\n<a class="btn btn-sky" href="' + h + '#tesseramento">Diventa socio</a>\n</nav>\n</div>\n</header>';
+      links.map(function (l) { return '<a href="' + l[1] + '"' + (l[1] === current ? ' aria-current="page"' : "") + ">" + l[0] + "</a>"; }).join("\n") + "\n" +
+      socialIcons(S, "nav-social") + '\n<a class="btn btn-sky" href="tesseramento.html"' + (current === "tesseramento.html" ? ' aria-current="page"' : "") + '>Diventa socio</a>\n</nav>\n</div>\n</header>';
   }
 
   function footerSlot(C) {
@@ -156,7 +156,7 @@
       "<div>" + I.phone + "<span><small>Telefono</small>" + t(S.telefono) + "</span></div>\n</div>\n" +
       '<svg class="wordmark" viewBox="0 0 1000 170" aria-hidden="true"><text x="0" y="150" textLength="1000" lengthAdjust="spacingAndGlyphs">Fabbrico</text></svg>\n' +
       '<div class="legal">\n<span>© ' + (C._anno || new Date().getFullYear()) + " Pro Loco Fabbrico APS · Associazione di Promozione Sociale · " + t(S.sede) + " · C.F. " + t(S.codice_fiscale) + "</span>\n" +
-      '<span><a href="index.html#trasparenza">Trasparenza</a> · <a href="privacy.html">Privacy e cookie</a> · <a href="admin.html">Area riservata</a></span>\n</div>';
+      '<span><a href="trasparenza.html">Trasparenza</a> · <a href="privacy.html">Privacy e cookie</a> · <a href="admin.html">Area riservata</a></span>\n</div>';
   }
 
   function footer(C) {
@@ -187,12 +187,12 @@
 
   function heroSlot(C) {
     var S = C.sito || {}, ASS = C.associazione || {}, nx = nextInfo(C);
-    var btn = nx ? '<a class="btn btn-sky" href="#prossimo">Il prossimo evento ' + I.arrow + "</a>" : '<a class="btn btn-sky" href="#eventi">Il calendario ' + I.arrow + "</a>";
+    var btn = nx ? '<a class="btn btn-sky" href="#prossimo">Il prossimo evento ' + I.arrow + "</a>" : '<a class="btn btn-sky" href="eventi.html">Il calendario ' + I.arrow + "</a>";
     var sticker = nx ? '<a class="sticker" href="#prossimo"><small>Prossimo evento</small><strong>' + t(nx.N.etichetta) + "</strong></a>" : "";
     return '<section class="hero">\n<div class="wrap hero-grid">\n<div class="hero-text">\n<span class="eyebrow light reveal">Dal ' + t(ASS.anno_fondazione) + " per il nostro paese</span>\n" +
       '<h1 class="reveal d1">' + t(S.hero_titolo) + ' <span class="accent">' + t(S.hero_titolo_colorato) + "</span></h1>\n" +
       '<p class="lead reveal d2">' + t(S.hero_testo) + "</p>\n" +
-      '<div class="actions reveal d3">\n' + btn + '\n<a class="btn btn-ghost" href="#tesseramento">Diventa socio</a>\n</div>\n' +
+      '<div class="actions reveal d3">\n' + btn + '\n<a class="btn btn-ghost" href="tesseramento.html">Diventa socio</a>\n</div>\n' +
       '<div class="hero-social reveal d3"><span>Seguici</span>' + socialIcons(S, "social-pills") + "</div>\n</div>\n" +
       '<div class="hero-art reveal d2">\n<div class="arch"><img src="' + LOGO + '" alt="Logo della Pro Loco Fabbrico" width="440" height="340"></div>\n' + sticker + "\n</div>\n</div>\n</section>";
   }
@@ -227,20 +227,40 @@
       "</div>\n</div>\n</div>\n</div>\n</section>";
   }
 
-  function eventsSlot(C) {
+  function eventsSlot(C, ctx, page) {
     var EV = C.eventi || {}, events = arr(EV.eventi), LOT = C.lotteria || {}, DIR = C.direttivo || {}, ASS = C.associazione || {};
     var members = arr(DIR.cariche).length + arr(DIR.consiglieri).length;
     var cards = events.map(function (ev, i) {
       return '<article class="event ' + (COLORE[ev.colore] || "") + " reveal" + (i % 2 ? " d1" : "") + '">\n<span class="month">' + t(ev.mese) + "</span>\n<h3>" + t(ev.titolo) + "</h3>\n<p>" + t(ev.testo) + "</p>\n" +
         (ev.da_definire ? '<span class="pill pill-red">Da definire</span>\n' : "") + "</article>";
     }).join("\n");
-    return '<section class="section" id="eventi">\n<div class="wrap">\n<div class="stats">\n' +
+    return '<section class="section' + (page ? " tight" : "") + '" id="eventi">\n<div class="wrap">\n<div class="stats">\n' +
       '<div class="stat reveal"><strong>' + events.length + "</strong><span>eventi nel calendario " + t(EV.anno) + "</span></div>\n" +
       '<div class="stat reveal d1"><strong>' + arr(LOT.premi).length + "</strong><span>premi nella lotteria " + t(LOT.premi_anno) + "</span></div>\n" +
       '<div class="stat reveal d2"><strong>' + members + "</strong><span>volontari nel direttivo</span></div>\n" +
       '<div class="stat reveal d3"><strong>' + t(ASS.anno_fondazione) + "</strong><span>l’anno in cui siamo nati</span></div>\n</div>\n" +
-      '<div class="section-head">\n<div class="reveal"><span class="eyebrow">Calendario ' + t(EV.anno) + "</span><h2>Un anno di feste.</h2></div>\n" +
-      '<p class="reveal d1">' + t(EV.sottotitolo) + "</p>\n</div>\n" + '<div class="events">\n' + cards + "\n</div>\n</div>\n</section>";
+      (page ? "" : '<div class="section-head">\n<div class="reveal"><span class="eyebrow">Calendario ' + t(EV.anno) + "</span><h2>Un anno di feste.</h2></div>\n" +
+      '<p class="reveal d1">' + t(EV.sottotitolo) + "</p>\n</div>\n") + '<div class="events">\n' + cards + "\n</div>\n</div>\n</section>";
+  }
+
+  /* home: una scheda per ogni pagina del sito */
+  function exploreSlot(C) {
+    var EV = C.eventi || {}, LOT = C.lotteria || {}, S = C.sito || {}, DIR = C.direttivo || {};
+    var events = arr(EV.eventi), members = arr(DIR.cariche).length + arr(DIR.consiglieri).length;
+    var names = events.slice(0, 4).map(function (e) { return e.titolo; }).filter(Boolean).join(", ");
+    var cards = [
+      ["big", "eventi.html", "Calendario " + t(EV.anno), "Un anno di feste.", events.length + " appuntamenti: " + t(names) + (events.length > 4 ? " e altri." : "."), "Tutti gli eventi"],
+      ["sky", "lotteria.html", "Solidarietà", "Lotteria di Idea Verde", arr(LOT.premi).length + " premi offerti dal paese, l’incasso va alle associazioni di volontariato.", "Premi e numeri"],
+      ["ink", "tesseramento.html", "Tesseramento", "Diventa socio", "La domanda di adesione si compila online in 3 minuti. Quota annuale: " + t(S.quota) + ".", "Compila il modulo"],
+      ["", "chi-siamo.html", "Chi siamo", "I volontari", members + " persone nel direttivo e tanti amici che danno una mano.", "Conoscici"],
+      ["", "archivio.html", "Notizie", "Tutti gli articoli", "Avvisi ai soci, eventi e comunicazioni, dal più recente.", "Vai all’archivio"],
+      ["", "trasparenza.html", "Trasparenza", "Documenti", "Statuto, bilanci e contributi pubblici ricevuti.", "Apri i documenti"],
+      ["", "contatti.html", "Contatti", "Scrivici", "Email, telefono, sede e social della Pro Loco.", "Come trovarci"],
+    ];
+    return '<section class="section" id="esplora">\n<div class="wrap">\n<div class="section-head">\n<div class="reveal"><span class="eyebrow">Il sito</span><h2>Cosa trovi qui.</h2></div>\n</div>\n<div class="events explore">\n' +
+      cards.map(function (c, i) {
+        return '<a class="event ' + c[0] + " reveal" + (i % 2 ? " d1" : "") + '" href="' + c[1] + '">\n<span class="month">' + c[2] + "</span>\n<h3>" + c[3] + "</h3>\n<p>" + c[4] + '</p>\n<span class="go">' + c[5] + " " + I.arrow + "</span>\n</a>";
+      }).join("\n") + "\n</div>\n</div>\n</section>";
   }
 
   function ticket(C, home) {
@@ -275,19 +295,20 @@
       "<span><strong>Prossima uscita:</strong> " + t(PZ.prossima_uscita) + "</span>\n</div>\n</div>\n</div>\n</div>\n</section>";
   }
 
-  function aboutSlot(C) {
+  function aboutSlot(C, ctx, page) {
     var ASS = C.associazione || {}, DIR = C.direttivo || {}, S = C.sito || {};
     var board = arr(DIR.cariche).map(function (m) {
       return '<div class="member"><span class="avatar" aria-hidden="true">' + t(initials(m.nome)) + "</span><span><small>" + t(m.ruolo) + "</small><strong>" + t(m.nome) + "</strong></span></div>";
     }).join("\n");
     var council = arr(DIR.consiglieri).filter(Boolean);
-    return '<section class="section tight" id="associazione">\n<div class="wrap about">\n<div class="text">\n<span class="eyebrow reveal">Chi siamo</span>\n' +
-      '<h2 class="reveal d1">Un gruppo di volontari, aperto a tutti.</h2>\n<p class="reveal">' + t(ASS.testo) + "</p>\n" + '<p class="small reveal">' + t(ASS.nota) + "</p>\n" +
+    return '<section class="section tight" id="associazione">\n<div class="wrap about">\n<div class="text">\n' + (page ? "" : '<span class="eyebrow reveal">Chi siamo</span>\n' +
+      '<h2 class="reveal d1">Un gruppo di volontari, aperto a tutti.</h2>\n') + '<p class="reveal">' + t(ASS.testo) + "</p>\n" + '<p class="small reveal">' + t(ASS.nota) + "</p>\n" +
       '<h3 class="board-title reveal">Il consiglio direttivo</h3>\n<div class="board reveal">\n' + board + "\n</div>\n" +
-      (council.length ? '<p class="council reveal"><strong>Consiglieri:</strong> ' + t(council.join(", ")) + ".</p>\n" : "") + "</div>\n" +
+      (council.length ? '<p class="council reveal"><strong>Consiglieri:</strong> ' + t(council.join(", ")) + ".</p>\n" : "") +
+      (page ? '<p class="reveal"><a class="btn btn-outline" href="trasparenza.html">Statuto e documenti ' + I.arrow + "</a></p>\n" : "") + "</div>\n" +
       '<aside class="join reveal d2" id="socio">\n<h3>Diventa socio o volontario</h3>\n<ol><li>Scrivici o passa a un nostro evento</li><li>Compila il modulo online</li><li>Versa la quota annuale di ' + t(S.quota) + "</li></ol>\n" +
       "<p>Possono iscriversi anche i non residenti, come soci ordinari o sostenitori. Vuoi solo dare una mano? Puoi entrare come volontario anche senza essere socio.</p>\n" +
-      '<a class="btn btn-navy" href="#tesseramento">Compila il modulo ' + I.arrow + "</a>\n</aside>\n</div>\n</section>";
+      '<a class="btn btn-navy" href="tesseramento.html">Compila il modulo ' + I.arrow + "</a>\n</aside>\n</div>\n</section>";
   }
 
   function field(id, label, opt) {
@@ -322,7 +343,7 @@
     assicurazione: "La Pro Loco si riserva la facoltà di assicurare l’associato che presta attività di volontariato per la Pro Loco stessa. I suoi dati saranno comunicati alla compagnia di assicurazione e verranno utilizzati per attivare una polizza assicurativa sugli infortuni a suo nome come da condizioni allegate. Qualora non dia il consenso, la assicurazione non sarà attivata.",
   };
 
-  function signupSlot(C) {
+  function signupSlot(C, ctx, page) {
     var info = '<details class="infopriv"><summary>Leggi l’informativa privacy del modulo (GDPR)</summary><p><strong>' + t(MODULO.informativa_titolo) + "</strong></p>" +
       MODULO.informativa.map(function (x) { return "<p>" + t(x) + "</p>"; }).join("") + "<ul>" + MODULO.punti.map(function (x) { return "<li>" + t(x) + "</li>"; }).join("") + "</ul></details>";
     var form = '<form class="form" data-iscrizione novalidate>\n' +
@@ -333,7 +354,7 @@
         field("indirizzo", "In via (via e numero civico)", { size: "full", ac: "street-address" }) +
         field("telefono", "Telefono", { type: "tel", ac: "tel", max: 30 }) + field("email", "Email", { type: "email", ac: "email" })) + "\n" +
       step(3, "Domanda di adesione", '<p class="quote"><strong>Chiedo</strong> ' + t(MODULO.domanda) + "</p>" +
-        '<div class="checks">' + check("c_statuto", 'Confermo la domanda: chiedo di diventare socio, mi impegno a rispettare lo <a href="#trasparenza">Statuto</a> e dichiaro di non avere pendenze penali e di avere il pieno godimento dei diritti civili', true) + "</div>") + "\n" +
+        '<div class="checks">' + check("c_statuto", 'Confermo la domanda: chiedo di diventare socio, mi impegno a rispettare lo <a href="trasparenza.html" target="_blank">Statuto</a> e dichiaro di non avere pendenze penali e di avere il pieno godimento dei diritti civili', true) + "</div>") + "\n" +
       step(4, "Privacy e assicurazione", info + '<div class="checks">' + check("c_privacy", "Ho letto l’informativa e acconsento al trattamento dei miei dati per le finalità associative", true) + "</div>" +
         '<p class="quote">' + t(MODULO.assicurazione) + "</p>" +
         '<div class="choices" role="radiogroup" aria-label="Consenso per l’assicurazione">' + choice("assicurazione", "consento", "Consento", false, true) + choice("assicurazione", "non consento", "Non consento", false, true) + "</div>") + "\n" +
@@ -342,19 +363,37 @@
       '<input class="hp" name="sito_web" tabindex="-1" autocomplete="off" aria-hidden="true">\n' +
       '<div class="submit-row">\n<button class="btn btn-sky" type="submit">Invia la domanda ' + I.arrow + "</button>\n<span>La domanda viene approvata dal Consiglio Direttivo. Firmerai il modulo stampato quando ritiri la tessera.</span>\n</div>\n" +
       '<p class="form-notice" role="status" tabindex="-1" hidden></p>\n</form>';
-    return '<section class="section signup on-dark" id="tesseramento">\n<div class="wrap">\n<span class="eyebrow reveal">Tesseramento</span>\n<h2 class="reveal d1">Iscriviti alla Pro Loco.</h2>\n' +
+    return '<section class="section signup on-dark' + (page ? " standalone" : "") + '" id="tesseramento">\n<div class="wrap">\n<span class="eyebrow reveal">Tesseramento</span>\n' +
+      (page ? '<h1 class="reveal d1">Iscriviti alla Pro Loco.</h1>\n' : '<h2 class="reveal d1">Iscriviti alla Pro Loco.</h2>\n') +
       '<p class="intro reveal d2">È la domanda di adesione ufficiale, da compilare online in 3 minuti: ti contatteremo per la tessera. I campi con <span class="req">*</span> sono obbligatori. ' +
       'Preferisci la carta? <a href="files/modulo-adesione-pro-loco-fabbrico.pdf" download>Scarica il modulo (PDF)</a>.</p>\n' + form + "\n</div>\n</section>";
   }
 
   function docRow(d, ctx) {
     var url = mediaUrl(ctx, d.file) || safeUrl(d.link);
-    return '<a class="doc" href="' + a(url || "#trasparenza") + '"><span class="ico-box">' + I.doc + "</span><span>" + t(d.titolo) + '</span><span class="kind">' + (url ? "PDF" : "Da caricare") + "</span></a>";
+    return '<a class="doc" href="' + a(url || "trasparenza.html") + '"><span class="ico-box">' + I.doc + "</span><span>" + t(d.titolo) + '</span><span class="kind">' + (url ? "PDF" : "Da caricare") + "</span></a>";
   }
-  function docsSlot(C, ctx) {
+  function docsSlot(C, ctx, page) {
     var rows = arr((C.documenti || {}).documenti).map(function (d) { return docRow(d, ctx); }).join("\n");
+    if (page) return '<div class="doc-list reveal">\n' + rows + "\n</div>";
     return '<section class="section" id="trasparenza">\n<div class="wrap docs">\n<div class="reveal">\n<span class="eyebrow">Trasparenza</span>\n<h2>Documenti dell’associazione.</h2>\n' +
       '<p class="lead">Bilanci, rendiconti e contributi pubblici ricevuti, come previsto per gli enti del Terzo settore.</p>\n</div>\n<div class="doc-list reveal d1">\n' + rows + "\n</div>\n</div>\n</section>";
+  }
+
+  function contactSlot(C) {
+    var S = C.sito || {}, PZ = C.piazza || {};
+    var maps = "https://www.google.com/maps/search/?api=1&amp;query=" + encodeURIComponent("Pro Loco " + (S.sede || "Fabbrico")).replace(/%20/g, "+");
+    var tel = String(S.telefono || "").replace(/[^0-9+]/g, "");
+    var info = [["mail", "Email", t(S.email), S.email ? "mailto:" + a(S.email) : ""], ["phone", "Telefono", t(S.telefono), tel.length > 5 ? "tel:" + tel : ""],
+      ["pin", "Sede", t(S.sede), maps], ["clock", "Quando ci trovi", t(S.orari), ""]];
+    var social = [["camera", "Instagram", S.instagram_nome, S.instagram], ["people", "Facebook", S.facebook_nome, S.facebook], ["news", "La Piazza", "Il giornale del paese", PZ.link]];
+    function card(ico, label, value, href, i) {
+      var inner = '<span class="ico-box">' + (I[ico] || I.doc) + "</span><span><small>" + label + "</small><strong>" + value + "</strong></span>";
+      return href ? '<a class="info-card reveal d' + (i % 4) + '" href="' + href + '">' + inner + "</a>" : '<div class="info-card reveal d' + (i % 4) + '">' + inner + "</div>";
+    }
+    return '<div class="info-grid">\n' + info.map(function (x, i) { return card(x[0], x[1], x[2], x[3], i); }).join("\n") + "\n</div>\n" +
+      '<section>\n<span class="eyebrow reveal">Social</span>\n<h2 class="title reveal">Seguici.</h2>\n<div class="info-grid">\n' +
+      social.filter(function (x) { return safeUrl(x[3]); }).map(function (x, i) { return card(x[0], x[1], t(x[2]), a(x[3]), i); }).join("\n") + "\n</div>\n</section>";
   }
 
   /* ---------------------------------------------------------------- altre pagine */
@@ -417,8 +456,25 @@
   var PAGES = {
     "index.html": { body: "home", page: "home", title: "Pro Loco Fabbrico – Eventi, lotteria e tesseramento",
       desc: "Pro Loco Fabbrico APS: il prossimo evento, il calendario, la Lotteria di Idea Verde, La Piazza, il tesseramento e i contatti.",
-      slots: [["hero", heroSlot], ["marquee", marqueeSlot], ["prossimo", nextSlot], ["eventi", eventsSlot], ["lotteria", lotterySlot], ["notizie", newsSlot],
-        ["piazza", piazzaSlot], ["associazione", aboutSlot], ["tesseramento", signupSlot], ["documenti", docsSlot]] },
+      slots: [["hero", heroSlot], ["marquee", marqueeSlot], ["prossimo", nextSlot], ["esplora", exploreSlot], ["notizie", newsSlot], ["piazza", piazzaSlot]] },
+    "eventi.html": { body: "inner", page: "eventi", title: "Calendario eventi – Pro Loco Fabbrico", desc: "Il calendario delle feste e degli eventi organizzati dalla Pro Loco a Fabbrico.",
+      hero: function (C) { var EV = C.eventi || {}; return pageHero("Calendario " + t(EV.anno), "Un anno di feste.", t(EV.sottotitolo)); },
+      content: "page-body", slots: [["eventi", function (C, ctx) { return eventsSlot(C, ctx, true); }]] },
+    "tesseramento.html": { body: "inner", page: "tesseramento", title: "Tesseramento: diventa socio – Pro Loco Fabbrico",
+      desc: "Domanda di adesione alla Pro Loco di Fabbrico APS: compila il modulo online o scarica quello cartaceo.",
+      slots: [["tesseramento", function (C, ctx) { return signupSlot(C, ctx, true); }]] },
+    "chi-siamo.html": { body: "inner", page: "chi-siamo", title: "Chi siamo – Pro Loco Fabbrico", desc: "La Pro Loco di Fabbrico APS: i volontari, il consiglio direttivo e come diventare socio.",
+      hero: function (C) { return pageHero("Chi siamo", "Un gruppo di volontari, aperto a tutti.", "Organizziamo feste ed eventi a Fabbrico insieme alle associazioni, ai negozi e al Comune."); },
+      content: "page-body", slots: [["associazione", function (C, ctx) { return aboutSlot(C, ctx, true); }]] },
+    "trasparenza.html": { body: "inner", page: "trasparenza", title: "Trasparenza – Pro Loco Fabbrico", desc: "Statuto, bilanci, rendiconti e contributi pubblici ricevuti dalla Pro Loco di Fabbrico APS.",
+      hero: function () { return pageHero("Trasparenza", "Documenti dell’associazione.", "Statuto, bilanci, rendiconti e contributi pubblici ricevuti, come previsto per gli enti del Terzo settore."); },
+      content: "content", slots: [["documenti", function (C, ctx) { return docsSlot(C, ctx, true); }]] },
+    "la-piazza.html": { body: "inner", page: "la-piazza", title: "La Piazza, il giornale di Fabbrico – Pro Loco Fabbrico", desc: "La Piazza, il giornale del paese di Fabbrico: leggilo online.",
+      hero: function () { return pageHero("Il giornale del paese", "La Piazza.", "Notizie, storie e appuntamenti di Fabbrico, raccontati da chi ci vive."); },
+      content: "page-body", slots: [["piazza", piazzaSlot]] },
+    "contatti.html": { body: "inner", page: "contatti", title: "Contatti – Pro Loco Fabbrico", desc: "Email, telefono, sede e social della Pro Loco Fabbrico APS.",
+      hero: function () { return pageHero("Contatti", "Come trovarci.", "Per eventi, tesseramento, lotteria o per dare una mano come volontario."); },
+      content: "content", slots: [["contatti", contactSlot]] },
     "archivio.html": { body: "inner", page: "archivio", title: "Archivio articoli – Pro Loco Fabbrico", desc: "Tutti gli articoli della Pro Loco Fabbrico: avvisi ai soci, trasparenza, eventi e notizie.",
       hero: function () { return pageHero("Archivio", "Tutti gli articoli.", "Notizie, avvisi ai soci, eventi e documenti pubblicati dalla Pro Loco, dal più recente al più vecchio."); },
       content: "content", slots: [["archivio", archiveSlot]] },
@@ -450,7 +506,7 @@
     var P = PAGES[name], url = BASE + (name === "index.html" ? "" : name), S = C.sito || {};
     var main = (P.slots || []).map(function (s) { return slot(s[0], s[1](C, ctx)); }).join("\n\n");
     if (P.content) main = '<div class="' + P.content + '">\n' + main + (P.admin ? '<div id="admin-app"><p class="box">Caricamento…</p></div>' : "") + "\n</div>";
-    if (P.hero) main = P.hero() + "\n" + main;
+    if (P.hero) main = P.hero(C) + "\n" + main;
     var cfg = ctx.firebase || {};
     var head = '<!doctype html>\n<html lang="it">\n<head>\n<meta charset="utf-8">\n' + (P.extraHead || "") +
       '<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>' + t(P.title) + "</title>\n" +
@@ -472,11 +528,11 @@
         '<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>\n' +
         '<script src="js/admin.js"></script>\n';
     }
-    return head + '\n<body class="' + P.body + '"' + data + ">\n" + header(C, name === "index.html") + '\n<main id="contenuto">\n' + main + "\n</main>\n\n" + footer(C) + "\n" + scripts + "</body>\n</html>\n";
+    return head + '\n<body class="' + P.body + '"' + data + ">\n" + header(C, name) + '\n<main id="contenuto">\n' + main + "\n</main>\n\n" + footer(C) + "\n" + scripts + "</body>\n</html>\n";
   }
 
   return {
-    BASE: BASE, SECTIONS: SECTIONS, PAGES: PAGES, CAT: CAT,
+    BASE: BASE, SECTIONS: SECTIONS, PAGES: PAGES, CAT: CAT, MENU: MENU,
     renderPage: renderPage, renderSlots: renderSlots, hash: hash, mediaIds: mediaIds, placeholders: placeholders,
     parseStart: parseStart, dataIt: dataIt, MODULO: MODULO, esc: t, attr: a, safeUrl: safeUrl, icons: I,
   };

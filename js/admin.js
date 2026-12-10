@@ -424,7 +424,8 @@
 
   /* ------------------------------------------------ statistiche */
   var LABELS = {
-    p_home: "Home", p_archivio: "Archivio articoli", p_lotteria: "Lotteria", p_privacy: "Privacy", p_altro: "Altre pagine",
+    p_home: "Home", p_eventi: "Eventi", p_lotteria: "Lotteria", p_archivio: "Notizie", p_piazza: "La Piazza", p_chisiamo: "Chi siamo", p_tesseramento: "Tesseramento",
+    p_trasparenza: "Trasparenza", p_contatti: "Contatti", p_privacy: "Privacy", p_altro: "Altre pagine",
     f_diretto: "Diretto o app di messaggi", f_google: "Motori di ricerca", f_instagram: "Instagram", f_facebook: "Facebook", f_whatsapp: "WhatsApp", f_piazza: "La Piazza", f_altro: "Altri siti",
     d_mobile: "Telefono o tablet", d_desktop: "Computer",
   };
