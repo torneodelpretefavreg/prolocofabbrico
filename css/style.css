@@ -93,6 +93,24 @@ p { margin: 0; }
   .nav .btn { margin: 8px 0 0; justify-content: center; }
 }
 
+/* ---------- Social in alto ---------- */
+.nav-social { display: flex; gap: 6px; margin-left: 6px; }
+.nav-social a { width: 42px; height: 42px; padding: 0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid currentColor; opacity: .9; }
+.nav-social a:hover { background: var(--sky); border-color: var(--sky); color: var(--ink); opacity: 1; }
+.nav-social span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.nav-social .ico { width: 19px; height: 19px; }
+.hero-social { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 28px; color: var(--sky-soft); font-weight: 600; font-size: 15px; }
+.social-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.social-pills a { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 16px; border-radius: 999px; background: rgba(255, 255, 255, .1); border: 1px solid rgba(169, 217, 248, .35); color: var(--white); text-decoration: none; font-weight: 700; transition: background .2s ease, color .2s ease; }
+.social-pills a:hover { background: var(--sky); color: var(--ink); border-color: var(--sky); }
+.social-pills .ico { width: 18px; height: 18px; }
+@media (max-width: 1100px) and (min-width: 981px) { .nav a { padding: 10px 10px; } }
+@media (max-width: 980px) {
+  .nav-social { margin: 10px 0 0; padding: 12px 4px 0; border-top: 1px solid var(--line); gap: 10px; }
+  .nav-social a { width: auto; height: 48px; padding: 0 16px; border-radius: 999px; gap: 8px; font-size: 16px; color: var(--navy); border-color: var(--line); }
+  .nav-social span { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+}
+
 /* ---------- Hero della home ---------- */
 .hero { background: var(--navy); color: var(--white); margin-top: -84px; padding: 160px 0 0; position: relative; overflow: hidden; isolation: isolate; }
 .hero::before { content: ""; position: absolute; width: 760px; height: 760px; border-radius: 50%; border: 90px solid rgba(90, 180, 240, .14); right: -220px; top: -180px; z-index: -1; }

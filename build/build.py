@@ -128,6 +128,11 @@ def head(title, desc, path, extra=""):
 {analytics()}</head>'''
 
 
+def social_icons(cls):
+    links = [("Instagram", S.get("instagram"), "camera"), ("Facebook", S.get("facebook"), "people")]
+    return f'<div class="{cls}">' + "".join(f'<a href="{a(u)}" aria-label="{n}" title="{n}">{I[ic]}<span>{n}</span></a>' for n, u, ic in links if safe_url(u)) + "</div>"
+
+
 def header(home):
     h = "" if home else "index.html"
     links = [("Eventi", f"{h}#eventi"), ("Lotteria", f"{h}#lotteria"), ("Notizie", "archivio.html"),
@@ -143,6 +148,7 @@ def header(home):
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu">{I["menu"]}</button>
 <nav class="nav" id="menu" aria-label="Menu principale">
 {nav}
+{social_icons("nav-social")}
 <a class="btn btn-sky" href="{h}#tesseramento">Diventa socio</a>
 </nav>
 </div>
@@ -364,6 +370,7 @@ def home():
 {hero_btn}
 <a class="btn btn-ghost" href="#tesseramento">Diventa socio</a>
 </div>
+<div class="hero-social reveal d3"><span>Seguici</span>{social_icons("social-pills")}</div>
 </div>
 <div class="hero-art reveal d2">
 <div class="arch"><img src="{LOGO}" alt="Logo della Pro Loco Fabbrico" width="440" height="340"></div>
