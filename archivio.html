@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="css/style.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
-<body class="inner">
+<body class="inner" data-page="archivio" data-version="1o5y0a8" data-media="" data-fb-project="proloco-fabbrico" data-fb-key="AIzaSyDNDyh4671mqETRzEYyBnrjg_SvMwlRWEI">
 <a class="skip" href="#contenuto">Vai al contenuto</a>
 <header class="site-header">
 <div class="wrap header-row">
@@ -49,7 +49,7 @@
 </div>
 </section>
 <div class="content">
-<div class="filters" role="group" aria-label="Filtra per categoria">
+<div data-slot="archivio" class="slot"><div class="filters" role="group" aria-label="Filtra per categoria">
 <button class="filter" type="button" data-cat="tutti" aria-pressed="true">Tutti <span>5</span></button>
 <button class="filter" type="button" data-cat="soci" aria-pressed="false">Avvisi ai soci <span>2</span></button>
 <button class="filter" type="button" data-cat="trasparenza" aria-pressed="false">Trasparenza <span>1</span></button>
@@ -85,17 +85,23 @@
 <h3>Mostra statica sulla Memoria</h3>
 <p>Con le altre associazioni e il Comune per la ricorrenza del 27 febbraio, nel segno della memoria come bene comune.</p>
 <span class="more">Leggi <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-</a></div></section>
+</a></div></section></div>
 </div>
 </main>
 
 <footer class="site-footer" id="contatti">
 <div class="wrap">
-<div class="footer-top">
+<div data-slot="footer" class="slot"><div class="footer-top">
 <div class="reveal">
 <span class="eyebrow light">Contatti</span>
 <h2>Scrivici, rispondiamo volentieri.</h2>
 <a class="mail" href="mailto:info@prolocofabbrico.it">info@prolocofabbrico.it</a>
+<form class="newsletter" data-newsletter novalidate>
+<label for="nl-email">Ricevi le novità della Pro Loco via email</label>
+<div class="nl-row"><input id="nl-email" name="email" type="email" autocomplete="email" placeholder="la-tua@email.it" required><input class="hp" name="sito_web" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn btn-sky" type="submit">Iscriviti</button></div>
+<label class="nl-check"><input type="checkbox" name="ok" required> Accetto l’<a href="privacy.html">informativa privacy</a></label>
+<p class="nl-msg" role="status"></p>
+</form>
 </div>
 <div class="footer-social reveal d1">
 <span class="footer-label">Seguici</span>
@@ -115,10 +121,11 @@
 <svg class="wordmark" viewBox="0 0 1000 170" aria-hidden="true"><text x="0" y="150" textLength="1000" lengthAdjust="spacingAndGlyphs">Fabbrico</text></svg>
 <div class="legal">
 <span>© 2026 Pro Loco Fabbrico APS · Associazione di Promozione Sociale · Via Piave 56/B, 42042 Fabbrico (RE) · C.F. [CODICE FISCALE]</span>
-<span><a href="index.html#trasparenza">Trasparenza</a> · <a href="privacy.html">Privacy e cookie</a></span>
-</div>
+<span><a href="index.html#trasparenza">Trasparenza</a> · <a href="privacy.html">Privacy e cookie</a> · <a href="admin.html">Area riservata</a></span>
+</div></div>
 </div>
 </footer>
+<script src="js/render.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

@@ -1,104 +1,268 @@
-/* Pro Loco Fabbrico — piccole interazioni del sito */
+/* Pro Loco Fabbrico — interazioni del sito pubblico
+   - menu, animazioni, conto alla rovescia, filtri dell'archivio
+   - contenuti sempre aggiornati: li legge da Firebase e ridisegna solo le sezioni cambiate
+   - statistiche anonime (nessun cookie, niente salvato sul dispositivo)
+   - modulo di tesseramento e iscrizione alla newsletter, salvati su Firebase */
 (function () {
-  // Intestazione: diventa bianca quando si scorre la pagina
-  var header = document.querySelector('.site-header');
-  function onScroll() {
-    if (header) header.classList.toggle('scrolled', window.scrollY > 24);
+  "use strict";
+  var body = document.body;
+  var PROJECT = body.getAttribute("data-fb-project");
+  var KEY = body.getAttribute("data-fb-key");
+  var DOCS = "https://firestore.googleapis.com/v1/projects/" + PROJECT + "/databases/(default)/documents";
+  var PAGE = body.getAttribute("data-page") + ".html";
+  if (PAGE === "home.html") PAGE = "index.html";
+
+  /* ------------------------------------------------ Firestore senza librerie (API REST) */
+  function enc(v) {
+    if (v === null || v === undefined) return { nullValue: null };
+    if (typeof v === "boolean") return { booleanValue: v };
+    if (typeof v === "number") return Number.isInteger(v) ? { integerValue: String(v) } : { doubleValue: v };
+    if (Array.isArray(v)) return { arrayValue: { values: v.map(enc) } };
+    if (typeof v === "object") { var f = {}; Object.keys(v).forEach(function (k) { f[k] = enc(v[k]); }); return { mapValue: { fields: f } }; }
+    return { stringValue: String(v) };
   }
-  window.addEventListener('scroll', onScroll, { passive: true });
+  function dec(v) {
+    if (!v) return null;
+    if ("stringValue" in v) return v.stringValue;
+    if ("booleanValue" in v) return v.booleanValue;
+    if ("integerValue" in v) return Number(v.integerValue);
+    if ("doubleValue" in v) return v.doubleValue;
+    if ("timestampValue" in v) return v.timestampValue;
+    if ("arrayValue" in v) return (v.arrayValue.values || []).map(dec);
+    if ("mapValue" in v) return decFields(v.mapValue.fields);
+    return null;
+  }
+  function decFields(f) { var o = {}; Object.keys(f || {}).forEach(function (k) { o[k] = dec(f[k]); }); return o; }
+  function docName(path) { return "projects/" + PROJECT + "/databases/(default)/documents/" + path; }
+  function commit(writes) {
+    return fetch(DOCS + ":commit?key=" + KEY, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ writes: writes }) })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+  }
+  function newId() {
+    var c = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789", s = "", r = new Uint8Array(20);
+    window.crypto.getRandomValues(r);
+    for (var i = 0; i < 20; i++) s += c[r[i] % c.length];
+    return s;
+  }
+  /* nuovo documento con data e ora del server (le regole controllano che sia così) */
+  function createDoc(coll, data) {
+    var fields = {};
+    Object.keys(data).forEach(function (k) { fields[k] = enc(data[k]); });
+    return commit([{ update: { name: docName(coll + "/" + newId()), fields: fields }, currentDocument: { exists: false },
+      updateTransforms: [{ fieldPath: "ts", setToServerValue: "REQUEST_TIME" }] }]);
+  }
+
+  /* ------------------------------------------------ intestazione e menu */
+  var header = document.querySelector(".site-header");
+  function onScroll() { if (header) header.classList.toggle("scrolled", window.scrollY > 24); }
+  window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  // Menu sul telefono
-  var btn = document.querySelector('.menu-btn');
-  var nav = document.getElementById('menu');
+  var btn = document.querySelector(".menu-btn"), nav = document.getElementById("menu");
   if (btn && nav) {
-    btn.addEventListener('click', function () {
-      var open = nav.classList.toggle('open');
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      btn.setAttribute('aria-label', open ? 'Chiudi il menu' : 'Apri il menu');
+    var closeMenu = function () { nav.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-label", "Apri il menu"); };
+    btn.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.setAttribute("aria-label", open ? "Chiudi il menu" : "Apri il menu");
     });
-    nav.addEventListener('click', function (e) {
-      if (e.target.closest('a')) {
-        nav.classList.remove('open');
-        btn.setAttribute('aria-expanded', 'false');
-      }
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && nav.classList.contains('open')) {
-        nav.classList.remove('open');
-        btn.setAttribute('aria-expanded', 'false');
-        btn.focus();
-      }
+    nav.addEventListener("click", function (e) { if (e.target.closest("a")) closeMenu(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("open")) { closeMenu(); btn.focus(); } });
+  }
+
+  /* ------------------------------------------------ elementi che compaiono scorrendo */
+  var io = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }) : null;
+  function reveal(root, instant) {
+    (root || document).querySelectorAll(".reveal:not(.in)").forEach(function (el) {
+      if (instant || !io) el.classList.add("in"); else io.observe(el);
     });
   }
 
-  // Elementi che compaiono mentre si scorre
-  var items = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+  /* ------------------------------------------------ conto alla rovescia */
+  var timers = [];
+  function countdowns() {
+    timers.forEach(clearInterval); timers = [];
+    document.querySelectorAll(".countdown").forEach(function (cd) {
+      var target = new Date(cd.getAttribute("data-target")).getTime(), u = {}, timer;
+      cd.querySelectorAll("[data-unit]").forEach(function (b) { u[b.getAttribute("data-unit")] = b; });
+      var tick = function () {
+        var diff = target - Date.now();
+        if (!(diff > 0)) { cd.classList.add("done"); clearInterval(timer); return; }
+        var s = Math.floor(diff / 1000), p = function (n) { return String(n).padStart(2, "0"); };
+        u.d.textContent = Math.floor(s / 86400); u.h.textContent = p(Math.floor(s % 86400 / 3600));
+        u.m.textContent = p(Math.floor(s % 3600 / 60)); u.s.textContent = p(s % 60);
+      };
+      timer = setInterval(tick, 1000); timers.push(timer); tick();
+    });
+  }
+
+  /* ------------------------------------------------ archivio: filtri */
+  document.addEventListener("click", function (e) {
+    var f = e.target.closest(".filter");
+    if (!f) return;
+    var cat = f.getAttribute("data-cat");
+    document.querySelectorAll(".filter").forEach(function (o) { o.setAttribute("aria-pressed", o === f ? "true" : "false"); });
+    document.querySelectorAll(".year").forEach(function (y) {
+      var visible = 0;
+      y.querySelectorAll(".post").forEach(function (p) {
+        var show = cat === "tutti" || p.getAttribute("data-cat") === cat;
+        p.style.display = show ? "" : "none";
+        if (show) { visible++; p.classList.add("in"); }
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    items.forEach(function (el) { io.observe(el); });
-  } else {
-    items.forEach(function (el) { el.classList.add('in'); });
-  }
-
-  // Archivio: filtri per categoria
-  var filters = document.querySelectorAll('.filter');
-  if (filters.length) {
-    filters.forEach(function (f) {
-      f.addEventListener('click', function () {
-        var cat = f.getAttribute('data-cat');
-        filters.forEach(function (o) { o.setAttribute('aria-pressed', o === f ? 'true' : 'false'); });
-        document.querySelectorAll('.year').forEach(function (y) {
-          var visible = 0;
-          y.querySelectorAll('.post').forEach(function (p) {
-            var show = cat === 'tutti' || p.getAttribute('data-cat') === cat;
-            p.hidden = !show;
-            p.style.display = show ? '' : 'none';
-            if (show) { visible++; p.classList.add('in'); }
-          });
-          y.style.display = visible ? '' : 'none';
-        });
-      });
+      y.style.display = visible ? "" : "none";
     });
-  }
-
-  // Conto alla rovescia per il prossimo evento
-  var cd = document.querySelector('.countdown');
-  if (cd) {
-    var target = new Date(cd.getAttribute('data-target')).getTime();
-    var units = {};
-    cd.querySelectorAll('[data-unit]').forEach(function (b) { units[b.getAttribute('data-unit')] = b; });
-    var tick = function () {
-      var diff = target - Date.now();
-      if (diff <= 0) { cd.classList.add('done'); clearInterval(timer); return; }
-      var s = Math.floor(diff / 1000);
-      units.d.textContent = Math.floor(s / 86400);
-      units.h.textContent = String(Math.floor(s % 86400 / 3600)).padStart(2, '0');
-      units.m.textContent = String(Math.floor(s % 3600 / 60)).padStart(2, '0');
-      units.s.textContent = String(s % 60).padStart(2, '0');
-    };
-    var timer = setInterval(tick, 1000);
-    tick();
-  }
-
-  // Area admin: giorni al prossimo evento
-  document.querySelectorAll('[data-days]').forEach(function (el) {
-    var d = Math.ceil((new Date(el.getAttribute('data-days')).getTime() - Date.now()) / 86400000);
-    el.textContent = d > 0 ? d : '0';
   });
 
-  // Modulo di tesseramento: non ancora collegato a un servizio che raccoglie le risposte.
-  // Quando lo sarà (es. Google Form), togliere questo blocco.
-  var form = document.querySelector('#tesseramento form');
-  if (form) {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var n = document.getElementById('avviso-modulo');
-      if (n) { n.hidden = false; n.focus(); }
+  /* ------------------------------------------------ modulo di tesseramento e newsletter */
+  var formDirty = false;
+  document.addEventListener("input", function (e) { if (e.target.closest("[data-iscrizione]")) formDirty = true; });
+
+  function notice(el, text, ok) {
+    el.hidden = false; el.textContent = text; el.classList.toggle("ok", !!ok); el.classList.toggle("err", !ok);
+    el.focus();
+  }
+  function val(form, n) { var el = form.elements[n]; return el ? String(el.value || "").trim() : ""; }
+  function radio(form, n) { var el = form.querySelector('input[name="' + n + '"]:checked'); return el ? el.value : ""; }
+  function flag(form, n) { var el = form.elements[n]; return !!(el && el.checked); }
+
+  document.addEventListener("submit", function (e) {
+    var form = e.target;
+    if (form.matches("[data-iscrizione]")) { e.preventDefault(); sendSignup(form); }
+    else if (form.matches("[data-newsletter]")) { e.preventDefault(); sendNewsletter(form); }
+  });
+
+  function sendSignup(form) {
+    var msg = form.querySelector(".form-notice");
+    if (val(form, "sito_web")) { notice(msg, "Richiesta inviata. Grazie!", true); return; } // compilato solo dai programmi automatici
+    form.classList.add("checked");
+    if (!form.checkValidity()) {
+      var bad = form.querySelector(":invalid");
+      notice(msg, "Controlla i campi evidenziati: mancano dati obbligatori o non sono scritti correttamente.", false);
+      if (bad) bad.focus();
+      return;
+    }
+    var cf = val(form, "cf").toUpperCase().replace(/\s+/g, "");
+    if (!/^[A-Z0-9]{11,16}$/.test(cf)) { notice(msg, "Il codice fiscale non sembra corretto: 16 caratteri, senza spazi.", false); form.elements.cf.focus(); return; }
+    var data = {
+      tipo: radio(form, "tipo"), categoria: radio(form, "categoria"), nome: val(form, "nome"), cognome: val(form, "cognome"),
+      nascita_luogo: val(form, "nascita_luogo"), nascita_data: val(form, "nascita_data"), cf: cf,
+      indirizzo: val(form, "indirizzo"), cap: val(form, "cap"), comune: val(form, "comune"), provincia: val(form, "provincia"),
+      telefono: val(form, "telefono"), email: val(form, "email").toLowerCase(), genitore: val(form, "genitore"),
+      genitore_cf: val(form, "genitore_cf").toUpperCase().replace(/\s+/g, ""), pagamento: radio(form, "pagamento"),
+      c_statuto: flag(form, "c_statuto"), c_privacy: flag(form, "c_privacy"), c_foto: flag(form, "c_foto"),
+      c_newsletter: flag(form, "c_newsletter"), c_volontario: flag(form, "c_volontario"), stato: "nuova",
+    };
+    var button = form.querySelector('button[type="submit"]');
+    button.disabled = true;
+    createDoc("sito_iscrizioni", data).then(function () {
+      if (data.c_newsletter) createDoc("sito_newsletter", { email: data.email, fonte: "tesseramento" }).catch(function () {});
+      form.reset(); formDirty = false; form.classList.remove("checked");
+      notice(msg, "Richiesta inviata, grazie " + data.nome + "! Ti contatteremo per la tessera e la quota.", true);
+    }).catch(function () {
+      notice(msg, "Non sono riuscito a inviare la richiesta. Riprova tra poco oppure scrivi a info@prolocofabbrico.it.", false);
+    }).then(function () { button.disabled = false; });
+  }
+
+  function sendNewsletter(form) {
+    var msg = form.querySelector(".nl-msg"), email = val(form, "email").toLowerCase();
+    msg.className = "nl-msg";
+    if (val(form, "sito_web")) { msg.textContent = "Fatto, grazie!"; return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = "Scrivi un indirizzo email valido."; msg.classList.add("err"); return; }
+    if (!flag(form, "ok")) { msg.textContent = "Per iscriverti serve accettare l’informativa privacy."; msg.classList.add("err"); return; }
+    var b = form.querySelector("button"); b.disabled = true;
+    createDoc("sito_newsletter", { email: email, fonte: "sito" }).then(function () {
+      form.reset(); msg.textContent = "Iscrizione fatta: riceverai le novità della Pro Loco."; msg.classList.add("ok");
+    }).catch(function () {
+      msg.textContent = "Non è andata a buon fine: riprova tra poco."; msg.classList.add("err");
+    }).then(function () { b.disabled = false; });
+  }
+
+  /* ------------------------------------------------ statistiche anonime */
+  function stats() {
+    if (!PROJECT || body.getAttribute("data-nostats") || navigator.webdriver) return;
+    try { if (localStorage.getItem("plf_no_stats")) return; } catch (e) {} // scelto dall'area admin su questo dispositivo
+    var day = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Rome" }).format(new Date());
+    var page = { "index.html": "p_home", "archivio.html": "p_archivio", "lotteria.html": "p_lotteria", "privacy.html": "p_privacy" }[PAGE] || "p_altro";
+    var keys = ["pv", page, /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) || window.innerWidth < 820 ? "d_mobile" : "d_desktop"];
+    try {
+      var ref = document.referrer, r = ref ? new URL(ref) : null, here = location.pathname.split("/")[1];
+      var utm = (new URLSearchParams(location.search).get("utm_source") || "").toLowerCase();
+      var internal = r && r.host === location.host && r.pathname.split("/")[1] === here;
+      if (!internal) {
+        var h = (utm || (r ? r.hostname + r.pathname : "")).toLowerCase();
+        keys.push("in", !h ? "f_diretto" : /google|bing|duckduckgo|ecosia|yahoo/.test(h) ? "f_google" : /instagram/.test(h) ? "f_instagram"
+          : /facebook|fb\.|^fb$/.test(h) ? "f_facebook" : /whatsapp|wa\.me/.test(h) ? "f_whatsapp" : /lapiazza/.test(h) ? "f_piazza" : "f_altro");
+      }
+    } catch (e) {}
+    commit([{ transform: { document: docName("sito_stats/" + day),
+      fieldTransforms: keys.map(function (k) { return { fieldPath: k, increment: { integerValue: "1" } }; }) } }]).catch(function () {});
+  }
+
+  /* ------------------------------------------------ contenuti aggiornati da Firebase */
+  var built = {};
+  (body.getAttribute("data-media") || "").split(",").filter(Boolean).forEach(function (f) { built[f.split(".")[0]] = "img/media/" + f; });
+
+  function loadContent() {
+    if (!PROJECT || !window.PLF || !PLF.PAGES[PAGE]) return;
+    fetch(DOCS + "/sito_contenuti?pageSize=50&key=" + KEY).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (res) {
+      var C = {}, n = 0;
+      (res.documents || []).forEach(function (d) {
+        var id = d.name.split("/").pop();
+        if (PLF.SECTIONS.indexOf(id) !== -1) { C[id] = decFields(d.fields); n++; }
+      });
+      if (n < PLF.SECTIONS.length) return; // il database non è ancora stato riempito dall'area admin
+      if (PLF.hash(C) === body.getAttribute("data-version")) return; // niente di nuovo
+      var data = {};
+      var need = PLF.mediaIds(C).filter(function (id) { return !built[id]; });
+      return Promise.all(need.map(function (id) {
+        return fetch(DOCS + "/sito_media/" + id + "?key=" + KEY).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+          var m = d ? decFields(d.fields) : null;
+          if (m && /^data:image\//.test(m.data || "")) data[id] = m.data;
+        }).catch(function () {});
+      })).then(function () { apply(C, data); });
+    }).catch(function () {});
+  }
+
+  function isVisible(el) { var r = el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }
+  function apply(C, data) {
+    var ctx = { media: function (id) { return built[id] || data[id] || "scarica.html#" + id; } };
+    var html = PLF.renderSlots(PAGE, C, ctx);
+    Object.keys(html).forEach(function (name) {
+      var el = document.querySelector('[data-slot="' + name + '"]');
+      if (!el) return;
+      if (name === "tesseramento" && (formDirty || el.contains(document.activeElement))) return; // non cancello quello che stai scrivendo
+      var tmp = document.createElement("div");
+      tmp.innerHTML = html[name];
+      var before = el.cloneNode(true);
+      before.querySelectorAll(".reveal").forEach(function (x) { x.classList.remove("in"); });
+      if (tmp.innerHTML === before.innerHTML) return;
+      el.innerHTML = html[name];
+      reveal(el, isVisible(el));
+    });
+    body.setAttribute("data-version", PLF.hash(C));
+    countdowns();
+  }
+
+  /* ------------------------------------------------ pagina che apre un documento caricato dall'admin */
+  function download() {
+    var id = location.hash.slice(1);
+    if (!/^[A-Za-z0-9_-]{4,40}$/.test(id)) return;
+    fetch(DOCS + "/sito_media/" + id + "?key=" + KEY).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+      var m = decFields(d.fields), mm = /^data:([^;]+);base64,(.+)$/.exec(m.data || "");
+      if (!mm) throw new Error("vuoto");
+      var bin = atob(mm[2]), bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      location.replace(URL.createObjectURL(new Blob([bytes], { type: mm[1] })));
+    }).catch(function () {
+      var p = document.querySelector(".page-hero p");
+      if (p) p.textContent = "Documento non trovato: forse è stato tolto. Scrivi a info@prolocofabbrico.it.";
     });
   }
+
+  reveal();
+  countdowns();
+  if (PAGE === "scarica.html") download();
+  else if (PAGE !== "admin.html") { stats(); loadContent(); }
 })();

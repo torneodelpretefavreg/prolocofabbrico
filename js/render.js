@@ -1,0 +1,468 @@
+/* Pro Loco Fabbrico — disegno delle pagine.
+   Lo stesso codice gira in due posti:
+   - alla pubblicazione (build/build.mjs, con Node) per scrivere le pagine HTML;
+   - nel browser (js/main.js) per aggiornare le sezioni appena cambiano i contenuti su Firebase. */
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) module.exports = factory();
+  else root.PLF = factory();
+})(typeof self !== "undefined" ? self : this, function () {
+  "use strict";
+
+  var BASE = "https://torneodelpretefavreg.github.io/prolocofabbrico/";
+  var LOGO = "img/logo-proloco-fabbrico.png";
+  var MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+  var GIORNI = ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"];
+  var CAT = { "Avvisi ai soci": "soci", "Trasparenza": "trasparenza", "Eventi": "eventi", "Notizie": "notizie" };
+  var COLORE = { grande: "big", azzurro: "sky", scuro: "ink", bianco: "" };
+  var SECTIONS = ["sito", "prossimo", "eventi", "articoli", "direttivo", "documenti", "lotteria", "piazza", "associazione"];
+
+  /* ---------------------------------------------------------------- utilità */
+  function t(x) {
+    return String(x == null ? "" : x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+  function a(x) {
+    return t(x).replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function safeUrl(u) {
+    u = String(u || "").trim();
+    return /^(https?:\/\/|mailto:|img\/|documenti\/|scarica\.html#|#|[a-z0-9_-]+\.html)/i.test(u) ? u : "";
+  }
+  function arr(x) { return Array.isArray(x) ? x : []; }
+  function dataIt(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ""));
+    if (!m) return "";
+    return (+m[3]) + " " + MESI[+m[2] - 1] + " " + m[1];
+  }
+  /* data e ora "di Fabbrico" (Europe/Rome) senza dipendere dal fuso del computer */
+  function romeOffset(y, mo, d, h, mi) {
+    // ora legale: dall'ultima domenica di marzo (ore 2) all'ultima domenica di ottobre (ore 3)
+    function lastSunday(month) { var x = new Date(Date.UTC(y, month + 1, 0)); return x.getUTCDate() - x.getUTCDay(); }
+    var t0 = Date.UTC(y, mo, d, h, mi);
+    var start = Date.UTC(y, 2, lastSunday(2), 2), end = Date.UTC(y, 9, lastSunday(9), 3);
+    return t0 >= start && t0 < end ? "+02:00" : "+01:00";
+  }
+  function parseStart(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/.exec(String(s || ""));
+    if (!m) return null;
+    var y = +m[1], mo = +m[2] - 1, d = +m[3], h = +(m[4] || 0), mi = +(m[5] || 0);
+    var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+    var iso = m[1] + "-" + m[2] + "-" + m[3] + "T" + pad(h) + ":" + pad(mi) + ":00" + romeOffset(y, mo, d, h, mi);
+    var wd = new Date(Date.UTC(y, mo, d)).getUTCDay();
+    return { iso: iso, giorno: GIORNI[wd] + " " + d + " " + MESI[mo], ora: pad(h) + ":" + pad(mi) };
+  }
+  function initials(n) {
+    return String(n || "").split(/\s+/).filter(Boolean).slice(0, 2).map(function (w) { return w[0]; }).join("").toUpperCase();
+  }
+  /* impronta dei contenuti: serve al browser per capire se sono cambiati rispetto alla pagina */
+  function stable(v) {
+    if (Array.isArray(v)) return "[" + v.map(stable).join(",") + "]";
+    if (v && typeof v === "object") {
+      return "{" + Object.keys(v).filter(function (k) { return k.charAt(0) !== "_"; }).sort()
+        .map(function (k) { return JSON.stringify(k) + ":" + stable(v[k]); }).join(",") + "}";
+    }
+    return JSON.stringify(v === undefined ? null : v);
+  }
+  function hash(C) {
+    var s = stable(SECTIONS.map(function (k) { return C[k] || null; })), h = 2166136261;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return (h >>> 0).toString(36);
+  }
+  /* riferimenti a immagini e PDF: "img/..." oppure "media:ID" (caricati dall'admin su Firebase) */
+  function mediaUrl(ctx, ref) {
+    ref = String(ref || "").trim();
+    if (!ref) return "";
+    if (ref.indexOf("media:") === 0) return (ctx && ctx.media) ? ctx.media(ref.slice(6)) : "";
+    return safeUrl(ref);
+  }
+  function mediaIds(C) {
+    var ids = [];
+    (function walk(v) {
+      if (typeof v === "string") { if (v.indexOf("media:") === 0) ids.push(v.slice(6)); }
+      else if (Array.isArray(v)) v.forEach(walk);
+      else if (v && typeof v === "object") Object.keys(v).forEach(function (k) { walk(v[k]); });
+    })(C);
+    return ids.filter(function (x, i) { return ids.indexOf(x) === i; });
+  }
+  /* testi ancora da completare, scritti tra [PARENTESI QUADRE] */
+  function placeholders(C) {
+    var out = [];
+    SECTIONS.forEach(function (k) {
+      var s = JSON.stringify(C[k] || {}), re = /\[[A-ZÀ-Ü€ ][^\]"\\]{1,80}\]/g, m, seen = {};
+      while ((m = re.exec(s))) { if (!seen[m[0]]) { seen[m[0]] = 1; out.push({ sezione: k, testo: m[0] }); } }
+    });
+    return out;
+  }
+
+  /* ---------------------------------------------------------------- icone */
+  function icon(p) {
+    return '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + "</svg>";
+  }
+  var I = {
+    arrow: icon('<path d="M5 12h14M13 6l6 6-6 6"/>'),
+    menu: icon('<path d="M4 7h16M4 12h16M4 17h16"/>'),
+    camera: icon('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>'),
+    people: icon('<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.6a3.2 3.2 0 0 1 0 6.4M18 14.4c1.8.8 3 2.6 3 4.6"/>'),
+    news: icon('<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5M8 16h3"/>'),
+    sun: icon('<path d="M7 18a4 4 0 0 1 .5-8 5.5 5.5 0 0 1 10.6 1.5A3.3 3.3 0 0 1 18 18z"/><path d="M5 3.5l1 1.2M2.5 8H4"/>'),
+    pin: icon('<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'),
+    mail: icon('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>'),
+    doc: icon('<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>'),
+    download: icon('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'),
+    clock: icon('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+    phone: icon('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>'),
+    check: icon('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
+  };
+
+  function socialIcons(S, cls) {
+    var links = [["Instagram", S.instagram, "camera"], ["Facebook", S.facebook, "people"]];
+    return '<div class="' + cls + '">' + links.filter(function (l) { return safeUrl(l[1]); }).map(function (l) {
+      return '<a href="' + a(l[1]) + '" aria-label="' + l[0] + '" title="' + l[0] + '">' + I[l[2]] + "<span>" + l[0] + "</span></a>";
+    }).join("") + "</div>";
+  }
+
+  /* ---------------------------------------------------------------- parti comuni */
+  function slot(name, html) { return '<div data-slot="' + name + '" class="slot">' + html + "</div>"; }
+
+  function header(C, home) {
+    var S = C.sito || {}, h = home ? "" : "index.html";
+    var links = [["Eventi", h + "#eventi"], ["Lotteria", h + "#lotteria"], ["Notizie", "archivio.html"], ["La Piazza", h + "#lapiazza"], ["Chi siamo", h + "#associazione"], ["Contatti", "#contatti"]];
+    return '<a class="skip" href="#contenuto">Vai al contenuto</a>\n<header class="site-header">\n<div class="wrap header-row">\n' +
+      '<a class="brand" href="index.html" aria-label="Pro Loco Fabbrico, home">\n<img src="' + LOGO + '" alt="" width="78" height="60">\n' +
+      '<span class="brand-text"><strong>Pro Loco Fabbrico</strong><span>APS · Fabbrico (RE)</span></span>\n</a>\n' +
+      '<button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu">' + I.menu + "</button>\n" +
+      '<nav class="nav" id="menu" aria-label="Menu principale">\n' +
+      links.map(function (l) { return '<a href="' + l[1] + '">' + l[0] + "</a>"; }).join("\n") + "\n" +
+      socialIcons(S, "nav-social") + '\n<a class="btn btn-sky" href="' + h + '#tesseramento">Diventa socio</a>\n</nav>\n</div>\n</header>';
+  }
+
+  function footerSlot(C) {
+    var S = C.sito || {}, PZ = C.piazza || {};
+    var social = [["Instagram", S.instagram_nome, S.instagram, "camera"], ["Facebook", S.facebook_nome, S.facebook, "people"],
+      ["La Piazza", "Il giornale del paese", PZ.link, "news"], ["Meteo", "Previsioni per Fabbrico", "https://www.3bmeteo.com/meteo/fabbrico/", "sun"]];
+    var cards = social.filter(function (s) { return safeUrl(s[2]); }).map(function (s) {
+      return '<a class="social-card" href="' + a(s[2]) + '"><span class="social-ico">' + I[s[3]] + "</span><span><strong>" + t(s[0]) + "</strong><small>" + t(s[1]) + "</small></span></a>";
+    }).join("\n");
+    return '<div class="footer-top">\n<div class="reveal">\n<span class="eyebrow light">Contatti</span>\n<h2>Scrivici, rispondiamo volentieri.</h2>\n' +
+      '<a class="mail" href="mailto:' + a(S.email) + '">' + t(S.email) + "</a>\n" +
+      '<form class="newsletter" data-newsletter novalidate>\n<label for="nl-email">Ricevi le novità della Pro Loco via email</label>\n<div class="nl-row">' +
+      '<input id="nl-email" name="email" type="email" autocomplete="email" placeholder="la-tua@email.it" required>' +
+      '<input class="hp" name="sito_web" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+      '<button class="btn btn-sky" type="submit">Iscriviti</button></div>\n' +
+      '<label class="nl-check"><input type="checkbox" name="ok" required> Accetto l’<a href="privacy.html">informativa privacy</a></label>\n' +
+      '<p class="nl-msg" role="status"></p>\n</form>\n</div>\n' +
+      '<div class="footer-social reveal d1">\n<span class="footer-label">Seguici</span>\n<div class="social-grid">\n' + cards + "\n</div>\n</div>\n</div>\n" +
+      '<div class="footer-info reveal">\n<div>' + I.pin + "<span><small>Sede</small>" + t(S.sede) + "</span></div>\n" +
+      "<div>" + I.clock + "<span><small>Quando ci trovi</small>" + t(S.orari) + "</span></div>\n" +
+      "<div>" + I.phone + "<span><small>Telefono</small>" + t(S.telefono) + "</span></div>\n</div>\n" +
+      '<svg class="wordmark" viewBox="0 0 1000 170" aria-hidden="true"><text x="0" y="150" textLength="1000" lengthAdjust="spacingAndGlyphs">Fabbrico</text></svg>\n' +
+      '<div class="legal">\n<span>© ' + (C._anno || new Date().getFullYear()) + " Pro Loco Fabbrico APS · Associazione di Promozione Sociale · " + t(S.sede) + " · C.F. " + t(S.codice_fiscale) + "</span>\n" +
+      '<span><a href="index.html#trasparenza">Trasparenza</a> · <a href="privacy.html">Privacy e cookie</a> · <a href="admin.html">Area riservata</a></span>\n</div>';
+  }
+
+  function footer(C) {
+    return '<footer class="site-footer" id="contatti">\n<div class="wrap">\n' + slot("footer", footerSlot(C)) + "\n</div>\n</footer>";
+  }
+
+  function postCard(p, extra, ctx) {
+    var key = CAT[p.categoria] || "notizie";
+    var url = mediaUrl(ctx, p.file) || safeUrl(p.link) || "archivio.html";
+    return '<a class="post reveal' + (extra || "") + '" href="' + a(url) + '" data-cat="' + key + '">\n<span class="meta"><span>' + dataIt(p.data) +
+      '</span><span class="pill">' + t(p.categoria) + "</span></span>\n<h3>" + t(p.titolo) + "</h3>\n<p>" + t(p.riassunto) + '</p>\n<span class="more">Leggi ' + I.arrow + "</span>\n</a>";
+  }
+  function sortedPosts(C) {
+    return arr((C.articoli || {}).articoli).slice().sort(function (x, y) { return String(y.data || "").localeCompare(String(x.data || "")); });
+  }
+
+  /* ---------------------------------------------------------------- home */
+  function nextInfo(C) {
+    var N = C.prossimo || {};
+    if (!N.attivo) return null;
+    var st = parseStart(N.inizio);
+    return {
+      N: N, start: st,
+      giorno: N.giorno || (st ? st.giorno : ""),
+      orario: N.orario || (st ? "dalle " + st.ora : ""),
+    };
+  }
+
+  function heroSlot(C) {
+    var S = C.sito || {}, ASS = C.associazione || {}, nx = nextInfo(C);
+    var btn = nx ? '<a class="btn btn-sky" href="#prossimo">Il prossimo evento ' + I.arrow + "</a>" : '<a class="btn btn-sky" href="#eventi">Il calendario ' + I.arrow + "</a>";
+    var sticker = nx ? '<a class="sticker" href="#prossimo"><small>Prossimo evento</small><strong>' + t(nx.N.etichetta) + "</strong></a>" : "";
+    return '<section class="hero">\n<div class="wrap hero-grid">\n<div class="hero-text">\n<span class="eyebrow light reveal">Dal ' + t(ASS.anno_fondazione) + " per il nostro paese</span>\n" +
+      '<h1 class="reveal d1">' + t(S.hero_titolo) + ' <span class="accent">' + t(S.hero_titolo_colorato) + "</span></h1>\n" +
+      '<p class="lead reveal d2">' + t(S.hero_testo) + "</p>\n" +
+      '<div class="actions reveal d3">\n' + btn + '\n<a class="btn btn-ghost" href="#tesseramento">Diventa socio</a>\n</div>\n' +
+      '<div class="hero-social reveal d3"><span>Seguici</span>' + socialIcons(S, "social-pills") + "</div>\n</div>\n" +
+      '<div class="hero-art reveal d2">\n<div class="arch"><img src="' + LOGO + '" alt="Logo della Pro Loco Fabbrico" width="440" height="340"></div>\n' + sticker + "\n</div>\n</div>\n</section>";
+  }
+
+  function marqueeSlot(C) {
+    var nx = nextInfo(C), names = [];
+    if (nx) names.push((nx.N.titolo || "") + " " + (nx.N.titolo_colorato || "") + (nx.start ? " · " + (nx.N.etichetta || "").split("·").pop().trim() : ""));
+    arr((C.eventi || {}).eventi).forEach(function (e) { names.push(e.titolo); });
+    names.push("Lotteria", "La Piazza", "Tesseramento");
+    var m = names.map(function (n) { return "<span>" + t(n) + "</span>"; }).join("");
+    return '<div class="marquee" aria-hidden="true"><div class="marquee-track">' + m + m + "</div></div>";
+  }
+
+  function nextSlot(C, ctx) {
+    var nx = nextInfo(C);
+    if (!nx) return "";
+    var N = nx.N, S = C.sito || {};
+    var big = mediaUrl(ctx, N.locandina);
+    var maps = "https://www.google.com/maps/search/?api=1&amp;query=" + encodeURIComponent(((N.luogo || "") + " " + (N.comune || "")).trim()).replace(/%20/g, "+");
+    var poster = big ? '<a class="poster reveal" href="' + a(big) + '" aria-label="Apri la locandina">\n<img src="' + a(big) + '" alt="' + a(N.descrizione_locandina) + '" width="600" height="848" loading="lazy">\n</a>' : "";
+    var cd = nx.start ? '<div class="countdown reveal d2" data-target="' + nx.start.iso + '">\n<div><b data-unit="d">–</b><small>giorni</small></div>\n<div><b data-unit="h">–</b><small>ore</small></div>\n<div><b data-unit="m">–</b><small>minuti</small></div>\n<div><b data-unit="s">–</b><small>secondi</small></div>\n</div>' : "";
+    var dl = big ? '<a class="btn btn-outline" href="' + a(big) + '" download>' + I.download + " Locandina</a>" : "";
+    return '<section class="section next" id="prossimo">\n<div class="wrap next-grid' + (big ? "" : " no-poster") + '">\n' + poster + '\n<div class="next-info">\n' +
+      '<span class="eyebrow reveal">Prossimo evento</span>\n<h2 class="reveal d1">' + t(N.titolo) + " <span>" + t(N.titolo_colorato) + "</span></h2>\n" +
+      '<div class="when reveal d2">\n<div><small>Quando</small><strong>' + t(nx.giorno) + "</strong><span>" + t(nx.orario) + "</span></div>\n" +
+      "<div><small>Dove</small><strong>" + t(N.luogo) + "</strong><span>" + t(N.comune) + "</span></div>\n" +
+      "<div><small>Com’è</small><strong>" + t(N.tipo) + "</strong></div>\n</div>\n" + cd + '\n<div class="actions reveal d3">\n' +
+      '<a class="btn btn-navy" href="' + maps + '">' + I.pin + " Come arrivare</a>\n" + dl + "\n</div>\n" +
+      '<div class="follow reveal">\n<span>Foto e aggiornamenti della serata:</span>\n<div class="follow-links">\n' +
+      (safeUrl(S.instagram) ? '<a href="' + a(S.instagram) + '">' + I.camera + " Instagram</a>\n" : "") +
+      (safeUrl(S.facebook) ? '<a href="' + a(S.facebook) + '">' + I.people + " Facebook</a>\n" : "") +
+      "</div>\n</div>\n</div>\n</div>\n</section>";
+  }
+
+  function eventsSlot(C) {
+    var EV = C.eventi || {}, events = arr(EV.eventi), LOT = C.lotteria || {}, DIR = C.direttivo || {}, ASS = C.associazione || {};
+    var members = arr(DIR.cariche).length + arr(DIR.consiglieri).length;
+    var cards = events.map(function (ev, i) {
+      return '<article class="event ' + (COLORE[ev.colore] || "") + " reveal" + (i % 2 ? " d1" : "") + '">\n<span class="month">' + t(ev.mese) + "</span>\n<h3>" + t(ev.titolo) + "</h3>\n<p>" + t(ev.testo) + "</p>\n" +
+        (ev.da_definire ? '<span class="pill pill-red">Da definire</span>\n' : "") + "</article>";
+    }).join("\n");
+    return '<section class="section" id="eventi">\n<div class="wrap">\n<div class="stats">\n' +
+      '<div class="stat reveal"><strong>' + events.length + "</strong><span>eventi nel calendario " + t(EV.anno) + "</span></div>\n" +
+      '<div class="stat reveal d1"><strong>' + arr(LOT.premi).length + "</strong><span>premi nella lotteria " + t(LOT.premi_anno) + "</span></div>\n" +
+      '<div class="stat reveal d2"><strong>' + members + "</strong><span>volontari nel direttivo</span></div>\n" +
+      '<div class="stat reveal d3"><strong>' + t(ASS.anno_fondazione) + "</strong><span>l’anno in cui siamo nati</span></div>\n</div>\n" +
+      '<div class="section-head">\n<div class="reveal"><span class="eyebrow">Calendario ' + t(EV.anno) + "</span><h2>Un anno di feste.</h2></div>\n" +
+      '<p class="reveal d1">' + t(EV.sottotitolo) + "</p>\n</div>\n" + '<div class="events">\n' + cards + "\n</div>\n</div>\n</section>";
+  }
+
+  function ticket(C, home) {
+    var LOT = C.lotteria || {};
+    var actions = home ? '<div class="actions">\n<a class="btn btn-sky" href="lotteria.html#estrazione">Numeri estratti ' + I.arrow + '</a>\n<a class="btn btn-ghost" href="lotteria.html#premi">Tutti i premi</a>\n</div>' : "";
+    var title = home ? "Lotteria di Idea Verde" : "Edizione " + t(LOT.anno);
+    var text = home ? "L’intero incasso viene ripartito tra le associazioni di volontariato di Fabbrico. I premi li offrono artisti, negozi e artigiani del paese."
+      : "I biglietti si trovano nei negozi e nelle attività di Fabbrico. L’elenco dei premi " + t(LOT.anno) + " sarà pubblicato qui prima dell’inizio della vendita.";
+    var big = home ? '<div><div class="big-num">' + arr(LOT.premi).length + '</div><div class="big-cap">premi nel ' + t(LOT.premi_anno) + "</div></div>" : "";
+    return '<div class="ticket reveal">\n<div class="ticket-main">\n<span class="eyebrow light">' + (home ? "Solidarietà" : "Prossima edizione") + "</span>\n<h2>" + title + "</h2>\n<p>" + text + "</p>\n" + actions + "\n</div>\n" +
+      '<div class="ticket-stub">\n' + big + "\n<dl>\n<div><dt>Biglietti</dt><dd>Da " + t(LOT.inizio_vendita) + " nei negozi di Fabbrico</dd></div>\n" +
+      "<div><dt>Prezzo</dt><dd>" + t(LOT.prezzo) + "</dd></div>\n<div><dt>Estrazione</dt><dd>" + t(LOT.estrazione) + "</dd></div>\n</dl>\n</div>\n</div>";
+  }
+
+  function lotterySlot(C) {
+    return '<section class="section tight" id="lotteria">\n<div class="wrap">\n' + ticket(C, true) + "\n</div>\n</section>";
+  }
+
+  function newsSlot(C, ctx) {
+    var posts = sortedPosts(C).slice(0, 3).map(function (p, i) { return postCard(p, " d" + i, ctx); }).join("\n");
+    return '<section class="section tight" id="notizie">\n<div class="wrap">\n<div class="section-head">\n<div class="reveal"><span class="eyebrow">Bacheca</span><h2>Ultimi articoli</h2></div>\n' +
+      '<a class="btn btn-outline reveal d1" href="archivio.html">Tutti gli articoli ' + I.arrow + "</a>\n</div>\n" + '<div class="posts">\n' + posts + "\n</div>\n</div>\n</section>";
+  }
+
+  function piazzaSlot(C) {
+    var PZ = C.piazza || {};
+    var tags = arr(PZ.sezioni).map(function (x) { return '<span class="pill">' + t(x) + "</span>"; }).join("");
+    return '<section class="section tight" id="lapiazza">\n<div class="wrap">\n<div class="piazza reveal">\n' +
+      '<div class="paper-mock" aria-hidden="true">\n<div class="mast">La Piazza</div>\n<div class="sub">Il giornale di Fabbrico</div>\n<div class="img"></div>\n<div class="lines"><i></i><i></i><i></i></div>\n</div>\n' +
+      '<div class="copy">\n<span class="eyebrow">Il giornale del paese</span>\n<div class="masthead">La Piazza</div>\n<p>' + t(PZ.testo) + "</p>\n" +
+      '<div class="tags">' + tags + '</div>\n<div class="row">\n<a class="btn btn-navy" href="' + a(safeUrl(PZ.link) || "#") + '">Leggi La Piazza online ' + I.arrow + "</a>\n" +
+      "<span><strong>Prossima uscita:</strong> " + t(PZ.prossima_uscita) + "</span>\n</div>\n</div>\n</div>\n</div>\n</section>";
+  }
+
+  function aboutSlot(C) {
+    var ASS = C.associazione || {}, DIR = C.direttivo || {}, S = C.sito || {};
+    var board = arr(DIR.cariche).map(function (m) {
+      return '<div class="member"><span class="avatar" aria-hidden="true">' + t(initials(m.nome)) + "</span><span><small>" + t(m.ruolo) + "</small><strong>" + t(m.nome) + "</strong></span></div>";
+    }).join("\n");
+    var council = arr(DIR.consiglieri).filter(Boolean);
+    return '<section class="section tight" id="associazione">\n<div class="wrap about">\n<div class="text">\n<span class="eyebrow reveal">Chi siamo</span>\n' +
+      '<h2 class="reveal d1">Un gruppo di volontari, aperto a tutti.</h2>\n<p class="reveal">' + t(ASS.testo) + "</p>\n" + '<p class="small reveal">' + t(ASS.nota) + "</p>\n" +
+      '<h3 class="board-title reveal">Il consiglio direttivo</h3>\n<div class="board reveal">\n' + board + "\n</div>\n" +
+      (council.length ? '<p class="council reveal"><strong>Consiglieri:</strong> ' + t(council.join(", ")) + ".</p>\n" : "") + "</div>\n" +
+      '<aside class="join reveal d2" id="socio">\n<h3>Diventa socio o volontario</h3>\n<ol><li>Scrivici o passa a un nostro evento</li><li>Compila il modulo online</li><li>Versa la quota annuale di ' + t(S.quota) + "</li></ol>\n" +
+      "<p>Possono iscriversi anche i non residenti, come soci ordinari o sostenitori. Vuoi solo dare una mano? Puoi entrare come volontario anche senza essere socio.</p>\n" +
+      '<a class="btn btn-navy" href="#tesseramento">Compila il modulo ' + I.arrow + "</a>\n</aside>\n</div>\n</section>";
+  }
+
+  function field(id, label, opt) {
+    opt = opt || {};
+    var req = opt.req !== false;
+    return '<div class="field ' + (opt.size || "") + '"><label for="' + id + '">' + label + (req ? ' <span class="req" aria-hidden="true">*</span>' : "") +
+      '</label><input id="' + id + '" name="' + id + '" type="' + (opt.type || "text") + '"' + (opt.ac ? ' autocomplete="' + opt.ac + '"' : "") +
+      (opt.max ? ' maxlength="' + opt.max + '"' : ' maxlength="120"') + (req ? " required" : "") + "></div>";
+  }
+  function choice(name, val, label, checked) {
+    return '<label class="choice"><input type="radio" name="' + name + '" value="' + val + '"' + (checked ? " checked" : "") + ">" + label + "</label>";
+  }
+  function check(id, label, req) {
+    return '<label class="check" for="' + id + '"><input id="' + id + '" name="' + id + '" type="checkbox"' + (req ? " required" : "") + "><span>" + label + (req ? ' <span class="req" aria-hidden="true">*</span>' : "") + "</span></label>";
+  }
+  function step(n, title, inner, note) {
+    return '<fieldset class="step reveal"><legend><span>' + n + "</span>" + title + '</legend><div class="grid">' + (note ? '<p class="note">' + note + "</p>" : "") + inner + "</div></fieldset>";
+  }
+
+  function signupSlot(C) {
+    var S = C.sito || {};
+    var form = '<form class="form" data-iscrizione novalidate>\n' +
+      step(1, "Tipo di iscrizione", '<div class="choices">' + choice("tipo", "persona", "Persona", true) + choice("tipo", "impresa", "Impresa") + choice("tipo", "associazione", "Associazione") +
+        '</div><div class="choices">' + choice("categoria", "ordinario", "Socio ordinario", true) + choice("categoria", "sostenitore", "Socio sostenitore (quota libera in più)") + "</div>", "Quota annuale: " + t(S.quote_dettaglio)) + "\n" +
+      step(2, "I tuoi dati", field("nome", "Nome", { ac: "given-name" }) + field("cognome", "Cognome", { ac: "family-name" }) + field("nascita_luogo", "Luogo di nascita") +
+        field("nascita_data", "Data di nascita", { type: "date" }) + field("cf", "Codice fiscale", { size: "full", max: 16 })) + "\n" +
+      step(3, "Residenza e contatti", field("indirizzo", "Via e numero civico", { size: "full", ac: "street-address" }) + field("cap", "CAP", { size: "small", ac: "postal-code", max: 5 }) +
+        field("comune", "Comune", { ac: "address-level2" }) + field("provincia", "Provincia", { size: "third", ac: "address-level1", max: 30 }) +
+        field("telefono", "Telefono", { type: "tel", ac: "tel", max: 30 }) + field("email", "Email", { type: "email", ac: "email" })) + "\n" +
+      step(4, "Solo per i minorenni", field("genitore", "Nome e cognome del genitore o tutore", { size: "full", req: false }) + field("genitore_cf", "Codice fiscale del genitore", { size: "full", req: false, max: 16 }),
+        "I soci minorenni si iscrivono con il consenso di un genitore, che vota in assemblea al loro posto.") + "\n" +
+      step(5, "Pagamento", '<div class="choices">' + choice("pagamento", "contanti", "In contanti alla consegna della tessera", true) + choice("pagamento", "bonifico", "Bonifico: IBAN " + t(S.iban)) + "</div>") + "\n" +
+      step(6, "Consensi", '<div class="checks">' + check("c_statuto", 'Ho letto lo <a href="#trasparenza">statuto</a> e ne condivido le finalità', true) +
+        check("c_privacy", 'Ho letto l’<a href="privacy.html">informativa privacy</a> e acconsento al trattamento dei miei dati', true) +
+        check("c_foto", "Acconsento alla pubblicazione di foto e video degli eventi in cui compaio") +
+        check("c_newsletter", "Voglio ricevere via email le novità della Pro Loco e de La Piazza") +
+        check("c_volontario", "Mi piacerebbe dare una mano come volontario agli eventi") + "</div>") + "\n" +
+      '<input class="hp" name="sito_web" tabindex="-1" autocomplete="off" aria-hidden="true">\n' +
+      '<div class="submit-row">\n<button class="btn btn-sky" type="submit">Invia la richiesta ' + I.arrow + "</button>\n<span>La domanda viene approvata dal Consiglio Direttivo.</span>\n</div>\n" +
+      '<p class="form-notice" role="status" tabindex="-1" hidden></p>\n</form>';
+    return '<section class="section signup on-dark" id="tesseramento">\n<div class="wrap">\n<span class="eyebrow reveal">Tesseramento</span>\n<h2 class="reveal d1">Iscriviti alla Pro Loco.</h2>\n' +
+      '<p class="intro reveal d2">Bastano 3 minuti. Compila il modulo e ti contatteremo per consegnarti la tessera. I campi con <span class="req">*</span> sono obbligatori.</p>\n' + form + "\n</div>\n</section>";
+  }
+
+  function docRow(d, ctx) {
+    var url = mediaUrl(ctx, d.file) || safeUrl(d.link);
+    return '<a class="doc" href="' + a(url || "#trasparenza") + '"><span class="ico-box">' + I.doc + "</span><span>" + t(d.titolo) + '</span><span class="kind">' + (url ? "PDF" : "Da caricare") + "</span></a>";
+  }
+  function docsSlot(C, ctx) {
+    var rows = arr((C.documenti || {}).documenti).map(function (d) { return docRow(d, ctx); }).join("\n");
+    return '<section class="section" id="trasparenza">\n<div class="wrap docs">\n<div class="reveal">\n<span class="eyebrow">Trasparenza</span>\n<h2>Documenti dell’associazione.</h2>\n' +
+      '<p class="lead">Bilanci, rendiconti e contributi pubblici ricevuti, come previsto per gli enti del Terzo settore.</p>\n</div>\n<div class="doc-list reveal d1">\n' + rows + "\n</div>\n</div>\n</section>";
+  }
+
+  /* ---------------------------------------------------------------- altre pagine */
+  function pageHero(eyebrow, title, text, extra) {
+    return '<section class="page-hero"' + (extra ? ' style="padding-bottom:120px"' : "") + '>\n<div class="wrap">\n<span class="eyebrow light">' + eyebrow + "</span>\n<h1>" + title + "</h1>\n<p>" + text + "</p>\n" + (extra || "") + "</div>\n</section>";
+  }
+
+  function archiveSlot(C, ctx) {
+    var posts = sortedPosts(C);
+    var keys = [["tutti", "Tutti", posts.length]].concat(Object.keys(CAT).map(function (l) {
+      return [CAT[l], l, posts.filter(function (p) { return CAT[p.categoria] === CAT[l]; }).length];
+    })).filter(function (k) { return k[2]; });
+    var filters = keys.map(function (k) { return '<button class="filter" type="button" data-cat="' + k[0] + '" aria-pressed="' + (k[0] === "tutti") + '">' + k[1] + " <span>" + k[2] + "</span></button>"; }).join("\n");
+    var years = [];
+    posts.forEach(function (p) {
+      var y = String(p.data || "").slice(0, 4) || "—";
+      if (!years.length || years[years.length - 1][0] !== y) years.push([y, []]);
+      years[years.length - 1][1].push(p);
+    });
+    return '<div class="filters" role="group" aria-label="Filtra per categoria">\n' + filters + "\n</div>\n" +
+      years.map(function (y) { return '<section class="year"><h2>' + t(y[0]) + '</h2><div class="timeline">' + y[1].map(function (p) { return postCard(p, "", ctx); }).join("\n") + "</div></section>"; }).join("\n");
+  }
+
+  function lotteryPageSlot(C) {
+    var LOT = C.lotteria || {}, S = C.sito || {};
+    var nums = arr(LOT.numeri_estratti).map(function (n) { return String(n).trim(); }).filter(Boolean);
+    var estr = nums.length
+      ? '<ol class="numbers">' + nums.map(function (n, i) { return "<li><small>" + (i + 1) + "° premio</small><b>" + t(n) + "</b></li>"; }).join("") + "</ol>"
+      : '<p class="box reveal">I numeri vincenti verranno pubblicati qui subito dopo l’estrazione. Per informazioni sul ritiro dei premi scrivi a <a href="mailto:' + a(S.email) + '?subject=Lotteria%20Idea%20Verde">' + t(S.email) + "</a>.</p>";
+    var prizes = arr(LOT.premi).map(function (p, i) { return '<li class="prize"><b>' + (i + 1) + "</b><span>" + t(p.premio) + "<small>Offerto da " + t(p.offerto_da) + "</small></span></li>"; }).join("\n");
+    return ticket(C, false) + '\n<section id="estrazione">\n<span class="eyebrow reveal">Estrazione</span>\n<h2 class="title reveal">Numeri estratti</h2>\n' + estr + "\n</section>\n" +
+      '<section id="premi">\n<span class="eyebrow reveal">Edizione ' + t(LOT.premi_anno) + '</span>\n<h2 class="title reveal">I ' + arr(LOT.premi).length + " premi dell’ultima edizione</h2>\n" +
+      '<ol class="prizes">\n' + prizes + "\n</ol>\n</section>";
+  }
+
+  function privacySlot(C) {
+    var S = C.sito || {};
+    var mail = '<a href="mailto:' + a(S.email) + '">' + t(S.email) + "</a>";
+    function ul(items) { return "<ul>" + items.map(function (i) { return "<li>" + i + "</li>"; }).join("") + "</ul>"; }
+    return "<h2>Chi tratta i tuoi dati</h2><p>Titolare del trattamento è la <strong>Pro Loco Fabbrico APS</strong>, " + t(S.sede) + ", C.F. " + t(S.codice_fiscale) + ". Per qualsiasi richiesta: " + mail + ".</p>" +
+      "<h2>Quali dati raccogliamo</h2>" + ul([
+        "<strong>Tesseramento:</strong> i dati che inserisci nel modulo online (nome e cognome, luogo e data di nascita, codice fiscale, indirizzo, telefono, email; per i minorenni anche nome e codice fiscale di un genitore o tutore) e le tue scelte sui consensi.",
+        "<strong>Newsletter:</strong> l’indirizzo email che ci lasci per ricevere le novità.",
+        "<strong>Contatti:</strong> i dati che ci scrivi quando ci mandi una email.",
+        "<strong>Statistiche:</strong> contiamo le visite solo come numeri complessivi per giorno (pagine viste, sito di provenienza come Google o Instagram, telefono o computer). Non usiamo cookie, non salviamo nulla sul tuo dispositivo e non registriamo indirizzi IP o altri dati che ti identifichino.",
+        "<strong>Navigazione:</strong> il servizio che ospita il sito (GitHub Pages) può registrare l’indirizzo IP del tuo dispositivo per motivi tecnici e di sicurezza. I caratteri tipografici sono caricati dal sito stesso."]) +
+      "<h2>Dove sono conservati</h2><p>I dati del modulo di tesseramento, della newsletter e le statistiche sono conservati nel database Firebase (Google Cloud) della Pro Loco, su server in Europa. Possono leggerli solo i componenti del Consiglio Direttivo, con un accesso personale.</p>" +
+      "<h2>Perché li usiamo e su quale base</h2>" + ul([
+        "Gestire la tua iscrizione e il rapporto associativo (convocazioni, quote, tessera): è necessario per l’adesione all’associazione (art. 6.1.b GDPR).",
+        "Tenere il libro soci e rispettare gli obblighi di legge e dello statuto, anche contabili e fiscali (art. 6.1.c GDPR).",
+        "Pubblicare foto e video degli eventi in cui compari, inviarti le novità via email, contattarti come volontario: solo se ci dai il consenso, che puoi ritirare quando vuoi (art. 6.1.a GDPR).",
+        "Contare le visite in forma anonima e aggregata, per capire quali pagine sono utili: legittimo interesse dell’associazione (art. 6.1.f GDPR)."]) +
+      "<h2>Chi può vederli</h2><p>I dati sono trattati dai componenti del Consiglio Direttivo e dai volontari incaricati, solo per le finalità indicate. Non li vendiamo e non li cediamo ad altri, salvo quando lo richiede la legge. [INDICARE EVENTUALI ALTRI DESTINATARI, AD ESEMPIO UNPLI PER LA TESSERA]</p>" +
+      "<h2>Per quanto tempo li conserviamo</h2><p>Per tutta la durata dell’iscrizione e, dopo, per il tempo richiesto dagli obblighi di legge. Le richieste di iscrizione non accolte vengono cancellate. L’email della newsletter resta finché non chiedi di toglierla. [DA CONFERMARE CON IL DIRETTIVO]</p>" +
+      "<h2>I tuoi diritti</h2><p>Puoi chiedere in ogni momento di vedere, correggere o cancellare i tuoi dati, limitarne l’uso, opporti al trattamento o riceverne una copia (artt. 15-22 GDPR), scrivendo a " + mail +
+      ". Se ritieni che i tuoi dati siano trattati in modo non corretto puoi presentare reclamo al Garante per la protezione dei dati personali.</p>";
+  }
+
+  /* ---------------------------------------------------------------- pagine */
+  var PAGES = {
+    "index.html": { body: "home", page: "home", title: "Pro Loco Fabbrico – Eventi, lotteria e tesseramento",
+      desc: "Pro Loco Fabbrico APS: il prossimo evento, il calendario, la Lotteria di Idea Verde, La Piazza, il tesseramento e i contatti.",
+      slots: [["hero", heroSlot], ["marquee", marqueeSlot], ["prossimo", nextSlot], ["eventi", eventsSlot], ["lotteria", lotterySlot], ["notizie", newsSlot],
+        ["piazza", piazzaSlot], ["associazione", aboutSlot], ["tesseramento", signupSlot], ["documenti", docsSlot]] },
+    "archivio.html": { body: "inner", page: "archivio", title: "Archivio articoli – Pro Loco Fabbrico", desc: "Tutti gli articoli della Pro Loco Fabbrico: avvisi ai soci, trasparenza, eventi e notizie.",
+      hero: function () { return pageHero("Archivio", "Tutti gli articoli.", "Notizie, avvisi ai soci, eventi e documenti pubblicati dalla Pro Loco, dal più recente al più vecchio."); },
+      content: "content", slots: [["archivio", archiveSlot]] },
+    "lotteria.html": { body: "inner", page: "lotteria", title: "Lotteria di Idea Verde – Pro Loco Fabbrico",
+      desc: "Lotteria di Idea Verde della Pro Loco Fabbrico: biglietti, estrazione, numeri vincenti e premi. Il ricavato va alle associazioni di volontariato del paese.",
+      hero: function () { return pageHero("Solidarietà", "Lotteria di Idea Verde.", "L’intero incasso viene ripartito tra le associazioni di volontariato di Fabbrico. I premi sono offerti da artisti, negozi e artigiani del paese: grazie a tutti!"); },
+      content: "content", slots: [["lotteria-pagina", lotteryPageSlot]] },
+    "privacy.html": { body: "inner", page: "privacy", title: "Privacy e cookie – Pro Loco Fabbrico", desc: "Informativa sul trattamento dei dati personali della Pro Loco Fabbrico APS.",
+      hero: function () { return pageHero("Privacy e cookie", "Informativa sui dati.", "Come la Pro Loco Fabbrico usa i dati personali di chi visita il sito, ci scrive o si iscrive all’associazione. Ultimo aggiornamento: [DATA DI APPROVAZIONE]"); },
+      content: "content prose", slots: [["privacy", privacySlot]] },
+    "404.html": { body: "inner", page: "404", title: "Pagina non trovata – Pro Loco Fabbrico", desc: "La pagina cercata non esiste.", extraHead: '<base href="/prolocofabbrico/">\n<meta name="robots" content="noindex">\n', nostats: true,
+      hero: function () { return pageHero("Errore 404", "Questa pagina non c’è.", "Forse il link è vecchio o l’indirizzo è cambiato. Riparti dalla home o guarda l’archivio degli articoli.",
+        '<div class="actions" style="margin-top:32px">\n<a class="btn btn-sky" href="index.html">Vai alla home ' + I.arrow + '</a>\n<a class="btn btn-ghost" href="archivio.html">Archivio articoli</a>\n</div>\n'); },
+      slots: [] },
+    "admin.html": { body: "inner admin-page", page: "admin", title: "Area riservata – Pro Loco Fabbrico", desc: "Gestione del sito della Pro Loco Fabbrico.", extraHead: '<meta name="robots" content="noindex, nofollow">\n', nostats: true, admin: true,
+      hero: function () { return pageHero("Area riservata", "Pannello della Pro Loco.", "Contenuti del sito, statistiche delle visite, iscrizioni e newsletter. Si entra con lo stesso utente del gestionale del direttivo."); },
+      content: "content admin", slots: [] },
+    "scarica.html": { body: "inner", page: "scarica", title: "Documento – Pro Loco Fabbrico", desc: "Apertura di un documento della Pro Loco.", extraHead: '<meta name="robots" content="noindex">\n', nostats: true,
+      hero: function () { return pageHero("Documento", "Apro il documento…", "Se non si apre da solo, controlla la connessione e ricarica la pagina."); }, slots: [] },
+  };
+
+  function renderSlots(name, C, ctx) {
+    var P = PAGES[name], out = {};
+    (P.slots || []).concat([["footer", footerSlot]]).forEach(function (s) { out[s[0]] = s[1](C, ctx); });
+    return out;
+  }
+
+  function renderPage(name, C, ctx) {
+    var P = PAGES[name], url = BASE + (name === "index.html" ? "" : name), S = C.sito || {};
+    var main = (P.slots || []).map(function (s) { return slot(s[0], s[1](C, ctx)); }).join("\n\n");
+    if (P.content) main = '<div class="' + P.content + '">\n' + main + (P.admin ? '<div id="admin-app"><p class="box">Caricamento…</p></div>' : "") + "\n</div>";
+    if (P.hero) main = P.hero() + "\n" + main;
+    var cfg = ctx.firebase || {};
+    var head = '<!doctype html>\n<html lang="it">\n<head>\n<meta charset="utf-8">\n' + (P.extraHead || "") +
+      '<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>' + t(P.title) + "</title>\n" +
+      '<meta name="description" content="' + a(P.desc) + '">\n<link rel="canonical" href="' + url + '">\n' +
+      '<meta property="og:type" content="website">\n<meta property="og:site_name" content="Pro Loco Fabbrico">\n' +
+      '<meta property="og:title" content="' + a(P.title) + '">\n<meta property="og:description" content="' + a(P.desc) + '">\n' +
+      '<meta property="og:url" content="' + url + '">\n<meta property="og:image" content="' + BASE + LOGO + '">\n<meta property="og:locale" content="it_IT">\n' +
+      '<meta name="theme-color" content="#0B3C78">\n<link rel="icon" type="image/png" href="' + LOGO + '">\n' +
+      '<link rel="preload" href="fonts/montserrat.woff" as="font" type="font/woff" crossorigin>\n<link rel="stylesheet" href="css/style.css">\n' +
+      "<script>document.documentElement.classList.add('js')</script>\n</head>";
+    var data = ' data-page="' + P.page + '" data-version="' + hash(C) + '" data-media="' + a((ctx.builtMedia || []).join(",")) + '"' +
+      ' data-fb-project="' + a(cfg.projectId || "") + '" data-fb-key="' + a(cfg.apiKey || "") + '"' + (P.nostats ? ' data-nostats="1"' : "");
+    var scripts = '<script src="js/render.js"></script>\n<script src="js/main.js"></script>\n';
+    if (P.admin) {
+      scripts += '<script type="application/json" id="plf-content">' + JSON.stringify(C).replace(/</g, "\\u003c") + "</script>\n" +
+        '<script>window.PLF_FIREBASE = ' + JSON.stringify(cfg).replace(/</g, "\\u003c") + ";</script>\n" +
+        '<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>\n' +
+        '<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>\n' +
+        '<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>\n' +
+        '<script src="js/admin.js"></script>\n';
+    }
+    return head + '\n<body class="' + P.body + '"' + data + ">\n" + header(C, name === "index.html") + '\n<main id="contenuto">\n' + main + "\n</main>\n\n" + footer(C) + "\n" + scripts + "</body>\n</html>\n";
+  }
+
+  return {
+    BASE: BASE, SECTIONS: SECTIONS, PAGES: PAGES, CAT: CAT,
+    renderPage: renderPage, renderSlots: renderSlots, hash: hash, mediaIds: mediaIds, placeholders: placeholders,
+    parseStart: parseStart, dataIt: dataIt, esc: t, attr: a, safeUrl: safeUrl, icons: I,
+  };
+});

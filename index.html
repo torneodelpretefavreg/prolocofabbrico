@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="css/style.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
-<body class="home">
+<body class="home" data-page="home" data-version="1o5y0a8" data-media="" data-fb-project="proloco-fabbrico" data-fb-key="AIzaSyDNDyh4671mqETRzEYyBnrjg_SvMwlRWEI">
 <a class="skip" href="#contenuto">Vai al contenuto</a>
 <header class="site-header">
 <div class="wrap header-row">
@@ -41,7 +41,7 @@
 </div>
 </header>
 <main id="contenuto">
-<section class="hero">
+<div data-slot="hero" class="slot"><section class="hero">
 <div class="wrap hero-grid">
 <div class="hero-text">
 <span class="eyebrow light reveal">Dal 2017 per il nostro paese</span>
@@ -58,14 +58,14 @@
 <a class="sticker" href="#prossimo"><small>Prossimo evento</small><strong>Vigilia · 24/12</strong></a>
 </div>
 </div>
-</section>
+</section></div>
 
-<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Vigilia di Natale al Cascina · 24/12</span><span>Idea Verde</span><span>Fabbrico Run</span><span>Magnalonga</span><span>Festa dello Sport</span><span>Festival Fabbrico</span><span>San Martino</span><span>Vigilia di Natale</span><span>Lotteria</span><span>La Piazza</span><span>Tesseramento</span><span>Vigilia di Natale al Cascina · 24/12</span><span>Idea Verde</span><span>Fabbrico Run</span><span>Magnalonga</span><span>Festa dello Sport</span><span>Festival Fabbrico</span><span>San Martino</span><span>Vigilia di Natale</span><span>Lotteria</span><span>La Piazza</span><span>Tesseramento</span></div></div>
+<div data-slot="marquee" class="slot"><div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Vigilia di Natale al Cascina · 24/12</span><span>Idea Verde</span><span>Fabbrico Run</span><span>Magnalonga</span><span>Festa dello Sport</span><span>Festival Fabbrico</span><span>San Martino</span><span>Vigilia di Natale</span><span>Lotteria</span><span>La Piazza</span><span>Tesseramento</span><span>Vigilia di Natale al Cascina · 24/12</span><span>Idea Verde</span><span>Fabbrico Run</span><span>Magnalonga</span><span>Festa dello Sport</span><span>Festival Fabbrico</span><span>San Martino</span><span>Vigilia di Natale</span><span>Lotteria</span><span>La Piazza</span><span>Tesseramento</span></div></div></div>
 
-<section class="section next" id="prossimo">
+<div data-slot="prossimo" class="slot"><section class="section next" id="prossimo">
 <div class="wrap next-grid">
 <a class="poster reveal" href="img/locandina-vigilia-2026.jpg" aria-label="Apri la locandina">
-<img src="img/locandina-vigilia-2026-600.jpg" alt="Locandina della Vigilia di Natale al Cascina, 24 dicembre, festa al coperto dalle 23:30 in via Cascina 12 a Fabbrico" width="600" height="848" loading="lazy">
+<img src="img/locandina-vigilia-2026.jpg" alt="Locandina della Vigilia di Natale al Cascina, 24 dicembre, festa al coperto dalle 23:30 in via Cascina 12 a Fabbrico" width="600" height="848" loading="lazy">
 </a>
 <div class="next-info">
 <span class="eyebrow reveal">Prossimo evento</span>
@@ -94,9 +94,9 @@
 </div>
 </div>
 </div>
-</section>
+</section></div>
 
-<section class="section" id="eventi">
+<div data-slot="eventi" class="slot"><section class="section" id="eventi">
 <div class="wrap">
 <div class="stats">
 <div class="stat reveal"><strong>7</strong><span>eventi nel calendario 2027</span></div>
@@ -113,19 +113,16 @@
 <span class="month">Aprile</span>
 <h3>Idea Verde</h3>
 <p>La fiera florovivaistica nelle vie del centro, con la Lotteria a favore delle associazioni.</p>
-
 </article>
 <article class="event sky reveal d1">
 <span class="month">25 aprile</span>
 <h3>Fabbrico Run</h3>
 <p>Una corsa per tutti in occasione della Festa della Liberazione.</p>
-
 </article>
 <article class="event  reveal">
 <span class="month">Maggio</span>
 <h3>Magnalonga</h3>
 <p>Passeggiata enogastronomica a tappe nella campagna intorno al paese.</p>
-
 </article>
 <article class="event  reveal d1">
 <span class="month">Giugno</span>
@@ -137,25 +134,22 @@
 <span class="month">Settembre</span>
 <h3>Festival Fabbrico</h3>
 <p>Il festival di fine estate in paese.</p>
-
 </article>
 <article class="event  reveal d1">
 <span class="month">Novembre</span>
 <h3>San Martino</h3>
 <p>La tradizionale festa d’autunno in piazza.</p>
-
 </article>
 <article class="event big reveal">
 <span class="month">Dicembre</span>
 <h3>Vigilia di Natale</h3>
 <p>La festa della notte di Natale, per farsi gli auguri tutti insieme.</p>
-
 </article>
 </div>
 </div>
-</section>
+</section></div>
 
-<section class="section tight" id="lotteria">
+<div data-slot="lotteria" class="slot"><section class="section tight" id="lotteria">
 <div class="wrap">
 <div class="ticket reveal">
 <div class="ticket-main">
@@ -177,9 +171,9 @@
 </div>
 </div>
 </div>
-</section>
+</section></div>
 
-<section class="section tight" id="notizie">
+<div data-slot="notizie" class="slot"><section class="section tight" id="notizie">
 <div class="wrap">
 <div class="section-head">
 <div class="reveal"><span class="eyebrow">Bacheca</span><h2>Ultimi articoli</h2></div>
@@ -206,9 +200,9 @@
 </a>
 </div>
 </div>
-</section>
+</section></div>
 
-<section class="section tight" id="lapiazza">
+<div data-slot="piazza" class="slot"><section class="section tight" id="lapiazza">
 <div class="wrap">
 <div class="piazza reveal">
 <div class="paper-mock" aria-hidden="true">
@@ -229,9 +223,9 @@
 </div>
 </div>
 </div>
-</section>
+</section></div>
 
-<section class="section tight" id="associazione">
+<div data-slot="associazione" class="slot"><section class="section tight" id="associazione">
 <div class="wrap about">
 <div class="text">
 <span class="eyebrow reveal">Chi siamo</span>
@@ -254,30 +248,31 @@
 <a class="btn btn-navy" href="#tesseramento">Compila il modulo <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </aside>
 </div>
-</section>
+</section></div>
 
-<section class="section signup on-dark" id="tesseramento">
+<div data-slot="tesseramento" class="slot"><section class="section signup on-dark" id="tesseramento">
 <div class="wrap">
 <span class="eyebrow reveal">Tesseramento</span>
 <h2 class="reveal d1">Iscriviti alla Pro Loco.</h2>
 <p class="intro reveal d2">Bastano 3 minuti. Compila il modulo e ti contatteremo per consegnarti la tessera. I campi con <span class="req">*</span> sono obbligatori.</p>
-<form class="form" action="#tesseramento" method="post">
-<fieldset class="step reveal"><legend><span>1</span>Tipo di iscrizione</legend><div class="grid"><p class="note">Quota annuale: [€ QUOTE DA CONFERMARE]</p><div class="choices"><label class="choice"><input type="radio" name="tipo" value="privato" checked>Persona</label><label class="choice"><input type="radio" name="tipo" value="impresa">Impresa</label><label class="choice"><input type="radio" name="tipo" value="associazione">Associazione</label></div><div class="choices"><label class="choice"><input type="radio" name="categoria" value="ordinario" checked>Socio ordinario</label><label class="choice"><input type="radio" name="categoria" value="sostenitore">Socio sostenitore (quota libera in più)</label></div></div></fieldset>
-<fieldset class="step reveal"><legend><span>2</span>I tuoi dati</legend><div class="grid"><div class="field"><label for="nome">Nome <span class="req" aria-hidden="true">*</span></label><input id="nome" name="nome" type="text" autocomplete="given-name" required></div><div class="field"><label for="cognome">Cognome <span class="req" aria-hidden="true">*</span></label><input id="cognome" name="cognome" type="text" autocomplete="family-name" required></div><div class="field"><label for="nascita_luogo">Luogo di nascita <span class="req" aria-hidden="true">*</span></label><input id="nascita_luogo" name="nascita_luogo" type="text" required></div><div class="field"><label for="nascita_data">Data di nascita <span class="req" aria-hidden="true">*</span></label><input id="nascita_data" name="nascita_data" type="date" required></div><div class="field full"><label for="cf">Codice fiscale <span class="req" aria-hidden="true">*</span></label><input id="cf" name="cf" type="text" required></div></div></fieldset>
-<fieldset class="step reveal"><legend><span>3</span>Residenza e contatti</legend><div class="grid"><div class="field full"><label for="indirizzo">Via e numero civico <span class="req" aria-hidden="true">*</span></label><input id="indirizzo" name="indirizzo" type="text" autocomplete="street-address" required></div><div class="field small"><label for="cap">CAP <span class="req" aria-hidden="true">*</span></label><input id="cap" name="cap" type="text" autocomplete="postal-code" required></div><div class="field"><label for="comune">Comune <span class="req" aria-hidden="true">*</span></label><input id="comune" name="comune" type="text" autocomplete="address-level2" required></div><div class="field third"><label for="provincia">Provincia <span class="req" aria-hidden="true">*</span></label><input id="provincia" name="provincia" type="text" autocomplete="address-level1" required></div><div class="field"><label for="telefono">Telefono <span class="req" aria-hidden="true">*</span></label><input id="telefono" name="telefono" type="tel" autocomplete="tel" required></div><div class="field"><label for="email">Email <span class="req" aria-hidden="true">*</span></label><input id="email" name="email" type="email" autocomplete="email" required></div></div></fieldset>
-<fieldset class="step reveal"><legend><span>4</span>Solo per i minorenni</legend><div class="grid"><p class="note">I soci minorenni si iscrivono con il consenso di un genitore, che vota in assemblea al loro posto.</p><div class="field full"><label for="genitore">Nome e cognome del genitore o tutore</label><input id="genitore" name="genitore" type="text"></div><div class="field full"><label for="genitore_cf">Codice fiscale del genitore</label><input id="genitore_cf" name="genitore_cf" type="text"></div></div></fieldset>
+<form class="form" data-iscrizione novalidate>
+<fieldset class="step reveal"><legend><span>1</span>Tipo di iscrizione</legend><div class="grid"><p class="note">Quota annuale: [€ QUOTE DA CONFERMARE]</p><div class="choices"><label class="choice"><input type="radio" name="tipo" value="persona" checked>Persona</label><label class="choice"><input type="radio" name="tipo" value="impresa">Impresa</label><label class="choice"><input type="radio" name="tipo" value="associazione">Associazione</label></div><div class="choices"><label class="choice"><input type="radio" name="categoria" value="ordinario" checked>Socio ordinario</label><label class="choice"><input type="radio" name="categoria" value="sostenitore">Socio sostenitore (quota libera in più)</label></div></div></fieldset>
+<fieldset class="step reveal"><legend><span>2</span>I tuoi dati</legend><div class="grid"><div class="field "><label for="nome">Nome <span class="req" aria-hidden="true">*</span></label><input id="nome" name="nome" type="text" autocomplete="given-name" maxlength="120" required></div><div class="field "><label for="cognome">Cognome <span class="req" aria-hidden="true">*</span></label><input id="cognome" name="cognome" type="text" autocomplete="family-name" maxlength="120" required></div><div class="field "><label for="nascita_luogo">Luogo di nascita <span class="req" aria-hidden="true">*</span></label><input id="nascita_luogo" name="nascita_luogo" type="text" maxlength="120" required></div><div class="field "><label for="nascita_data">Data di nascita <span class="req" aria-hidden="true">*</span></label><input id="nascita_data" name="nascita_data" type="date" maxlength="120" required></div><div class="field full"><label for="cf">Codice fiscale <span class="req" aria-hidden="true">*</span></label><input id="cf" name="cf" type="text" maxlength="16" required></div></div></fieldset>
+<fieldset class="step reveal"><legend><span>3</span>Residenza e contatti</legend><div class="grid"><div class="field full"><label for="indirizzo">Via e numero civico <span class="req" aria-hidden="true">*</span></label><input id="indirizzo" name="indirizzo" type="text" autocomplete="street-address" maxlength="120" required></div><div class="field small"><label for="cap">CAP <span class="req" aria-hidden="true">*</span></label><input id="cap" name="cap" type="text" autocomplete="postal-code" maxlength="5" required></div><div class="field "><label for="comune">Comune <span class="req" aria-hidden="true">*</span></label><input id="comune" name="comune" type="text" autocomplete="address-level2" maxlength="120" required></div><div class="field third"><label for="provincia">Provincia <span class="req" aria-hidden="true">*</span></label><input id="provincia" name="provincia" type="text" autocomplete="address-level1" maxlength="30" required></div><div class="field "><label for="telefono">Telefono <span class="req" aria-hidden="true">*</span></label><input id="telefono" name="telefono" type="tel" autocomplete="tel" maxlength="30" required></div><div class="field "><label for="email">Email <span class="req" aria-hidden="true">*</span></label><input id="email" name="email" type="email" autocomplete="email" maxlength="120" required></div></div></fieldset>
+<fieldset class="step reveal"><legend><span>4</span>Solo per i minorenni</legend><div class="grid"><p class="note">I soci minorenni si iscrivono con il consenso di un genitore, che vota in assemblea al loro posto.</p><div class="field full"><label for="genitore">Nome e cognome del genitore o tutore</label><input id="genitore" name="genitore" type="text" maxlength="120"></div><div class="field full"><label for="genitore_cf">Codice fiscale del genitore</label><input id="genitore_cf" name="genitore_cf" type="text" maxlength="16"></div></div></fieldset>
 <fieldset class="step reveal"><legend><span>5</span>Pagamento</legend><div class="grid"><div class="choices"><label class="choice"><input type="radio" name="pagamento" value="contanti" checked>In contanti alla consegna della tessera</label><label class="choice"><input type="radio" name="pagamento" value="bonifico">Bonifico: IBAN [IBAN]</label></div></div></fieldset>
-<fieldset class="step reveal"><legend><span>6</span>Consensi</legend><div class="grid"><div class="checks"><label class="check" for="statuto"><input id="statuto" name="statuto" type="checkbox" required><span>Ho letto lo <a href="#trasparenza">statuto</a> e ne condivido le finalità <span class="req" aria-hidden="true">*</span></span></label><label class="check" for="privacy"><input id="privacy" name="privacy" type="checkbox" required><span>Ho letto l’<a href="privacy.html">informativa privacy</a> e acconsento al trattamento dei miei dati <span class="req" aria-hidden="true">*</span></span></label><label class="check" for="foto"><input id="foto" name="foto" type="checkbox"><span>Acconsento alla pubblicazione di foto e video degli eventi in cui compaio</span></label><label class="check" for="newsletter"><input id="newsletter" name="newsletter" type="checkbox"><span>Voglio ricevere via email le novità della Pro Loco e de La Piazza</span></label><label class="check" for="volontario"><input id="volontario" name="volontario" type="checkbox"><span>Mi piacerebbe dare una mano come volontario agli eventi</span></label></div></div></fieldset>
+<fieldset class="step reveal"><legend><span>6</span>Consensi</legend><div class="grid"><div class="checks"><label class="check" for="c_statuto"><input id="c_statuto" name="c_statuto" type="checkbox" required><span>Ho letto lo <a href="#trasparenza">statuto</a> e ne condivido le finalità <span class="req" aria-hidden="true">*</span></span></label><label class="check" for="c_privacy"><input id="c_privacy" name="c_privacy" type="checkbox" required><span>Ho letto l’<a href="privacy.html">informativa privacy</a> e acconsento al trattamento dei miei dati <span class="req" aria-hidden="true">*</span></span></label><label class="check" for="c_foto"><input id="c_foto" name="c_foto" type="checkbox"><span>Acconsento alla pubblicazione di foto e video degli eventi in cui compaio</span></label><label class="check" for="c_newsletter"><input id="c_newsletter" name="c_newsletter" type="checkbox"><span>Voglio ricevere via email le novità della Pro Loco e de La Piazza</span></label><label class="check" for="c_volontario"><input id="c_volontario" name="c_volontario" type="checkbox"><span>Mi piacerebbe dare una mano come volontario agli eventi</span></label></div></div></fieldset>
+<input class="hp" name="sito_web" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="submit-row">
 <button class="btn btn-sky" type="submit">Invia la richiesta <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 <span>La domanda viene approvata dal Consiglio Direttivo.</span>
 </div>
-<p class="form-notice" id="avviso-modulo" role="status" tabindex="-1" hidden>Le iscrizioni online apriranno a breve. Nel frattempo scrivi a <a href="mailto:info@prolocofabbrico.it?subject=Tesseramento">info@prolocofabbrico.it</a>.</p>
+<p class="form-notice" role="status" tabindex="-1" hidden></p>
 </form>
 </div>
-</section>
+</section></div>
 
-<section class="section" id="trasparenza">
+<div data-slot="documenti" class="slot"><section class="section" id="trasparenza">
 <div class="wrap docs">
 <div class="reveal">
 <span class="eyebrow">Trasparenza</span>
@@ -291,16 +286,22 @@
 <a class="doc" href="#trasparenza"><span class="ico-box"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><span>Modulo di adesione socio</span><span class="kind">Da caricare</span></a>
 </div>
 </div>
-</section>
+</section></div>
 </main>
 
 <footer class="site-footer" id="contatti">
 <div class="wrap">
-<div class="footer-top">
+<div data-slot="footer" class="slot"><div class="footer-top">
 <div class="reveal">
 <span class="eyebrow light">Contatti</span>
 <h2>Scrivici, rispondiamo volentieri.</h2>
 <a class="mail" href="mailto:info@prolocofabbrico.it">info@prolocofabbrico.it</a>
+<form class="newsletter" data-newsletter novalidate>
+<label for="nl-email">Ricevi le novità della Pro Loco via email</label>
+<div class="nl-row"><input id="nl-email" name="email" type="email" autocomplete="email" placeholder="la-tua@email.it" required><input class="hp" name="sito_web" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn btn-sky" type="submit">Iscriviti</button></div>
+<label class="nl-check"><input type="checkbox" name="ok" required> Accetto l’<a href="privacy.html">informativa privacy</a></label>
+<p class="nl-msg" role="status"></p>
+</form>
 </div>
 <div class="footer-social reveal d1">
 <span class="footer-label">Seguici</span>
@@ -320,10 +321,11 @@
 <svg class="wordmark" viewBox="0 0 1000 170" aria-hidden="true"><text x="0" y="150" textLength="1000" lengthAdjust="spacingAndGlyphs">Fabbrico</text></svg>
 <div class="legal">
 <span>© 2026 Pro Loco Fabbrico APS · Associazione di Promozione Sociale · Via Piave 56/B, 42042 Fabbrico (RE) · C.F. [CODICE FISCALE]</span>
-<span><a href="index.html#trasparenza">Trasparenza</a> · <a href="privacy.html">Privacy e cookie</a></span>
-</div>
+<span><a href="index.html#trasparenza">Trasparenza</a> · <a href="privacy.html">Privacy e cookie</a> · <a href="admin.html">Area riservata</a></span>
+</div></div>
 </div>
 </footer>
+<script src="js/render.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

@@ -1,10 +1,16 @@
-# Ricostruisce e pubblica il sito ogni volta che cambia qualcosa su main
-# (per esempio un salvataggio dal pannello Pages CMS).
+# Ricostruisce e pubblica il sito:
+# - a ogni modifica del codice su main
+# - ogni 30 minuti, per salvare nelle pagine i contenuti cambiati dall'area riservata
+#   (il sito li mostra già subito leggendoli da Firebase; questa è la copia di riserva per Google
+#   e per quando Firebase non risponde)
+# - a mano, dalla scheda Actions › "Run workflow"
 name: Costruisci e pubblica il sito
 
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "17,47 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -25,31 +31,35 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-node@v4
         with:
-          python-version: "3.12"
+          node-version: "22"
 
-      - name: Installa Pillow (per le anteprime delle locandine)
-        run: pip install pillow
+      - name: Costruisci le pagine (contenuti da Firebase)
+        run: node build/build.mjs
 
-      - name: Costruisci le pagine dai contenuti
-        run: python build/build.py
-
-      - name: Salva le pagine aggiornate nel repository
+      - name: Salva nel repository solo se qualcosa è cambiato
+        id: salva
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          if ! git diff --cached --quiet; then
-            git commit -m "Pagine ricostruite dai contenuti"
+          if git diff --cached --quiet; then
+            echo "cambiato=no" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Contenuti aggiornati dall'area riservata"
             git push
+            echo "cambiato=si" >> "$GITHUB_OUTPUT"
           fi
 
       - uses: actions/configure-pages@v5
+        if: github.event_name != 'schedule' || steps.salva.outputs.cambiato == 'si'
 
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'schedule' || steps.salva.outputs.cambiato == 'si'
         with:
           path: .
 
       - id: deployment
+        if: github.event_name != 'schedule' || steps.salva.outputs.cambiato == 'si'
         uses: actions/deploy-pages@v4
