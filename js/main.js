@@ -66,6 +66,25 @@
     });
   }
 
+  // Conto alla rovescia per il prossimo evento
+  var cd = document.querySelector('.countdown');
+  if (cd) {
+    var target = new Date(cd.getAttribute('data-target')).getTime();
+    var units = {};
+    cd.querySelectorAll('[data-unit]').forEach(function (b) { units[b.getAttribute('data-unit')] = b; });
+    var tick = function () {
+      var diff = target - Date.now();
+      if (diff <= 0) { cd.classList.add('done'); clearInterval(timer); return; }
+      var s = Math.floor(diff / 1000);
+      units.d.textContent = Math.floor(s / 86400);
+      units.h.textContent = String(Math.floor(s % 86400 / 3600)).padStart(2, '0');
+      units.m.textContent = String(Math.floor(s % 3600 / 60)).padStart(2, '0');
+      units.s.textContent = String(s % 60).padStart(2, '0');
+    };
+    var timer = setInterval(tick, 1000);
+    tick();
+  }
+
   // Modulo di tesseramento: non ancora collegato a un servizio che raccoglie le risposte.
   // Quando lo sarà (es. Google Form), togliere questo blocco.
   var form = document.querySelector('#tesseramento form');

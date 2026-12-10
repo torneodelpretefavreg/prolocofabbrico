@@ -125,6 +125,39 @@ p { margin: 0; }
 .stat strong { display: block; font-family: var(--display); font-size: clamp(48px, 5vw, 72px); line-height: 1; color: var(--navy); letter-spacing: -.03em; }
 .stat span { display: block; margin-top: 8px; color: var(--muted); font-weight: 500; }
 
+/* ---------- Prossimo evento ---------- */
+.next { background: linear-gradient(180deg, var(--mist), var(--paper)); }
+.next-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 72px; align-items: center; }
+.poster { display: block; justify-self: center; width: min(100%, 420px); border-radius: 18px; overflow: hidden; rotate: -3deg; box-shadow: 0 40px 80px -30px rgba(10, 31, 61, .55); transition: rotate .4s ease, scale .4s ease, opacity .8s ease, transform .8s ease; border: 6px solid var(--white); }
+.poster:hover { rotate: 0deg; scale: 1.02; }
+.poster img { width: 100%; height: auto; }
+.next-info { display: flex; flex-direction: column; gap: 26px; }
+.next-info h2 { font-size: clamp(42px, 5.6vw, 80px); margin-top: -8px; }
+.next-info h2 span { display: block; color: var(--blue); }
+.when { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.when > div { background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 18px; display: flex; flex-direction: column; }
+.when small { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); }
+.when strong { font-family: var(--display); font-size: 20px; line-height: 1.2; margin-top: 4px; }
+.when span { color: var(--muted); font-size: 15px; }
+.countdown { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: 520px; }
+.countdown > div { background: var(--navy); color: var(--white); border-radius: 18px; padding: 14px 8px; text-align: center; }
+.countdown b { display: block; font-family: var(--display); font-weight: 900; font-size: clamp(30px, 3.6vw, 46px); line-height: 1; font-variant-numeric: tabular-nums; }
+.countdown small { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--sky-soft); }
+.countdown.done { display: none; }
+.next-info .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.follow { color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; font-size: 16px; }
+.follow a { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; text-decoration: none; }
+.follow svg, .socials svg, .btn svg { width: 18px; height: 18px; }
+a.sticker { text-decoration: none; }
+a.sticker:hover { color: var(--ink); }
+@media (max-width: 900px) {
+  .next-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .poster { width: min(80%, 360px); }
+}
+@media (max-width: 640px) {
+  .when { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* ---------- Eventi ---------- */
 .events { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
 .event { position: relative; border-radius: var(--radius); padding: 28px; min-height: 290px; display: flex; flex-direction: column; gap: 12px; overflow: hidden; transition: transform .3s ease, box-shadow .3s ease; background: var(--white); border: 1px solid var(--line); }
