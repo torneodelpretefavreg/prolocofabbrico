@@ -85,6 +85,12 @@
     tick();
   }
 
+  // Area admin: giorni al prossimo evento
+  document.querySelectorAll('[data-days]').forEach(function (el) {
+    var d = Math.ceil((new Date(el.getAttribute('data-days')).getTime() - Date.now()) / 86400000);
+    el.textContent = d > 0 ? d : '0';
+  });
+
   // Modulo di tesseramento: non ancora collegato a un servizio che raccoglie le risposte.
   // Quando lo sarà (es. Google Form), togliere questo blocco.
   var form = document.querySelector('#tesseramento form');

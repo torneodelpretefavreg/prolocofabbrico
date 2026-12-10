@@ -1,0 +1,130 @@
+{
+  "anno": "2027",
+  "inizio_vendita": "[DATA]",
+  "prezzo": "[€ PREZZO]",
+  "estrazione": "[DATA E LUOGO]",
+  "numeri_estratti": [],
+  "premi_anno": "2025",
+  "premi": [
+    {
+      "premio": "Quadro di un pittore naïf",
+      "offerto_da": "Dino Fiorini"
+    },
+    {
+      "premio": "Buoni acquisto",
+      "offerto_da": "Conad Fabbrico"
+    },
+    {
+      "premio": "Buono teatro stagione 2026/27 e dolci",
+      "offerto_da": "Noveteatro, Casa Olivari"
+    },
+    {
+      "premio": "Stampante Canon e buono consumazione",
+      "offerto_da": "Computer Dreams, Bar Ricchi"
+    },
+    {
+      "premio": "Beauty box e buono abbigliamento donna",
+      "offerto_da": "Farmacia Davolio Marani, Puchica"
+    },
+    {
+      "premio": "Check-up completo pneumatici",
+      "offerto_da": "Tecnogomma"
+    },
+    {
+      "premio": "Aspirapolvere a traino Hoover e buono prodotti",
+      "offerto_da": "Elettrosette snc, Acconciatore Andrea"
+    },
+    {
+      "premio": "Buono acquisto e massaggio corpo",
+      "offerto_da": "Jocabilab, Benessere Centro Estetico"
+    },
+    {
+      "premio": "Prodotti a km zero e buono oreficeria",
+      "offerto_da": "Az. Agricola Luca e Andrea, Libra Vitae, Latif & Sons"
+    },
+    {
+      "premio": "Buono per una pianta e buono ristorante",
+      "offerto_da": "Rossi per il Verde, Ristorante Johal"
+    },
+    {
+      "premio": "Beauty case e 750 g di gelato",
+      "offerto_da": "Cartoleria Spery, Gelateria K2"
+    },
+    {
+      "premio": "Apparecchio per aerosol e buono acquisto",
+      "offerto_da": "Farmacia Fabbrico, Castellazzo"
+    },
+    {
+      "premio": "Lampada Freedom bianca e buono sportivo",
+      "offerto_da": "Melchioni (Mecofer), Niko Sport"
+    },
+    {
+      "premio": "Abbonamento palestra e buono",
+      "offerto_da": "Palestra Tonga, Everyday Market"
+    },
+    {
+      "premio": "Fornello portatile e buono occhiali",
+      "offerto_da": "Elettromeccanica Calzolari, Ottica Cantuti"
+    },
+    {
+      "premio": "Diffusore e buono sconto",
+      "offerto_da": "Erboristeria Bellesia Roberta, Al.Ma. Parrucchieri"
+    },
+    {
+      "premio": "3 bottiglie Magnum e salame",
+      "offerto_da": "Cantine Riunite Campagnola, Salumeria Preti"
+    },
+    {
+      "premio": "Partita di padel e messa in piega",
+      "offerto_da": "Circolo Tennis Fabbrico, Il Capriccio di Cristina"
+    },
+    {
+      "premio": "Specialità salate in barattolo e messa in piega",
+      "offerto_da": "Casa Olivari, Acconciature Barbara"
+    },
+    {
+      "premio": "Buono prodotti e buono sportivo",
+      "offerto_da": "Hair Studio di Alessia, Niko Sport"
+    },
+    {
+      "premio": "5 ingressi cinema, 5 sacchetti di gnocco fritto e buono sportivo",
+      "offerto_da": "Oratorio, Niko Sport"
+    },
+    {
+      "premio": "5 ingressi cinema, 5 sacchetti di gnocco fritto e buono sportivo",
+      "offerto_da": "Oratorio, Niko Sport"
+    },
+    {
+      "premio": "Buono ortofrutta e buono occhiali",
+      "offerto_da": "Ortofrutta Da Ninetta, Ottica Cantuti"
+    },
+    {
+      "premio": "Buono acquisto e candela profumata",
+      "offerto_da": "Cooperativa Bettolino, Forno Caramia"
+    },
+    {
+      "premio": "Set di posate e 4 litri di pittura murale",
+      "offerto_da": "Guidetti ferramenta e casalinghi"
+    },
+    {
+      "premio": "Specialità gastronomiche e 1 kg di gelato",
+      "offerto_da": "Le Specialità di Arianna, Gelateria K2"
+    },
+    {
+      "premio": "Maglione da uomo e 500 g di gelato",
+      "offerto_da": "Anna, Gelateria K2"
+    },
+    {
+      "premio": "Specialità gastronomiche e completo in argento",
+      "offerto_da": "Le Specialità di Arianna, Spery"
+    },
+    {
+      "premio": "2 lavaggi auto e dolci in barattolo",
+      "offerto_da": "Autolavaggio Rapido, Casa Olivari"
+    },
+    {
+      "premio": "Buono Conad e buono occhiali",
+      "offerto_da": "Gruppo Podisti, Ottica Cantuti"
+    }
+  ]
+}

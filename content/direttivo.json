@@ -1,0 +1,29 @@
+{
+  "cariche": [
+    {
+      "ruolo": "Presidente",
+      "nome": "Davide Lodi"
+    },
+    {
+      "ruolo": "Vicepresidente",
+      "nome": "Riccardo Nicolini"
+    },
+    {
+      "ruolo": "Tesoriere",
+      "nome": "Virginio Bianchi"
+    },
+    {
+      "ruolo": "Segretaria",
+      "nome": "Maria Grazia Folloni"
+    }
+  ],
+  "consiglieri": [
+    "Federico Galaverni",
+    "Matteo Cottafava",
+    "Alessandro Corbetta",
+    "Gianluca Scardovelli",
+    "Michele Ghidetti",
+    "Angelo Alberti",
+    "Pierluigi Zaniboni"
+  ]
+}

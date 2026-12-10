@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /admin.html
 
 Sitemap: https://torneodelpretefavreg.github.io/prolocofabbrico/sitemap.xml

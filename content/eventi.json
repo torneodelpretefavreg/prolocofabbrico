@@ -1,0 +1,55 @@
+{
+  "anno": "2027",
+  "sottotitolo": "6 eventi confermati e 1 in via di definizione. Date e programmi completi arrivano qui e sui social qualche settimana prima.",
+  "eventi": [
+    {
+      "mese": "Aprile",
+      "titolo": "Idea Verde",
+      "testo": "La fiera florovivaistica nelle vie del centro, con la Lotteria a favore delle associazioni.",
+      "colore": "scuro",
+      "da_definire": false
+    },
+    {
+      "mese": "25 aprile",
+      "titolo": "Fabbrico Run",
+      "testo": "Una corsa per tutti in occasione della Festa della Liberazione.",
+      "colore": "azzurro",
+      "da_definire": false
+    },
+    {
+      "mese": "Maggio",
+      "titolo": "Magnalonga",
+      "testo": "Passeggiata enogastronomica a tappe nella campagna intorno al paese.",
+      "colore": "bianco",
+      "da_definire": false
+    },
+    {
+      "mese": "Giugno",
+      "titolo": "Festa dello Sport",
+      "testo": "Una giornata dedicata allo sport, insieme alle società sportive del paese.",
+      "colore": "bianco",
+      "da_definire": true
+    },
+    {
+      "mese": "Settembre",
+      "titolo": "Festival Fabbrico",
+      "testo": "Il festival di fine estate in paese.",
+      "colore": "azzurro",
+      "da_definire": false
+    },
+    {
+      "mese": "Novembre",
+      "titolo": "San Martino",
+      "testo": "La tradizionale festa d’autunno in piazza.",
+      "colore": "bianco",
+      "da_definire": false
+    },
+    {
+      "mese": "Dicembre",
+      "titolo": "Vigilia di Natale",
+      "testo": "La festa della notte di Natale, per farsi gli auguri tutti insieme.",
+      "colore": "grande",
+      "da_definire": false
+    }
+  ]
+}
