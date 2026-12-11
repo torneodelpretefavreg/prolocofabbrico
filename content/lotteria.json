@@ -1,6 +1,10 @@
 {
-  "inizio_vendita": "[DATA]",
+  "prezzo": "[€ PREZZO]",
+  "estrazione": "[DATA E LUOGO]",
+  "anno": "2027",
   "numeri_estratti": [],
+  "premi_anno": "2025",
+  "inizio_vendita": "[DATA]",
   "premi": [
     {
       "premio": "Quadro di un pittore naïf",
@@ -122,9 +126,5 @@
       "premio": "Buono Conad e buono occhiali",
       "offerto_da": "Gruppo Podisti, Ottica Cantuti"
     }
-  ],
-  "prezzo": "[€ PREZZO]",
-  "premi_anno": "2025",
-  "anno": "2027",
-  "estrazione": "[DATA E LUOGO]"
+  ]
 }
