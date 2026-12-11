@@ -1,6 +1,5 @@
 {
   "sottotitolo": "6 eventi confermati e 1 in via di definizione. Date e programmi completi arrivano qui e sui social qualche settimana prima.",
-  "anno": "2027",
   "eventi": [
     {
       "mese": "Aprile",
@@ -51,5 +50,6 @@
       "colore": "grande",
       "da_definire": false
     }
-  ]
+  ],
+  "anno": "2027"
 }
