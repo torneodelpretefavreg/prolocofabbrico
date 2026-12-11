@@ -83,6 +83,19 @@
     })(C);
     return ids.filter(function (x, i) { return ids.indexOf(x) === i; });
   }
+  /* aggiornamenti preparati (content/aggiornamenti.json): si applicano alle sezioni che non li hanno ancora salvati nel database */
+  function applyUpdate(C, U) {
+    var done = [];
+    if (!U || !U.id || !U.campi) return done;
+    Object.keys(U.campi).forEach(function (k) {
+      if (SECTIONS.indexOf(k) === -1 || (C[k] && C[k]._proposta === U.id)) return;
+      C[k] = C[k] || {};
+      Object.keys(U.campi[k]).forEach(function (f) { var v = U.campi[k][f]; if (v === null) delete C[k][f]; else C[k][f] = JSON.parse(JSON.stringify(v)); });
+      done.push(k);
+    });
+    return done;
+  }
+
   /* testi ancora da completare, scritti tra [PARENTESI QUADRE] */
   function placeholders(C) {
     var out = [];
@@ -138,7 +151,7 @@
   function footerSlot(C) {
     var S = C.sito || {}, PZ = C.piazza || {};
     var social = [["Instagram", S.instagram_nome, S.instagram, "camera"], ["Facebook", S.facebook_nome, S.facebook, "people"],
-      ["La Piazza", "Il giornale del paese", PZ.link, "news"], ["Meteo", "Previsioni per Fabbrico", "https://www.3bmeteo.com/meteo/fabbrico/", "sun"]];
+      ["La Piazza", "Il giornale del paese", PZ.link, "news"]];
     var cards = social.filter(function (s) { return safeUrl(s[2]); }).map(function (s) {
       return '<a class="social-card" href="' + a(s[2]) + '"><span class="social-ico">' + I[s[3]] + "</span><span><strong>" + t(s[0]) + "</strong><small>" + t(s[1]) + "</small></span></a>";
     }).join("\n");
@@ -152,8 +165,8 @@
       '<p class="nl-msg" role="status"></p>\n</form>\n</div>\n' +
       '<div class="footer-social reveal d1">\n<span class="footer-label">Seguici</span>\n<div class="social-grid">\n' + cards + "\n</div>\n</div>\n</div>\n" +
       '<div class="footer-info reveal">\n<div>' + I.pin + "<span><small>Sede</small>" + t(S.sede) + "</span></div>\n" +
-      "<div>" + I.clock + "<span><small>Quando ci trovi</small>" + t(S.orari) + "</span></div>\n" +
-      "<div>" + I.phone + "<span><small>Telefono</small>" + t(S.telefono) + "</span></div>\n</div>\n" +
+      "<div>" + I.phone + "<span><small>Telefono</small>" + t(S.telefono) + "</span></div>\n" +
+      "<div>" + I.doc + "<span><small>Codice fiscale</small>" + t(S.codice_fiscale) + "</span></div>\n</div>\n" +
       '<svg class="wordmark" viewBox="0 0 1000 170" aria-hidden="true"><text x="0" y="150" textLength="1000" lengthAdjust="spacingAndGlyphs">Fabbrico</text></svg>\n' +
       '<div class="legal">\n<span>© ' + (C._anno || new Date().getFullYear()) + " Pro Loco Fabbrico APS · Associazione di Promozione Sociale · " + t(S.sede) + " · C.F. " + t(S.codice_fiscale) + "</span>\n" +
       '<span><a href="trasparenza.html">Trasparenza</a> · <a href="privacy.html">Privacy e cookie</a> · <a href="admin.html">Area riservata</a></span>\n</div>';
@@ -251,7 +264,7 @@
     var cards = [
       ["big", "eventi.html", "Calendario " + t(EV.anno), "Un anno di feste.", events.length + " appuntamenti: " + t(names) + (events.length > 4 ? " e altri." : "."), "Tutti gli eventi"],
       ["sky", "lotteria.html", "Solidarietà", "Lotteria di Idea Verde", arr(LOT.premi).length + " premi offerti dal paese, l’incasso va alle associazioni di volontariato.", "Premi e numeri"],
-      ["ink", "tesseramento.html", "Tesseramento", "Diventa socio", "La domanda di adesione si compila online in 3 minuti. Quota annuale: " + t(S.quota) + ".", "Compila il modulo"],
+      ["ink", "tesseramento.html", "Tesseramento", "Diventa socio", "La domanda si compila online in 3 minuti; quota e tessera in sede o agli eventi del tesseramento. Quota annuale: " + t(S.quota) + ".", "Compila il modulo"],
       ["", "chi-siamo.html", "Chi siamo", "I volontari", members + " persone nel direttivo e tanti amici che danno una mano.", "Conoscici"],
       ["", "archivio.html", "Notizie", "Tutti gli articoli", "Avvisi ai soci, eventi e comunicazioni, dal più recente.", "Vai all’archivio"],
       ["", "trasparenza.html", "Trasparenza", "Documenti", "Statuto, bilanci e contributi pubblici ricevuti.", "Apri i documenti"],
@@ -305,8 +318,9 @@
       '<h2 class="reveal d1">Un gruppo di volontari, aperto a tutti.</h2>\n') + '<p class="reveal">' + t(ASS.testo) + "</p>\n" + '<p class="small reveal">' + t(ASS.nota) + "</p>\n" +
       '<h3 class="board-title reveal">Il consiglio direttivo</h3>\n<div class="board reveal">\n' + board + "\n</div>\n" +
       (council.length ? '<p class="council reveal"><strong>Consiglieri:</strong> ' + t(council.join(", ")) + ".</p>\n" : "") +
+      ((C.direttivo || {}).mandato ? '<p class="council reveal">' + t(C.direttivo.mandato) + "</p>\n" : "") +
       (page ? '<p class="reveal"><a class="btn btn-outline" href="trasparenza.html">Statuto e documenti ' + I.arrow + "</a></p>\n" : "") + "</div>\n" +
-      '<aside class="join reveal d2" id="socio">\n<h3>Diventa socio o volontario</h3>\n<ol><li>Scrivici o passa a un nostro evento</li><li>Compila il modulo online</li><li>Versa la quota annuale di ' + t(S.quota) + "</li></ol>\n" +
+      '<aside class="join reveal d2" id="socio">\n<h3>Diventa socio o volontario</h3>\n<ol><li>Compila la domanda di adesione online</li><li>Vieni in sede o a uno degli eventi del tesseramento, che comunicheremo</li><li>Versa la quota annuale di ' + t(S.quota) + ", ritira la tessera e firma il modulo</li></ol>\n" +
       "<p>Possono iscriversi anche i non residenti, come soci ordinari o sostenitori. Vuoi solo dare una mano? Puoi entrare come volontario anche senza essere socio.</p>\n" +
       '<a class="btn btn-navy" href="tesseramento.html">Compila il modulo ' + I.arrow + "</a>\n</aside>\n</div>\n</section>";
   }
@@ -361,12 +375,12 @@
       step(5, "Se ti fa piacere", '<div class="checks">' + check("c_newsletter", "Voglio ricevere via email le novità della Pro Loco e de La Piazza") +
         check("c_volontario", "Mi piacerebbe dare una mano come volontario agli eventi") + "</div>") + "\n" +
       '<input class="hp" name="sito_web" tabindex="-1" autocomplete="off" aria-hidden="true">\n' +
-      '<div class="submit-row">\n<button class="btn btn-sky" type="submit">Invia la domanda ' + I.arrow + "</button>\n<span>La domanda viene approvata dal Consiglio Direttivo. Firmerai il modulo stampato quando ritiri la tessera.</span>\n</div>\n" +
+      '<div class="submit-row">\n<button class="btn btn-sky" type="submit">Invia la domanda ' + I.arrow + "</button>\n<span>La domanda viene approvata dal Consiglio Direttivo. Pagamento della quota, consegna della tessera e firma del modulo si fanno in sede o durante gli appositi eventi del tesseramento, che comunicheremo.</span>\n</div>\n" +
       '<p class="form-notice" role="status" tabindex="-1" hidden></p>\n</form>';
     return '<section class="section signup on-dark' + (page ? " standalone" : "") + '" id="tesseramento">\n<div class="wrap">\n<span class="eyebrow reveal">Tesseramento</span>\n' +
       (page ? '<h1 class="reveal d1">Iscriviti alla Pro Loco.</h1>\n' : '<h2 class="reveal d1">Iscriviti alla Pro Loco.</h2>\n') +
-      '<p class="intro reveal d2">È la domanda di adesione ufficiale, da compilare online in 3 minuti: ti contatteremo per la tessera. I campi con <span class="req">*</span> sono obbligatori. ' +
-      'Preferisci la carta? <a href="files/modulo-adesione-pro-loco-fabbrico.pdf" download>Scarica il modulo (PDF)</a>.</p>\n' + form + "\n</div>\n</section>";
+      '<p class="intro reveal d2">È la domanda di adesione ufficiale, da compilare online in 3 minuti. Poi paghi la quota, ritiri la tessera e firmi il modulo in sede o durante gli appositi eventi del tesseramento 2027, che comunicheremo sul sito e sui social. I campi con <span class="req">*</span> sono obbligatori. ' +
+      'Preferisci la carta? <a href="documenti/modulo-adesione-socio.pdf" download>Scarica il modulo (PDF)</a>.</p>\n' + form + "\n</div>\n</section>";
   }
 
   function docRow(d, ctx) {
@@ -385,7 +399,7 @@
     var maps = "https://www.google.com/maps/search/?api=1&amp;query=" + encodeURIComponent("Pro Loco " + (S.sede || "Fabbrico")).replace(/%20/g, "+");
     var tel = String(S.telefono || "").replace(/[^0-9+]/g, "");
     var info = [["mail", "Email", t(S.email), S.email ? "mailto:" + a(S.email) : ""], ["phone", "Telefono", t(S.telefono), tel.length > 5 ? "tel:" + tel : ""],
-      ["pin", "Sede", t(S.sede), maps], ["clock", "Quando ci trovi", t(S.orari), ""]];
+      ["pin", "Sede", t(S.sede), maps], ["doc", "Codice fiscale", t(S.codice_fiscale), ""]];
     var social = [["camera", "Instagram", S.instagram_nome, S.instagram], ["people", "Facebook", S.facebook_nome, S.facebook], ["news", "La Piazza", "Il giornale del paese", PZ.link]];
     function card(ico, label, value, href, i) {
       var inner = '<span class="ico-box">' + (I[ico] || I.doc) + "</span><span><small>" + label + "</small><strong>" + value + "</strong></span>";
@@ -423,9 +437,12 @@
     var estr = nums.length
       ? '<ol class="numbers">' + nums.map(function (n, i) { return "<li><small>" + (i + 1) + "° premio</small><b>" + t(n) + "</b></li>"; }).join("") + "</ol>"
       : '<p class="box reveal">I numeri vincenti verranno pubblicati qui subito dopo l’estrazione. Per informazioni sul ritiro dei premi scrivi a <a href="mailto:' + a(S.email) + '?subject=Lotteria%20Idea%20Verde">' + t(S.email) + "</a>.</p>";
-    var prizes = arr(LOT.premi).map(function (p, i) { return '<li class="prize"><b>' + (i + 1) + "</b><span>" + t(p.premio) + "<small>Offerto da " + t(p.offerto_da) + "</small></span></li>"; }).join("\n");
+    var prizes = arr(LOT.premi).map(function (p, i) {
+      return '<li class="prize"><b>' + (i + 1) + "</b><span>" + t(p.premio) + "<small>Offerto da " + t(p.offerto_da) + "</small></span>" +
+        (String(p.numero || "").trim() ? '<em class="won">N. ' + t(p.numero) + "</em>" : "") + "</li>";
+    }).join("\n");
     return ticket(C, false) + '\n<section id="estrazione">\n<span class="eyebrow reveal">Estrazione</span>\n<h2 class="title reveal">Numeri estratti</h2>\n' + estr + "\n</section>\n" +
-      '<section id="premi">\n<span class="eyebrow reveal">Edizione ' + t(LOT.premi_anno) + '</span>\n<h2 class="title reveal">I ' + arr(LOT.premi).length + " premi dell’ultima edizione</h2>\n" +
+      '<section id="premi">\n<span class="eyebrow reveal">Edizione ' + t(LOT.premi_anno) + '</span>\n<h2 class="title reveal">I ' + arr(LOT.premi).length + " premi dell’ultima edizione</h2>\n" + (LOT.premi_nota ? '<p class="lead reveal">' + t(LOT.premi_nota) + "</p>\n" : "") +
       '<ol class="prizes">\n' + prizes + "\n</ol>\n</section>";
   }
 
@@ -446,8 +463,8 @@
         "Tenere il libro soci e rispettare gli obblighi di legge e dello statuto, anche contabili e fiscali (art. 6.1.c GDPR).",
         "Attivare a tuo nome la polizza infortuni per chi fa volontariato con la Pro Loco, inviarti le novità via email, contattarti come volontario: solo se ci dai il consenso, che puoi ritirare quando vuoi (art. 6.1.a GDPR).",
         "Contare le visite in forma anonima e aggregata, per capire quali pagine sono utili: legittimo interesse dell’associazione (art. 6.1.f GDPR)."]) +
-      "<h2>Chi può vederli</h2><p>I dati sono trattati dai componenti del Consiglio Direttivo e dai volontari incaricati, solo per le finalità indicate. Se acconsenti all’assicurazione, i tuoi dati vengono comunicati alla compagnia di assicurazione per attivare la polizza infortuni. Per il resto non li vendiamo e non li cediamo ad altri, salvo quando lo richiede la legge. [INDICARE EVENTUALI ALTRI DESTINATARI, AD ESEMPIO UNPLI PER LA TESSERA]</p>" +
-      "<h2>Per quanto tempo li conserviamo</h2><p>Per tutta la durata dell’iscrizione e, dopo, per il tempo richiesto dagli obblighi di legge. Le richieste di iscrizione non accolte vengono cancellate. L’email della newsletter resta finché non chiedi di toglierla. [DA CONFERMARE CON IL DIRETTIVO]</p>" +
+      "<h2>Chi può vederli</h2><p>I dati sono trattati dai componenti del Consiglio Direttivo e dai volontari incaricati, solo per le finalità indicate. Se acconsenti all’assicurazione, i tuoi dati vengono comunicati alla compagnia di assicurazione per attivare la polizza infortuni. I dati dei soci vengono comunicati anche all’UNPLI (Unione Nazionale Pro Loco d’Italia) per il tesseramento e le attività associative. Per il resto non li vendiamo e non li cediamo ad altri, salvo quando lo richiede la legge.</p>" +
+      "<h2>Per quanto tempo li conserviamo</h2><p>Per tutta la durata dell’iscrizione e, dopo, per il tempo richiesto dagli obblighi di legge. Le richieste di iscrizione non accolte vengono cancellate. L’email della newsletter resta finché non chiedi di toglierla.</p>" +
       "<h2>I tuoi diritti</h2><p>Puoi chiedere in ogni momento di vedere, correggere o cancellare i tuoi dati, limitarne l’uso, opporti al trattamento o riceverne una copia (artt. 15-22 GDPR), scrivendo a " + mail +
       ". Se ritieni che i tuoi dati siano trattati in modo non corretto puoi presentare reclamo al Garante per la protezione dei dati personali.</p>";
   }
@@ -483,7 +500,7 @@
       hero: function () { return pageHero("Solidarietà", "Lotteria di Idea Verde.", "L’intero incasso viene ripartito tra le associazioni di volontariato di Fabbrico. I premi sono offerti da artisti, negozi e artigiani del paese: grazie a tutti!"); },
       content: "content", slots: [["lotteria-pagina", lotteryPageSlot]] },
     "privacy.html": { body: "inner", page: "privacy", title: "Privacy e cookie – Pro Loco Fabbrico", desc: "Informativa sul trattamento dei dati personali della Pro Loco Fabbrico APS.",
-      hero: function () { return pageHero("Privacy e cookie", "Informativa sui dati.", "Come la Pro Loco Fabbrico usa i dati personali di chi visita il sito, ci scrive o si iscrive all’associazione. Ultimo aggiornamento: [DATA DI APPROVAZIONE]"); },
+      hero: function () { return pageHero("Privacy e cookie", "Informativa sui dati.", "Come la Pro Loco Fabbrico usa i dati personali di chi visita il sito, ci scrive o si iscrive all’associazione. Ultimo aggiornamento: 11 dicembre 2026."); },
       content: "content prose", slots: [["privacy", privacySlot]] },
     "404.html": { body: "inner", page: "404", title: "Pagina non trovata – Pro Loco Fabbrico", desc: "La pagina cercata non esiste.", extraHead: '<base href="/prolocofabbrico/">\n<meta name="robots" content="noindex">\n', nostats: true,
       hero: function () { return pageHero("Errore 404", "Questa pagina non c’è.", "Forse il link è vecchio o l’indirizzo è cambiato. Riparti dalla home o guarda l’archivio degli articoli.",
@@ -534,6 +551,6 @@
   return {
     BASE: BASE, SECTIONS: SECTIONS, PAGES: PAGES, CAT: CAT, MENU: MENU,
     renderPage: renderPage, renderSlots: renderSlots, hash: hash, mediaIds: mediaIds, placeholders: placeholders,
-    parseStart: parseStart, dataIt: dataIt, MODULO: MODULO, esc: t, attr: a, safeUrl: safeUrl, icons: I,
+    parseStart: parseStart, dataIt: dataIt, MODULO: MODULO, applyUpdate: applyUpdate, esc: t, attr: a, safeUrl: safeUrl, icons: I,
   };
 });

@@ -117,6 +117,12 @@ async function saveMedia(C, online) {
 
 const C = readLocal();
 const online = await readFirebase(C);
+// aggiornamenti preparati in content/aggiornamenti.json: valgono finché non vengono applicati dall'area riservata
+const updFile = path.join(ROOT, "content", "aggiornamenti.json");
+if (fs.existsSync(updFile)) {
+  const done = PLF.applyUpdate(C, JSON.parse(fs.readFileSync(updFile, "utf8")));
+  if (done.length) console.log("aggiornamenti preparati in attesa di essere applicati: " + done.join(", "));
+}
 const built = await saveMedia(C, online);
 const byId = Object.fromEntries(built.map((f) => [f.split(".")[0], "img/media/" + f]));
 C._anno = new Date().getFullYear();

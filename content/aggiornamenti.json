@@ -1,0 +1,261 @@
+{
+  "id": "2026-12-11",
+  "data": "11 dicembre 2026",
+  "voci": [
+    "Contatti: email prolocofabbrico@gmail.com, telefono 370 3518540, sede in Via Roma 44, codice fiscale 91178240353; tolti gli orari di apertura",
+    "Lotteria 2027: biglietto 1 €, vendita da febbraio 2027, estrazione l’11 aprile 2027 in Piazza Vittorio Veneto; i 30 premi del 2026 con i numeri estratti",
+    "Magnalonga: giro in bicicletta per il paese con tappe enogastronomiche",
+    "Direttivo: in carica 3 anni, prossime elezioni a fine 2029 (indicativamente ottobre)",
+    "Documenti: statuto (sintesi) e modulo di adesione socio in PDF con il nuovo logo"
+  ],
+  "campi": {
+    "sito": {
+      "email": "prolocofabbrico@gmail.com",
+      "telefono": "370 3518540",
+      "sede": "Via Roma 44, 42042 Fabbrico (RE)",
+      "codice_fiscale": "91178240353",
+      "orari": null,
+      "iban": null,
+      "quote_dettaglio": null
+    },
+    "lotteria": {
+      "prezzo": "1 €",
+      "inizio_vendita": "febbraio 2027",
+      "estrazione": "11 aprile 2027 in Piazza Vittorio Veneto",
+      "premi_anno": "2026",
+      "premi_nota": "Estrazione del 12 aprile 2026: accanto a ogni premio c’è il numero vincente.",
+      "premi": [
+        {
+          "premio": "Quadro del pittore naïf Dino Fiorini",
+          "offerto_da": "Dino Fiorini",
+          "numero": "3717"
+        },
+        {
+          "premio": "Buoni acquisto",
+          "offerto_da": "Conad Fabbrico",
+          "numero": "4221"
+        },
+        {
+          "premio": "Buono teatro Pedrazzoli per la stagione teatrale 2026/27 + specialità dolci in barattolo",
+          "offerto_da": "Noveteatro, Casa Olivari",
+          "numero": "4564"
+        },
+        {
+          "premio": "Stampante Canon multifunzione + buono per acquisto o consumazione al Bar Ricchi",
+          "offerto_da": "Computers Dreams, Bar Ricchi",
+          "numero": "4578"
+        },
+        {
+          "premio": "Cofanetto beauty box + buono sconto da 10 €",
+          "offerto_da": "Farmacia Davolio Marani, Puchica",
+          "numero": "3285"
+        },
+        {
+          "premio": "Buono per un check-up completo gomme, equilibratura e convergenza",
+          "offerto_da": "Tecnogomma",
+          "numero": "4589"
+        },
+        {
+          "premio": "Aspirapolvere a traino Hoover + buono sconto per prodotti",
+          "offerto_da": "Elettrosette snc, Acconciature Andrea",
+          "numero": "1569"
+        },
+        {
+          "premio": "Buono acquisto gioielli + massaggio corpo di 30 minuti al centro benessere",
+          "offerto_da": "Jocabilab, Cinzia Terzi",
+          "numero": "2765"
+        },
+        {
+          "premio": "Buono prodotti a km zero + buono sconto in oreficeria",
+          "offerto_da": "Az. Agricola Luca e Andrea, Libra Vitae, Latif & Sons",
+          "numero": "1181"
+        },
+        {
+          "premio": "Buono acquisto pianta o composizione floreale + una consumazione",
+          "offerto_da": "Rossi per il Verde, Ristorante Johal",
+          "numero": "4583"
+        },
+        {
+          "premio": "Beauty case + buono per 750 g di gelato",
+          "offerto_da": "Cartoleria Spery, Gelateria K2",
+          "numero": "3175"
+        },
+        {
+          "premio": "Apparecchio per aerosol + buono acquisto",
+          "offerto_da": "Farmacia Fabbrico, Castellazzo",
+          "numero": "2573"
+        },
+        {
+          "premio": "Lampada Freedom bianca Melchioni + buono per acquisti da Niko Sport",
+          "offerto_da": "Mecofer, Niko Sport",
+          "numero": "3271"
+        },
+        {
+          "premio": "Buono per un abbonamento di un mese in palestra + buono spesa",
+          "offerto_da": "Palestra Tonga, Everyday Market Ponte Vettigano",
+          "numero": "1124"
+        },
+        {
+          "premio": "Fornello portatile + buono sconto sulla montatura degli occhiali",
+          "offerto_da": "Elettromeccanica Calzolari, Ottica Cantuti",
+          "numero": "3264"
+        },
+        {
+          "premio": "Buono per un diffusore + buono sconto",
+          "offerto_da": "Erboristeria Bellesia Roberta, Acconciature Al.Ma",
+          "numero": "2198"
+        },
+        {
+          "premio": "3 bottiglie Magnum + un salame",
+          "offerto_da": "Cantine Riunite Campagnola, Antica Salumeria Preti",
+          "numero": "3794"
+        },
+        {
+          "premio": "Buono per una partita a padel + buono per una messa in piega",
+          "offerto_da": "Circolo Tennis Fabbrico, Il Capriccio di Cristina",
+          "numero": "3537"
+        },
+        {
+          "premio": "Specialità salate in barattolo + buono per una messa in piega",
+          "offerto_da": "Casa Olivari, Acconciature Barbara",
+          "numero": "3875"
+        },
+        {
+          "premio": "Buono per prodotti + buono per acquisti da Niko Sport",
+          "offerto_da": "Hair Studio di Alessia, Niko Sport",
+          "numero": "2089"
+        },
+        {
+          "premio": "5 ingressi al Cinema Castello e 5 sacchetti di gnocco fritto + buono per acquisti da Niko Sport",
+          "offerto_da": "Oratorio, Niko Sport",
+          "numero": "1717"
+        },
+        {
+          "premio": "5 ingressi al Cinema Castello e 5 sacchetti di gnocco fritto + buono per acquisti da Niko Sport",
+          "offerto_da": "Oratorio, Niko Sport",
+          "numero": "1234"
+        },
+        {
+          "premio": "Buono acquisto da Ortofrutta Da Ninetta + buono sconto sulla montatura degli occhiali",
+          "offerto_da": "Ortofrutta Da Ninetta, Ottica Cantuti",
+          "numero": "1781"
+        },
+        {
+          "premio": "Buono acquisto + candela profumata",
+          "offerto_da": "Cooperativa Bettolino, Forno Caramia",
+          "numero": "2398"
+        },
+        {
+          "premio": "Set di posate per 6 persone + 4 litri di pittura murale",
+          "offerto_da": "Guidetti ferramenta e casalinghi",
+          "numero": "2663"
+        },
+        {
+          "premio": "Buono acquisto specialità gastronomiche + buono per 1 kg di gelato",
+          "offerto_da": "Le Specialità di Arianna, Gelateria K2",
+          "numero": "2623"
+        },
+        {
+          "premio": "Buono per un maglione da uomo + buono per 500 g di gelato",
+          "offerto_da": "Anna, Gelateria K2",
+          "numero": "2761"
+        },
+        {
+          "premio": "Buono acquisto specialità gastronomiche + completo in argento per il tè",
+          "offerto_da": "Le Specialità di Arianna, Spery",
+          "numero": "2331"
+        },
+        {
+          "premio": "Buono per 2 lavaggi auto + specialità dolci in barattolo",
+          "offerto_da": "Autolavaggio Rapido, Casa Olivari",
+          "numero": "4525"
+        },
+        {
+          "premio": "Buono acquisto da Conad Fabbrico + buono sconto sulla montatura degli occhiali",
+          "offerto_da": "Gruppo Podisti, Ottica Cantuti",
+          "numero": "1135"
+        }
+      ]
+    },
+    "eventi": {
+      "eventi": [
+        {
+          "mese": "Aprile",
+          "titolo": "Idea Verde",
+          "testo": "La fiera florovivaistica nelle vie del centro, con la Lotteria a favore delle associazioni.",
+          "colore": "scuro",
+          "da_definire": false
+        },
+        {
+          "mese": "25 aprile",
+          "titolo": "Fabbrico Run",
+          "testo": "Una corsa per tutti in occasione della Festa della Liberazione.",
+          "colore": "azzurro",
+          "da_definire": false
+        },
+        {
+          "mese": "Maggio",
+          "titolo": "Magnalonga",
+          "testo": "Un giro in bicicletta per il paese, con tappe enogastronomiche lungo il percorso.",
+          "colore": "bianco",
+          "da_definire": false
+        },
+        {
+          "mese": "Giugno",
+          "titolo": "Festa dello Sport",
+          "testo": "Una giornata dedicata allo sport, insieme alle società sportive del paese.",
+          "colore": "bianco",
+          "da_definire": true
+        },
+        {
+          "mese": "Settembre",
+          "titolo": "Festival Fabbrico",
+          "testo": "Il festival di fine estate in paese.",
+          "colore": "azzurro",
+          "da_definire": false
+        },
+        {
+          "mese": "Novembre",
+          "titolo": "San Martino",
+          "testo": "La tradizionale festa d’autunno in piazza.",
+          "colore": "bianco",
+          "da_definire": false
+        },
+        {
+          "mese": "Dicembre",
+          "titolo": "Vigilia di Natale",
+          "testo": "La festa della notte di Natale, per farsi gli auguri tutti insieme.",
+          "colore": "grande",
+          "da_definire": false
+        }
+      ]
+    },
+    "direttivo": {
+      "mandato": "Il Consiglio Direttivo resta in carica 3 anni: le prossime elezioni sono previste alla fine del 2029 (indicativamente a ottobre)."
+    },
+    "documenti": {
+      "documenti": [
+        {
+          "titolo": "Rendiconto di cassa 2025 (Mod. D)",
+          "link": "https://prolocofabbrico.it/wp-content/uploads/2026/07/Ufficiale-RENDICONTO-DI-CASSA-MOD.-D-2025.pdf",
+          "file": ""
+        },
+        {
+          "titolo": "Griglia contributi pubblici 2025",
+          "link": "https://prolocofabbrico.it/wp-content/uploads/2026/07/Griglia-contributi-pubblici-2025.pdf",
+          "file": ""
+        },
+        {
+          "titolo": "Statuto della Pro Loco Fabbrico APS (sintesi, registrato il 17/07/2019)",
+          "link": "documenti/statuto-pro-loco-fabbrico-sintesi.pdf",
+          "file": ""
+        },
+        {
+          "titolo": "Modulo di adesione socio",
+          "link": "documenti/modulo-adesione-socio.pdf",
+          "file": ""
+        }
+      ]
+    }
+  }
+}

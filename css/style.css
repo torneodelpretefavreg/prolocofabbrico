@@ -366,7 +366,8 @@ a.sticker:hover { color: var(--ink); }
 .prize { display: flex; gap: 16px; align-items: flex-start; background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 18px 20px; }
 .prize b { flex: none; width: 48px; height: 48px; border-radius: 14px; background: var(--mist); color: var(--navy); font-family: var(--display); font-size: 20px; display: flex; align-items: center; justify-content: center; }
 .prize:nth-child(-n+3) b { background: var(--sky); color: var(--ink); }
-.prize span { display: flex; flex-direction: column; font-weight: 700; }
+.prize span { display: flex; flex-direction: column; font-weight: 700; flex: 1; min-width: 0; }
+.prize .won { flex: none; margin-left: auto; font-style: normal; font-weight: 800; font-size: 14px; color: var(--navy); background: var(--mist); border-radius: 999px; padding: 6px 12px; white-space: nowrap; }
 .prize small { font-weight: 500; color: var(--muted); font-size: 14px; }
 .box { background: var(--white); border: 2px dashed var(--line); border-radius: 24px; padding: 28px; color: var(--muted); font-size: 18px; }
 .content .ticket { margin-bottom: 64px; }

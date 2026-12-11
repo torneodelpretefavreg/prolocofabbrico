@@ -217,13 +217,15 @@
 
   function loadContent() {
     if (!PROJECT || !window.PLF || !PLF.PAGES[PAGE]) return;
-    fetch(DOCS + "/sito_contenuti?pageSize=50&key=" + KEY).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (res) {
-      var C = {}, n = 0;
+    var upd = fetch("content/aggiornamenti.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    Promise.all([fetch(DOCS + "/sito_contenuti?pageSize=50&key=" + KEY).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }), upd]).then(function (both) {
+      var res = both[0], C = {}, n = 0;
       (res.documents || []).forEach(function (d) {
         var id = d.name.split("/").pop();
         if (PLF.SECTIONS.indexOf(id) !== -1) { C[id] = decFields(d.fields); n++; }
       });
       if (n < PLF.SECTIONS.length) return; // il database non è ancora stato riempito dall'area admin
+      PLF.applyUpdate(C, both[1]);
       if (PLF.hash(C) === body.getAttribute("data-version")) return; // niente di nuovo
       var data = {};
       var need = PLF.mediaIds(C).filter(function (id) { return !built[id]; });

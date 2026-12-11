@@ -18,7 +18,7 @@
   var auth = firebase.auth(), db = firebase.firestore();
   var FV = firebase.firestore.FieldValue;
 
-  var me = null, C = {}, saved = {}, missing = [], dirty = {}, mediaCache = {}, tab = "panoramica", sub = "prossimo";
+  var me = null, C = {}, saved = {}, missing = [], dirty = {}, UPD = null, pending = [], mediaCache = {}, tab = "panoramica", sub = "prossimo";
 
   /* ------------------------------------------------ schema dei moduli */
   var SCHEMA = {
@@ -59,12 +59,14 @@
       { n: "estrazione", l: "Data e luogo dell’estrazione", t: "string" },
       { n: "numeri_estratti", l: "Numeri estratti", t: "lines", d: "Uno per riga, nell’ordine dei premi (1° premio per primo). Vuoto finché non c’è l’estrazione." },
       { n: "premi_anno", l: "Anno dei premi elencati", t: "string" },
+      { n: "premi_nota", l: "Nota sopra l’elenco dei premi (facoltativa)", t: "string" },
       { n: "premi", l: "Premi", t: "list", add: "Aggiungi premio", item: "premio", fields: [
-        { n: "premio", l: "Premio", t: "string" }, { n: "offerto_da", l: "Offerto da", t: "string" } ] } ] },
+        { n: "premio", l: "Premio", t: "string" }, { n: "offerto_da", l: "Offerto da", t: "string" }, { n: "numero", l: "Numero estratto (facoltativo)", t: "string" } ] } ] },
     direttivo: { label: "Consiglio direttivo", fields: [
       { n: "cariche", l: "Cariche", t: "list", add: "Aggiungi carica", item: "nome", fields: [
         { n: "ruolo", l: "Ruolo", t: "string" }, { n: "nome", l: "Nome e cognome", t: "string" } ] },
-      { n: "consiglieri", l: "Consiglieri", t: "lines", d: "Un nome per riga." } ] },
+      { n: "consiglieri", l: "Consiglieri", t: "lines", d: "Un nome per riga." },
+      { n: "mandato", l: "Durata del mandato e prossime elezioni", t: "text" } ] },
     documenti: { label: "Documenti (Trasparenza)", fields: [
       { n: "documenti", l: "Documenti", t: "list", add: "Aggiungi documento", item: "titolo", fields: [
         { n: "titolo", l: "Titolo", t: "string" }, { n: "file", l: "PDF", t: "file" }, { n: "link", l: "Oppure link esterno", t: "string" } ] } ] },
@@ -76,9 +78,8 @@
     sito: { label: "Impostazioni e contatti", fields: [
       { n: "hero_titolo", l: "Titolo della home", t: "string" }, { n: "hero_titolo_colorato", l: "Seconda parte del titolo (in azzurro)", t: "string" },
       { n: "hero_testo", l: "Testo sotto il titolo", t: "text" }, { n: "email", l: "Email", t: "string" }, { n: "sede", l: "Indirizzo della sede", t: "string" },
-      { n: "orari", l: "Giorni e orari di apertura", t: "string" }, { n: "telefono", l: "Telefono", t: "string" }, { n: "codice_fiscale", l: "Codice fiscale", t: "string" },
-      { n: "quota", l: "Quota annuale (testo breve)", t: "string" }, { n: "quote_dettaglio", l: "Quote nel modulo (es. Persona 10 €, Impresa 30 €)", t: "string" },
-      { n: "iban", l: "IBAN per il bonifico", t: "string" }, { n: "instagram", l: "Link Instagram", t: "string" }, { n: "instagram_nome", l: "Nome Instagram (es. @prolocofabbrico)", t: "string" },
+      { n: "telefono", l: "Telefono", t: "string" }, { n: "codice_fiscale", l: "Codice fiscale", t: "string" },
+      { n: "quota", l: "Quota annuale (testo breve)", t: "string" }, { n: "instagram", l: "Link Instagram", t: "string" }, { n: "instagram_nome", l: "Nome Instagram (es. @prolocofabbrico)", t: "string" },
       { n: "facebook", l: "Link Facebook", t: "string" }, { n: "facebook_nome", l: "Nome pagina Facebook", t: "string" } ] },
   };
   var ORDER = ["prossimo", "eventi", "articoli", "lotteria", "direttivo", "documenti", "piazza", "associazione", "sito"];
@@ -152,12 +153,31 @@
   });
 
   function loadContent() {
-    return db.collection("sito_contenuti").get().then(function (snap) {
-      var have = {};
-      snap.forEach(function (d) { var x = d.data(); delete x._aggiornato; delete x._da; have[d.id] = x; });
+    var upd = fetch("content/aggiornamenti.json?v=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    return Promise.all([db.collection("sito_contenuti").get(), upd]).then(function (res) {
+      var have = {}, applied = {};
+      res[0].forEach(function (d) { var x = d.data(); applied[d.id] = x._proposta; delete x._aggiornato; delete x._da; delete x._proposta; have[d.id] = x; });
       missing = SECTIONS.filter(function (k) { return !have[k]; });
-      SECTIONS.forEach(function (k) { C[k] = clone(have[k] || SNAPSHOT[k] || {}); saved[k] = JSON.stringify(C[k]); });
+      SECTIONS.forEach(function (k) { C[k] = clone(have[k] || SNAPSHOT[k] || {}); });
+      UPD = res[1] && res[1].id && res[1].campi ? res[1] : null;
+      pending = UPD ? Object.keys(UPD.campi).filter(function (k) { return SECTIONS.indexOf(k) !== -1 && applied[k] !== UPD.id; }) : [];
+      pending.forEach(function (k) {
+        Object.keys(UPD.campi[k]).forEach(function (f) { if (UPD.campi[k][f] === null) delete C[k][f]; else C[k][f] = clone(UPD.campi[k][f]); });
+      });
+      SECTIONS.forEach(function (k) { saved[k] = JSON.stringify(C[k]); });
     });
+  }
+  function stamp(k) {
+    var x = { _aggiornato: FV.serverTimestamp(), _da: me.nome };
+    if (UPD && pending.indexOf(k) !== -1) x._proposta = UPD.id;
+    return x;
+  }
+  function applyUpdates() {
+    var batch = db.batch(), todo = pending.concat(missing.filter(function (k) { return pending.indexOf(k) === -1; }));
+    todo.forEach(function (k) { batch.set(db.collection("sito_contenuti").doc(k), Object.assign(clone(C[k]), stamp(k))); });
+    var b = $("#apply-upd"); if (b) { b.disabled = true; b.textContent = "Applico…"; }
+    return batch.commit().then(function () { pending = []; missing = []; toast("Aggiornamenti applicati: il sito si aggiorna subito."); shell(); })
+      .catch(function (e) { if (b) { b.disabled = false; b.textContent = "Applica al sito"; } toast("Non applicati: " + e.message, true); });
   }
 
   /* ------------------------------------------------ struttura */
@@ -173,11 +193,15 @@
 
   function shell() {
     APP.innerHTML = '<div class="admin-bar"><span>Ciao <strong>' + esc(me.nome) + '</strong></span><button class="link-btn" id="logout" type="button">Esci</button></div>\n' +
-      (missing.length ? '<div class="banner"><p><strong>Primo avvio:</strong> i contenuti del sito non sono ancora nel database. Pubblicali una volta per poterli modificare da qui.</p><button class="btn btn-navy" id="seed" type="button">Pubblica i contenuti attuali</button></div>' : "") +
+      (pending.length ? '<div class="banner"><p><strong>Aggiornamenti pronti da applicare</strong> (' + esc(UPD.data || UPD.id) + "):</p><ul>" +
+        (UPD.voci || []).map(function (v) { return "<li>" + esc(v) + "</li>"; }).join("") + '</ul><p class="muted">Li vedi già nelle sezioni dei contenuti. Premi il pulsante per pubblicarli sul sito.</p>' +
+        '<button class="btn btn-navy" id="apply-upd" type="button">Applica al sito</button></div>' : "") +
+      (missing.length && !pending.length ? '<div class="banner"><p><strong>Primo avvio:</strong> i contenuti del sito non sono ancora nel database. Pubblicali una volta per poterli modificare da qui.</p><button class="btn btn-navy" id="seed" type="button">Pubblica i contenuti attuali</button></div>' : "") +
       '<nav class="admin-tabs" aria-label="Sezioni">' + TABS.map(function (x) { return '<a href="#' + x[0] + '"' + (x[0] === tab ? ' aria-current="page"' : "") + ">" + x[1] + "</a>"; }).join("") + "</nav>\n" +
       '<div id="view"></div>';
     $("#logout").addEventListener("click", function () { auth.signOut(); });
     if ($("#seed")) $("#seed").addEventListener("click", seedAll);
+    if ($("#apply-upd")) $("#apply-upd").addEventListener("click", applyUpdates);
     ({ panoramica: viewHome, contenuti: viewContent, statistiche: viewStats, iscrizioni: viewSignups, newsletter: viewNewsletter })[tab]();
   }
 
@@ -408,12 +432,13 @@
     })(S.fields, C[sec], "");
     if (errs.length) { toast("Manca: " + errs.slice(0, 3).join(", "), true); return; }
     var batch = db.batch();
-    batch.set(db.collection("sito_contenuti").doc(sec), Object.assign(clone(C[sec]), { _aggiornato: FV.serverTimestamp(), _da: me.nome }));
+    batch.set(db.collection("sito_contenuti").doc(sec), Object.assign(clone(C[sec]), stamp(sec)));
     missing.forEach(function (k) { if (k !== sec) batch.set(db.collection("sito_contenuti").doc(k), Object.assign(clone(C[k]), { _aggiornato: FV.serverTimestamp(), _da: me.nome })); });
     var b = $('#ef button[type="submit"]'); b.disabled = true; b.textContent = "Salvo…";
     batch.commit().then(function () {
       saved[sec] = JSON.stringify(C[sec]); dirty[sec] = false;
       var had = missing.length; missing = [];
+      if (pending.indexOf(sec) !== -1) { pending.splice(pending.indexOf(sec), 1); if (!pending.length) had = 1; }
       toast("Salvato: sul sito si vede subito.");
       if (had) shell(); else { markDirty(sec); b.disabled = false; b.textContent = "Salva e pubblica"; }
     }).catch(function (e) {
