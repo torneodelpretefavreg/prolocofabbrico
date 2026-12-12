@@ -1,55 +1,56 @@
 {
-  "sottotitolo": "6 eventi confermati e 1 in via di definizione. Date e programmi completi arrivano qui e sui social qualche settimana prima.",
   "anno": "2027",
   "eventi": [
     {
-      "mese": "Aprile",
       "titolo": "Idea Verde",
-      "testo": "La fiera florovivaistica nelle vie del centro, con la Lotteria a favore delle associazioni.",
       "colore": "scuro",
-      "da_definire": false
+      "da_definire": false,
+      "testo": "La fiera florovivaistica nelle vie del centro, con la Lotteria a favore delle associazioni.",
+      "mese": "Aprile"
     },
     {
       "mese": "25 aprile",
-      "titolo": "Fabbrico Run",
       "testo": "Una corsa per tutti in occasione della Festa della Liberazione.",
+      "da_definire": false,
       "colore": "azzurro",
-      "da_definire": false
+      "titolo": "Fabbrico Run"
     },
     {
-      "mese": "Maggio",
+      "da_definire": false,
+      "colore": "bianco",
+      "testo": "Un giro in bicicletta per il paese, con tappe enogastronomiche lungo il percorso.",
       "titolo": "Magnalonga",
-      "testo": "Passeggiata enogastronomica a tappe nella campagna intorno al paese.",
-      "colore": "bianco",
-      "da_definire": false
+      "mese": "Maggio"
     },
     {
-      "mese": "Giugno",
-      "titolo": "Festa dello Sport",
       "testo": "Una giornata dedicata allo sport, insieme alle società sportive del paese.",
+      "mese": "Giugno",
       "colore": "bianco",
+      "titolo": "Festa dello Sport",
       "da_definire": true
     },
     {
+      "da_definire": false,
       "mese": "Settembre",
-      "titolo": "Festival Fabbrico",
-      "testo": "Il festival di fine estate in paese.",
       "colore": "azzurro",
-      "da_definire": false
+      "testo": "Il festival di fine estate in paese.",
+      "titolo": "Festival Fabbrico"
     },
     {
-      "mese": "Novembre",
-      "titolo": "San Martino",
       "testo": "La tradizionale festa d’autunno in piazza.",
       "colore": "bianco",
+      "mese": "Novembre",
+      "titolo": "San Martino",
       "da_definire": false
     },
     {
-      "mese": "Dicembre",
       "titolo": "Vigilia di Natale",
-      "testo": "La festa della notte di Natale, per farsi gli auguri tutti insieme.",
       "colore": "grande",
-      "da_definire": false
+      "da_definire": false,
+      "testo": "La festa della notte di Natale, per farsi gli auguri tutti insieme.",
+      "mese": "Dicembre"
     }
-  ]
+  ],
+  "sottotitolo": "6 eventi confermati e 1 in via di definizione. Date e programmi completi arrivano qui e sui social qualche settimana prima.",
+  "_proposta": "2026-12-11"
 }
