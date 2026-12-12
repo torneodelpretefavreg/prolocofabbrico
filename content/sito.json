@@ -1,16 +1,16 @@
 {
-  "facebook_nome": "Pagina Facebook",
-  "facebook": "https://www.facebook.com/GenesioRighi/",
-  "telefono": "370 3518540",
-  "instagram": "https://www.instagram.com/prolocofabbrico",
   "goatcounter": "",
-  "email": "prolocofabbrico@gmail.com",
-  "sede": "Via Roma 44, 42042 Fabbrico (RE)",
-  "quota": "[€ QUOTA]",
-  "hero_titolo_colorato": "per Fabbrico.",
-  "hero_testo": "Siamo i volontari che animano piazze e vie del paese tutto l’anno: da Idea Verde a San Martino, fino alla Vigilia. Insieme alle associazioni, ai negozi e al Comune.",
-  "codice_fiscale": "91178240353",
-  "_proposta": "2026-12-11",
   "instagram_nome": "@prolocofabbrico",
-  "hero_titolo": "Fare qualcosa in più"
+  "hero_titolo": "Fare qualcosa in più",
+  "telefono": "370 3518540",
+  "quota": "[€ QUOTA]",
+  "hero_testo": "Siamo i volontari che animano piazze e vie del paese tutto l’anno: da Idea Verde a San Martino, fino alla Vigilia. Insieme alle associazioni, ai negozi e al Comune.",
+  "instagram": "https://www.instagram.com/prolocofabbrico",
+  "codice_fiscale": "91178240353",
+  "facebook_nome": "Pagina Facebook",
+  "_proposta": "2026-12-11",
+  "hero_titolo_colorato": "per Fabbrico.",
+  "facebook": "https://www.facebook.com/GenesioRighi/",
+  "email": "prolocofabbrico@gmail.com",
+  "sede": "Via Roma 44, 42042 Fabbrico (RE)"
 }

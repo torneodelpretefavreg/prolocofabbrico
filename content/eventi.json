@@ -1,56 +1,56 @@
 {
-  "anno": "2027",
   "eventi": [
     {
-      "titolo": "Idea Verde",
       "colore": "scuro",
-      "da_definire": false,
       "testo": "La fiera florovivaistica nelle vie del centro, con la Lotteria a favore delle associazioni.",
+      "titolo": "Idea Verde",
+      "da_definire": false,
       "mese": "Aprile"
     },
     {
-      "mese": "25 aprile",
       "testo": "Una corsa per tutti in occasione della Festa della Liberazione.",
-      "da_definire": false,
       "colore": "azzurro",
-      "titolo": "Fabbrico Run"
-    },
-    {
       "da_definire": false,
-      "colore": "bianco",
-      "testo": "Un giro in bicicletta per il paese, con tappe enogastronomiche lungo il percorso.",
-      "titolo": "Magnalonga",
-      "mese": "Maggio"
+      "titolo": "Fabbrico Run",
+      "mese": "25 aprile"
     },
     {
-      "testo": "Una giornata dedicata allo sport, insieme alle società sportive del paese.",
+      "testo": "Un giro in bicicletta per il paese, con tappe enogastronomiche lungo il percorso.",
+      "colore": "bianco",
+      "da_definire": false,
+      "mese": "Maggio",
+      "titolo": "Magnalonga"
+    },
+    {
+      "da_definire": true,
+      "titolo": "Festa dello Sport",
       "mese": "Giugno",
       "colore": "bianco",
-      "titolo": "Festa dello Sport",
-      "da_definire": true
+      "testo": "Una giornata dedicata allo sport, insieme alle società sportive del paese."
     },
     {
+      "testo": "Il festival di fine estate in paese.",
+      "colore": "azzurro",
       "da_definire": false,
       "mese": "Settembre",
-      "colore": "azzurro",
-      "testo": "Il festival di fine estate in paese.",
       "titolo": "Festival Fabbrico"
     },
     {
-      "testo": "La tradizionale festa d’autunno in piazza.",
       "colore": "bianco",
-      "mese": "Novembre",
       "titolo": "San Martino",
-      "da_definire": false
+      "da_definire": false,
+      "testo": "La tradizionale festa d’autunno in piazza.",
+      "mese": "Novembre"
     },
     {
-      "titolo": "Vigilia di Natale",
-      "colore": "grande",
+      "mese": "Dicembre",
       "da_definire": false,
       "testo": "La festa della notte di Natale, per farsi gli auguri tutti insieme.",
-      "mese": "Dicembre"
+      "titolo": "Vigilia di Natale",
+      "colore": "grande"
     }
   ],
-  "sottotitolo": "6 eventi confermati e 1 in via di definizione. Date e programmi completi arrivano qui e sui social qualche settimana prima.",
-  "_proposta": "2026-12-11"
+  "anno": "2027",
+  "_proposta": "2026-12-11",
+  "sottotitolo": "6 eventi confermati e 1 in via di definizione. Date e programmi completi arrivano qui e sui social qualche settimana prima."
 }
