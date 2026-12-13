@@ -123,6 +123,34 @@ if (fs.existsSync(updFile)) {
   const done = PLF.applyUpdate(C, JSON.parse(fs.readFileSync(updFile, "utf8")));
   if (done.length) console.log("aggiornamenti preparati in attesa di essere applicati: " + done.join(", "));
 }
+// archivio storico (repository archivio-storico): elenchi di foto, Almanacco e La Piazza; se non si raggiunge resta l'ultima copia
+const STORIA_FILE = path.join(ROOT, "content", "storia.json");
+if (!OFFLINE) {
+  try {
+    const ARCH = "https://torneodelpretefavreg.github.io/archivio-storico/dati/";
+    const get = async (n) => { const r = await fetch(ARCH + n + ".json"); return r.ok ? r.json() : null; };
+    const [foto, istituto, piazza] = await Promise.all([get("foto"), get("istituto"), get("la-piazza")]);
+    if (foto || istituto || piazza) {
+      const old = fs.existsSync(STORIA_FILE) ? JSON.parse(fs.readFileSync(STORIA_FILE, "utf8")) : {};
+      const st = { ...old };
+      if (foto) {
+        const ok = foto.foto.filter((f) => !f.errore);
+        st.totale_foto = ok.length;
+        st.categorie = foto.categorie.map((c) => ({ k: c.k, nome: c.nome, padre: c.padre, n: c.n }));
+        const per = {};
+        for (const f of ok) (per[f.c.split("/")[0]] ||= []).push(f.id);
+        st.campioni = Object.values(per).map((ids) => ids[Math.floor(ids.length / 3)]).slice(0, 12);
+      }
+      if (istituto) st.istituto = { pdf: istituto.pdf };
+      if (piazza) st.piazza = piazza;
+      fs.writeFileSync(STORIA_FILE, JSON.stringify(st, null, 1) + "\n");
+      console.log("archivio storico aggiornato:", st.totale_foto || 0, "foto");
+    }
+  } catch (e) {
+    console.log("archivio storico non raggiungibile, uso l'ultima copia:", e.message);
+  }
+}
+C.storia = fs.existsSync(STORIA_FILE) ? JSON.parse(fs.readFileSync(STORIA_FILE, "utf8")) : {};
 const built = await saveMedia(C, online);
 const byId = Object.fromEntries(built.map((f) => [f.split(".")[0], "img/media/" + f]));
 C._anno = new Date().getFullYear();
@@ -133,7 +161,7 @@ for (const name of Object.keys(PLF.PAGES)) {
   console.log("scritto", name);
 }
 
-const pages = ["", "eventi.html", "lotteria.html", "archivio.html", "la-piazza.html", "chi-siamo.html", "tesseramento.html", "trasparenza.html", "contatti.html", "privacy.html"];
+const pages = ["", "eventi.html", "lotteria.html", "archivio.html", "la-piazza.html", "chi-siamo.html", "tesseramento.html", "trasparenza.html", "contatti.html", "storia.html", "archivio-foto.html", "almanacco.html", "la-piazza-arretrati.html", "privacy.html"];
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"),
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   pages.map((p) => `  <url><loc>${PLF.BASE}${p}</loc></url>\n`).join("") + "</urlset>\n");

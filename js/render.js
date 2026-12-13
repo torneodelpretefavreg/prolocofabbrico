@@ -14,6 +14,8 @@
   var GIORNI = ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"];
   var CAT = { "Avvisi ai soci": "soci", "Trasparenza": "trasparenza", "Eventi": "eventi", "Notizie": "notizie" };
   var COLORE = { grande: "big", azzurro: "sky", scuro: "ink", bianco: "" };
+  var ARCH = "https://torneodelpretefavreg.github.io/archivio-storico/";
+  var ARCH_REL = "https://github.com/torneodelpretefavreg/archivio-storico/releases/download/";
   var SECTIONS = ["sito", "prossimo", "eventi", "articoli", "direttivo", "documenti", "lotteria", "piazza", "associazione"];
 
   /* ---------------------------------------------------------------- utilità */
@@ -121,6 +123,7 @@
     mail: icon('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>'),
     doc: icon('<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>'),
     download: icon('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'),
+    search: icon('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),
     clock: icon('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
     phone: icon('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>'),
     check: icon('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
@@ -136,7 +139,8 @@
   /* ---------------------------------------------------------------- parti comuni */
   function slot(name, html) { return '<div data-slot="' + name + '" class="slot">' + html + "</div>"; }
 
-  var MENU = [["Eventi", "eventi.html"], ["Lotteria", "lotteria.html"], ["Notizie", "archivio.html"], ["La Piazza", "la-piazza.html"], ["Chi siamo", "chi-siamo.html"], ["Contatti", "contatti.html"]];
+  var MENU = [["Eventi", "eventi.html"], ["Lotteria", "lotteria.html"], ["Notizie", "archivio.html"], ["La Piazza", "la-piazza.html"], ["Storia", "storia.html"], ["Chi siamo", "chi-siamo.html"], ["Contatti", "contatti.html"]];
+  var STORIA_PAGES = ["storia.html", "archivio-foto.html", "almanacco.html", "la-piazza-arretrati.html"];
   function header(C, current) {
     var S = C.sito || {}, links = MENU;
     return '<a class="skip" href="#contenuto">Vai al contenuto</a>\n<header class="site-header">\n<div class="wrap header-row">\n' +
@@ -144,7 +148,7 @@
       '<span class="brand-text"><strong>Pro Loco Fabbrico</strong><span>APS · Fabbrico (RE)</span></span>\n</a>\n' +
       '<button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu">' + I.menu + "</button>\n" +
       '<nav class="nav" id="menu" aria-label="Menu principale">\n' +
-      links.map(function (l) { return '<a href="' + l[1] + '"' + (l[1] === current ? ' aria-current="page"' : "") + ">" + l[0] + "</a>"; }).join("\n") + "\n" +
+      links.map(function (l) { return '<a href="' + l[1] + '"' + (l[1] === current || (l[1] === "storia.html" && STORIA_PAGES.indexOf(current) !== -1) ? ' aria-current="page"' : "") + ">" + l[0] + "</a>"; }).join("\n") + "\n" +
       socialIcons(S, "nav-social") + '\n<a class="btn btn-sky" href="tesseramento.html"' + (current === "tesseramento.html" ? ' aria-current="page"' : "") + '>Diventa socio</a>\n</nav>\n</div>\n</header>';
   }
 
@@ -264,10 +268,11 @@
       ["big", "eventi.html", "Calendario " + t(EV.anno), "Un anno di feste.", events.length + " appuntamenti: " + t(names) + (events.length > 4 ? " e altri." : "."), "Tutti gli eventi"],
       ["sky", "lotteria.html", "Solidarietà", "Lotteria di Idea Verde", arr(LOT.premi).length + " premi offerti dal paese, l’incasso va alle associazioni di volontariato.", "Premi e numeri"],
       ["ink", "tesseramento.html", "Tesseramento", "Diventa socio", "La domanda si compila online in 3 minuti; quota e tessera in sede o agli eventi del tesseramento. Quota annuale: " + t(S.quota) + ".", "Iscriviti"],
+      ["big st-home", "storia.html", "Storia di Fabbrico", "Come eravamo.", fmtN((C.storia || {}).totale_foto || 3095) + " foto d’epoca, L’Almanacco e i numeri storici de La Piazza.", "Entra nell’archivio"],
       ["", "archivio.html", "Notizie", "Avvisi e articoli", "Comunicazioni ai soci ed eventi, dal più recente.", "Leggi"],
       ["lp-card", "la-piazza.html", "Il giornale", "La Piazza", "Il giornale del paese, da leggere online.", "Sfoglia"],
-      ["", "chi-siamo.html", "Chi siamo", "I volontari", members + " persone nel direttivo e tanti amici che danno una mano.", "Conoscici"],
-      ["", "contatti.html", "Contatti", "Scrivici", "Email, telefono, sede, social e newsletter.", "Come trovarci"],
+      ["wide", "chi-siamo.html", "Chi siamo", "I volontari", members + " persone nel direttivo e tanti amici che danno una mano.", "Conoscici"],
+      ["wide", "contatti.html", "Contatti", "Scrivici", "Email, telefono, sede, social e newsletter.", "Come trovarci"],
     ];
     return '<section class="section" id="esplora">\n<div class="wrap">\n<div class="section-head">\n<div class="reveal"><span class="eyebrow">Scegli cosa cercare</span><h2>Tutto il resto.</h2></div>\n</div>\n<div class="events explore">\n' +
       cards.map(function (c, i) {
@@ -324,7 +329,7 @@
       '<div class="copy">\n<span class="eyebrow">Il giornale del paese</span>\n' + piazzaLogo("big") + "\n<p>" + t(PZ.testo) + "</p>\n" +
       '<div class="tags">' + tags + '</div>\n<div class="row">\n<a class="btn btn-lp" href="' + a(link || "#") + '">Leggi La Piazza online ' + I.arrow + "</a>\n" +
       '<span class="lp-when">' + (PZ.ultimo_numero && PZ.copertina ? "<span><strong>Ultimo numero:</strong> " + t(PZ.ultimo_numero) + "</span>" : "") +
-      "<span><strong>Prossima uscita:</strong> " + t(PZ.prossima_uscita) + "</span></span>\n</div>\n</div>\n</div>\n</div>\n</section>";
+      "<span><strong>Prossima uscita:</strong> " + t(PZ.prossima_uscita) + '</span><a href="la-piazza-arretrati.html">I numeri arretrati dal 2015 ' + I.arrow + "</a></span>\n</div>\n</div>\n</div>\n</div>\n</section>";
   }
 
   function aboutSlot(C, ctx, page) {
@@ -430,6 +435,102 @@
       '<section class="nl-card on-dark reveal">\n<span class="eyebrow light">Newsletter</span>\n<h2 class="title">Le novità nella tua email.</h2>\n' + newsletterForm() + "\n</section>";
   }
 
+  /* ---------------------------------------------------------------- storia: l'archivio dell'Istituto Pietro Marani */
+  function fmtN(n) { return String(n || 0).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+  function stData(C) { return C.storia || {}; }
+  function catName(ST, k) {
+    var c = arr(ST.categorie).filter(function (x) { return x.k === k; })[0];
+    return c ? c.nome : k;
+  }
+  var ISMOS_TESTI = {
+    archivio: [
+      "Il sito Archivio Foto Storiche di Fabbrico è stato costruito per consentire, soprattutto ai fabbricesi ma non solo, di ripercorrere le immagini di 70 anni del secolo scorso, riconoscendo così le proprie radici e una identità che purtroppo va scolorendo.",
+      "È rivolto a quelli che questa vicenda l’hanno vissuta e ai più giovani che sono abbastanza spaesati e che potrebbero ritrovarsi, coniugando il vecchio e il nuovo. Può inoltre interessare anche gli appassionati e studiosi di etnologia delle nostre terre.",
+      "Le oltre 3100 fotografie provengono dagli album di famiglia, che i nostri concittadini hanno consegnato all’Istituto Marani nel corso di 8 anni, dal 2014 a oggi, perché venissero conservate e molte di esse sono già state stampate ed esposte nella vetrina dell’Istituto, offrendo una occasione di incontro per tanti che sono curiosi di ricordare come eravamo.",
+      "Ora tutte insieme, queste immagini costituiscono un quadro storico di Fabbrico e della sua gente. A ben vedere però la lettura di questo quadro non si limita al ricordo, perché si possono approfondire aspetti sociali, di costume, culturali della nostra comunità, per finalità di studio e didattiche.",
+      "Il sito è stato realizzato grazie al generoso contributo di Nicolò Bassoli e Angelo Marastoni."],
+    istituto: [
+      "L’ISMOS si costituì nel 1982 ad opera di un gruppo di studiosi di area socialista e in seguito al Convegno nazionale organizzato dall’Istituto Socialista di Studi Storici di Firenze su “Camillo Prampolini nella storia del socialismo italiano” che si svolse a Reggio Emilia nel 1978.",
+      "L’istituto è dedicato alla figura dell’avvocato Pietro Marani, finissimo intellettuale, vice sindaco di Reggio Emilia e senatore socialista nell’immediato dopoguerra. Il senatore Pietro Marani nacque a Fabbrico nel 1894 e ha abitato nella casa di famiglia, in via Roma 20, fino al 1926. Giovanissimo, ha partecipato alla prima guerra mondiale, dalla quale ritornò gravemente ammalato. Di formazione cattolica, nell’anno 1921 – quando aveva 27 anni – fu più volte aggredito e bastonato dai picchiatori fascisti. Terminati gli studi di giurisprudenza, decise di trasferirsi in città, a Reggio Emilia, dove iniziò la sua attività professionale e, dal punto di vista politico, si avvicinò alle idee socialiste. Al termine della seconda guerra mondiale si iscrisse al Psiup (Partito socialista italiano di unità proletaria) e nel 1946 divenne segretario della Federazione, percorrendo un esemplare percorso politico che lo porterà alla carica di senatore nell’elezioni del 1948.",
+      "Le finalità dell’istituto sono quelle di promuovere ricerche sul movimento operaio e socialista, studi di storia orale, etnografia e folklore, monografie di storia economica e sociale, saggi e bibliografie prevalentemente calibrati sul territorio reggiano e/o regionale. L’istituto pubblica semestralmente la rivista storica “L’Almanacco” (Rassegna di studi storici e di ricerche sulla società contemporanea) distribuita ai soci, agli studiosi, alle biblioteche della provincia, alle principali biblioteche ed Istituti di ricerca della regione e nazionali. La rivista dopo 30 anni di edizione cartacea, dal n° 61 sarà disponibile soltanto on line. L’Istituto incoraggia anche, pubblicandoli, elaborati di giovani e studenti.",
+      "La biblioteca dell’ISMOS raccoglie i volumi già conservati nella biblioteca della Federazione Socialista Reggiana e si configura anche come Archivio del socialismo reggiano. Le acquisizioni dal 1993 sono state limitate. Il patrimonio librario di oltre 1000 volumi si è incrementato significativamente attraverso due donazioni avvenute nel 2012: Fondo Marcello Stecco sul tema sindacale e Fondo Alfonso Borghi sulla storia locale. In anni relativamente recenti l’archivio è stato schedato/inventariato da Claudia Codeluppi, attraverso una tesi di laurea presentata presso l’Università di Parma e discussa alla facoltà di lettere (laurea in Conservazione dei Beni Culturali) con la Soprintendente archivistica per l’Emilia-Romagna, Prof.ssa Euride Fregni nell’anno accademico 1997-1998. L’archivio è sotto la tutela della Soprintendenza Archivistica dell’Emilia Romagna."],
+    almanacco: [
+      "L’Istituto Marani ha pubblicato fino a dicembre 2018 la Rassegna di studi storici e ricerche sulla società contemporanea “L’Almanacco” con periodicità semestrale, arrivando al numero 72.",
+      "Attualmente L’Almanacco esce saltuariamente, pubblicando specifici saggi, l’ultimo dei quali è del dicembre 2021: “Lega contro Cooperativa: il caso dei truciolai” a cura di Nando Odescalchi.",
+      "Qui trovi gli indici di tutti i numeri pubblicati e le versioni complete, in PDF, dei numeri a partire dal 54."],
+    piazza: "Dal 2015 l’Istituto Marani pubblica con cadenza bimestrale La Piazza, una rivista locale principalmente rivolta a temi di Fabbrico, ma non solo. Qui trovi tutti i numeri arretrati in PDF.",
+  };
+  function stHero(eyebrow, title, text) { return pageHero(eyebrow, title, text, "", "st-hero"); }
+  function stBreadcrumb(here) {
+    return '<div class="wrap"><nav class="st-crumbs" aria-label="Sezione Storia"><a href="storia.html"' + (here ? "" : ' aria-current="page"') + ">Storia</a>" +
+      [["archivio-foto.html", "Archivio fotografico"], ["almanacco.html", "L’Almanacco"], ["la-piazza-arretrati.html", "La Piazza dal 2015"]].map(function (x) {
+        return '<a href="' + x[0] + '"' + (x[0] === here ? ' aria-current="page"' : "") + ">" + x[1] + "</a>";
+      }).join("") + "</nav></div>";
+  }
+  function storiaMain(C) {
+    var ST = stData(C), cats = arr(ST.categorie).filter(function (c) { return !c.padre; });
+    var mosaic = arr(ST.campioni).slice(0, 6).map(function (id) { return '<img src="' + ARCH + "mini/" + id + '.jpg" alt="" loading="lazy" width="200" height="150">'; }).join("");
+    var alm = arr((ST.istituto || {}).pdf).filter(function (x) { return x.copertina; });
+    var almCover = alm.length ? alm[alm.length - 1].copertina : "";
+    var pz = arr(ST.piazza), pzCover = pz.length ? pz[0].copertina : "";
+    function card(href, cls, img, eyebrow, title, text, go) {
+      return '<a class="st-card ' + cls + ' reveal" href="' + href + '">\n<div class="st-card-img">' + img + "</div>\n<div class=\"st-card-txt\"><span class=\"month\">" + eyebrow + "</span><h3>" + title + "</h3><p>" + text + '</p><span class="go">' + go + " " + I.arrow + "</span></div>\n</a>";
+    }
+    return stBreadcrumb("") + '\n<section class="section tight">\n<div class="wrap">\n<div class="st-cards">\n' +
+      card("archivio-foto.html", "st-big", '<div class="st-mosaic">' + mosaic + "</div>", "Archivio fotografico", fmtN(ST.totale_foto || 3095) + " foto di Fabbrico",
+        "Gli album di famiglia consegnati dai fabbricesi all’Istituto Marani, in " + (cats.length || 16) + " temi: dalle vie del paese al lavoro, dallo sport al carnevale.", "Sfoglia le foto") + "\n" +
+      card("almanacco.html", "", almCover ? '<img src="' + ARCH + a(almCover) + '" alt="" loading="lazy">' : "", "Rivista storica", "L’Almanacco", "Rassegna di studi storici e ricerche sulla società contemporanea: indici di tutti i numeri e PDF dal 54.", "Leggi i numeri") + "\n" +
+      card("la-piazza-arretrati.html", "st-lp", pzCover ? '<img src="' + ARCH + a(pzCover) + '" alt="" loading="lazy">' : "", "Rivista locale", "La Piazza dal 2015", (pz.length || 41) + " numeri pubblicati dall’Istituto Marani, tutti da scaricare.", "Vai ai numeri") + "\n</div>\n" +
+      (cats.length ? '<div class="st-cats reveal"><span>Cerca per tema:</span>' + cats.map(function (c) { return '<a class="pill" href="archivio-foto.html#c=' + a(c.k) + '">' + t(c.nome) + " <small>" + fmtN(c.n) + "</small></a>"; }).join("") + "</div>\n" : "") +
+      "</div>\n</section>\n" +
+      '<section class="section tight st-istituto">\n<div class="wrap st-text">\n<div class="reveal">\n<img class="st-logo" src="' + ARCH + 'ismos/mi1_820.jpg" alt="Logo dell’ISMOS, Istituto Pietro Marani" loading="lazy" onerror="this.remove()">\n' +
+      '<span class="eyebrow">Chi ha raccolto questo archivio</span>\n<h2>L’Istituto Pietro Marani (ISMOS)</h2>\n</div>\n<div class="reveal">' +
+      ISMOS_TESTI.istituto.map(function (p) { return "<p>" + t(p) + "</p>"; }).join("\n") + "</div>\n</div>\n</section>\n" +
+      '<section class="section tight">\n<div class="wrap st-text">\n<div class="reveal"><span class="eyebrow">Archivio foto storiche di Fabbrico</span>\n<h2>Perché questo archivio</h2></div>\n<div class="reveal">' +
+      ISMOS_TESTI.archivio.map(function (p) { return "<p>" + t(p) + "</p>"; }).join("\n") +
+      '<p class="small">Testi, foto e documenti provengono dai siti dell’Istituto Marani (istitutomarani-almanacco.it e archiviofotofabbrico-ismos.it), chiusi nel 2026 e raccolti qui dalla Pro Loco perché restino a disposizione di tutti. ' +
+      'Se riconosci qualcuno o vuoi aggiungere una foto, <a href="contatti.html">scrivici</a>.</p></div>\n</div>\n</section>';
+  }
+  function archivioFotoMain(C) {
+    var ST = stData(C), cats = arr(ST.categorie);
+    var fallback = cats.filter(function (c) { return !c.padre; }).map(function (c) { return "<li>" + t(c.nome) + " (" + fmtN(c.n) + ")</li>"; }).join("");
+    return stBreadcrumb("archivio-foto.html") + '\n<section class="section tight">\n<div class="wrap">\n<div id="galleria" class="gallery" data-arch="' + ARCH + '" data-rel="' + ARCH_REL + '">\n' +
+      '<div class="g-tools">\n<label class="g-search"><span class="sr-only">Cerca nell’archivio</span>' + I.search + '<input type="search" placeholder="Cerca un nome, un luogo, un anno…" autocomplete="off" data-q></label>\n<p class="g-count" data-count aria-live="polite">Carico l’archivio…</p>\n</div>\n' +
+      '<div class="g-cats" data-cats></div>\n<div class="g-sub" data-sub></div>\n<div class="g-grid" data-grid></div>\n<div class="g-more"><button class="btn btn-outline" type="button" data-more hidden>Mostra altre foto</button></div>\n' +
+      "<noscript><p>Per sfogliare le foto serve JavaScript. Temi dell’archivio:</p><ul>" + fallback + "</ul></noscript>\n</div>\n</div>\n</section>\n" +
+      '<dialog class="lightbox" data-lightbox aria-label="Foto">\n<figure><img alt="" data-lb-img><figcaption><strong data-lb-title></strong><span data-lb-meta></span>' +
+      '<span class="lb-links"><a data-lb-dl download>' + I.download + ' Scarica la foto</a><a data-lb-orig>Originale ad alta risoluzione</a></span></figcaption></figure>\n' +
+      '<button class="lb-btn lb-prev" type="button" data-lb-prev aria-label="Foto precedente">‹</button><button class="lb-btn lb-next" type="button" data-lb-next aria-label="Foto successiva">›</button>' +
+      '<button class="lb-btn lb-close" type="button" data-lb-close aria-label="Chiudi" autofocus>×</button>\n</dialog>';
+  }
+  function mbTxt(mb) { mb = +mb || 0; return mb < 0.1 ? "meno di 0,1 MB" : String(mb).replace(".", ",") + " MB"; }
+  function almTitle(s) {
+    s = String(s || "").replace(/_/g, " ").replace(/\s+/g, " ").trim();
+    var m = /Monografico.*$/i.exec(s);
+    if (m) return m[0];
+    return s.replace(/^Almanacco\s*n?°?\s*/i, "L’Almanacco n. ").replace(/n\. (\d+)\s*-\s*(\d+)/, "n. $1-$2");
+  }
+  function almanaccoMain(C) {
+    var IS = stData(C).istituto || {}, pdf = arr(IS.pdf).filter(function (x) { return x.file; });
+    var indici = pdf.filter(function (x) { return /^archivio/i.test(x.titolo); }), numeri = pdf.filter(function (x) { return !/^archivio/i.test(x.titolo); });
+    return stBreadcrumb("almanacco.html") + '\n<section class="section tight">\n<div class="wrap">\n<div class="st-intro reveal">' + ISMOS_TESTI.almanacco.map(function (p) { return "<p>" + t(p) + "</p>"; }).join("") + "</div>\n" +
+      (indici.length ? '<h2 class="title reveal">Gli indici di tutti i numeri</h2>\n<div class="doc-list st-docs reveal">' + indici.map(function (x) {
+        return '<a class="doc" href="' + ARCH + a(x.file) + '"><span class="ico-box">' + I.doc + "</span><span><strong>" + t(x.titolo.replace(/^Archivio/i, "Indice dei numeri")) + "</strong><small>PDF · " + mbTxt(x.mb) + '</small></span><span class="kind">Apri</span></a>';
+      }).join("") + "</div>\n" : "") +
+      '<h2 class="title reveal">I numeri da leggere</h2>\n<div class="covers">' + numeri.map(function (x) {
+        return '<a class="cover reveal" href="' + ARCH + a(x.file) + '">' + (x.copertina ? '<img src="' + ARCH + a(x.copertina) + '" alt="" loading="lazy">' : '<span class="cover-ph">' + I.doc + "</span>") +
+          "<strong>" + t(almTitle(x.titolo)) + "</strong><small>PDF · " + mbTxt(x.mb) + "</small></a>";
+      }).join("") + "</div>\n</div>\n</section>";
+  }
+  function piazzaArretratiMain(C) {
+    var pz = arr(stData(C).piazza);
+    return stBreadcrumb("la-piazza-arretrati.html") + '\n<section class="section tight">\n<div class="wrap">\n<div class="st-intro reveal"><p>' + t(ISMOS_TESTI.piazza) + ' Il giornale di oggi è <a href="la-piazza.html">qui</a>.</p></div>\n<div class="covers">' +
+      pz.map(function (x) {
+        return '<a class="cover lp-c reveal" href="' + ARCH_REL + "la-piazza-arretrati/" + a(x.file) + '">' + (x.copertina ? '<img src="' + ARCH + a(x.copertina) + '" alt="" loading="lazy">' : '<span class="cover-ph">' + I.doc + "</span>") +
+          "<strong>" + t(x.titolo) + "</strong><small>Scarica il PDF · " + mbTxt(x.mb) + "</small></a>";
+      }).join("") + "</div>\n" + (pz.length ? "" : '<p class="box">I numeri arretrati sono in fase di caricamento: torna tra poco.</p>') + "</div>\n</section>";
+  }
+
   /* ---------------------------------------------------------------- altre pagine */
   function pageHero(eyebrow, title, text, extra, cls) {
     return '<section class="page-hero' + (cls ? " " + cls : "") + '"' + (extra ? ' style="padding-bottom:120px"' : "") + '>\n<div class="wrap">\n<span class="eyebrow light">' + eyebrow + "</span>\n<h1>" + title + "</h1>\n<p>" + text + "</p>\n" + (extra || "") + "</div>\n</section>";
@@ -509,6 +610,22 @@
     "la-piazza.html": { body: "inner", page: "la-piazza", title: "La Piazza, il giornale di Fabbrico – Pro Loco Fabbrico", desc: "La Piazza, il giornale del paese di Fabbrico: leggilo online.",
       hero: function () { return pageHero("Il giornale del paese", piazzaLogo("xl light"), "Notizie, storie e appuntamenti di Fabbrico, raccontati da chi ci vive.", "", "lp-hero"); },
       content: "page-body", slots: [["piazza", piazzaSlot]] },
+    "storia.html": { body: "inner storia", page: "storia", title: "Storia di Fabbrico: foto d’epoca, L’Almanacco e La Piazza – Pro Loco Fabbrico",
+      desc: "L’archivio storico di Fabbrico raccolto dall’Istituto Pietro Marani (ISMOS): oltre 3.000 foto d’epoca, la rivista L’Almanacco e i numeri storici de La Piazza.",
+      hero: function () { return stHero("Storia di Fabbrico", "Come eravamo.", "Foto di famiglia, riviste e ricerche raccolte dall’Istituto Pietro Marani: ora sono qui, a disposizione di tutti."); },
+      main: storiaMain, slots: [] },
+    "archivio-foto.html": { body: "inner storia", page: "archivio-foto", title: "Archivio fotografico storico di Fabbrico – Pro Loco Fabbrico",
+      desc: "Oltre 3.000 foto storiche di Fabbrico dagli album di famiglia, divise per tema: panorami, gruppi, lavoro, scuole, sport, carnevale e altro.",
+      hero: function (C) { return stHero("Archivio fotografico", fmtN((C.storia || {}).totale_foto || 3095) + " foto di Fabbrico.", "Le foto degli album di famiglia consegnate dai fabbricesi all’Istituto Marani dal 2014. Cerca un nome, un luogo o un anno, oppure sfoglia per tema."); },
+      main: archivioFotoMain, slots: [], scripts: ["js/archivio.js"] },
+    "almanacco.html": { body: "inner storia", page: "almanacco", title: "L’Almanacco dell’Istituto Marani – Pro Loco Fabbrico",
+      desc: "L’Almanacco, rassegna di studi storici e ricerche sulla società contemporanea dell’Istituto Pietro Marani: indici e numeri in PDF.",
+      hero: function () { return stHero("Rivista storica", "L’Almanacco.", "Rassegna di studi storici e ricerche sulla società contemporanea, pubblicata dall’Istituto Pietro Marani."); },
+      main: almanaccoMain, slots: [] },
+    "la-piazza-arretrati.html": { body: "inner storia", page: "la-piazza-arretrati", title: "La Piazza: i numeri arretrati dal 2015 – Pro Loco Fabbrico",
+      desc: "Tutti i numeri arretrati de La Piazza pubblicati dall’Istituto Marani, da scaricare in PDF.",
+      hero: function () { return pageHero("Numeri arretrati", piazzaLogo("xl light"), "I numeri de La Piazza pubblicati dall’Istituto Pietro Marani dal 2015.", "", "lp-hero"); },
+      main: piazzaArretratiMain, slots: [] },
     "contatti.html": { body: "inner", page: "contatti", title: "Contatti – Pro Loco Fabbrico", desc: "Email, telefono, sede e social della Pro Loco Fabbrico APS.",
       hero: function () { return pageHero("Contatti", "Come trovarci.", "Per eventi, tesseramento, lotteria o per dare una mano come volontario."); },
       content: "content", slots: [["contatti", contactSlot]] },
@@ -541,7 +658,7 @@
 
   function renderPage(name, C, ctx) {
     var P = PAGES[name], url = BASE + (name === "index.html" ? "" : name), S = C.sito || {};
-    var main = (P.slots || []).map(function (s) { return slot(s[0], s[1](C, ctx)); }).join("\n\n");
+    var main = (P.main ? P.main(C, ctx) + "\n" : "") + (P.slots || []).map(function (s) { return slot(s[0], s[1](C, ctx)); }).join("\n\n");
     if (P.content) main = '<div class="' + P.content + '">\n' + main + (P.admin ? '<div id="admin-app"><p class="box">Caricamento…</p></div>' : "") + "\n</div>";
     if (P.hero) main = P.hero(C) + "\n" + main;
     var cfg = ctx.firebase || {};
@@ -556,7 +673,7 @@
       "<script>document.documentElement.classList.add('js')</script>\n</head>";
     var data = ' data-page="' + P.page + '" data-version="' + hash(C) + '" data-media="' + a((ctx.builtMedia || []).join(",")) + '"' +
       ' data-fb-project="' + a(cfg.projectId || "") + '" data-fb-key="' + a(cfg.apiKey || "") + '"' + (P.nostats ? ' data-nostats="1"' : "");
-    var scripts = '<script src="js/render.js"></script>\n<script src="js/main.js"></script>\n';
+    var scripts = '<script src="js/render.js"></script>\n<script src="js/main.js"></script>\n' + (P.scripts || []).map(function (x) { return '<script src="' + x + '"></script>\n'; }).join("");
     if (P.admin) {
       scripts += '<script type="application/json" id="plf-content">' + JSON.stringify(C).replace(/</g, "\\u003c") + "</script>\n" +
         '<script>window.PLF_FIREBASE = ' + JSON.stringify(cfg).replace(/</g, "\\u003c") + ";</script>\n" +
