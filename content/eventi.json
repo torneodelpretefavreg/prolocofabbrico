@@ -1,56 +1,56 @@
 {
-  "_proposta": "2026-12-11",
+  "sottotitolo": "6 eventi confermati e 1 in via di definizione. Date e programmi completi arrivano qui e sui social qualche settimana prima.",
   "eventi": [
     {
-      "mese": "Aprile",
       "titolo": "Idea Verde",
       "colore": "scuro",
+      "mese": "Aprile",
       "da_definire": false,
       "testo": "La fiera florovivaistica nelle vie del centro, con la Lotteria a favore delle associazioni."
     },
     {
       "da_definire": false,
-      "testo": "Una corsa per tutti in occasione della Festa della Liberazione.",
-      "colore": "azzurro",
+      "mese": "25 aprile",
       "titolo": "Fabbrico Run",
-      "mese": "25 aprile"
+      "colore": "azzurro",
+      "testo": "Una corsa per tutti in occasione della Festa della Liberazione."
     },
     {
       "da_definire": false,
-      "testo": "Un giro in bicicletta per il paese, con tappe enogastronomiche lungo il percorso.",
-      "colore": "bianco",
       "titolo": "Magnalonga",
-      "mese": "Maggio"
-    },
-    {
+      "mese": "Maggio",
       "colore": "bianco",
-      "titolo": "Festa dello Sport",
-      "testo": "Una giornata dedicata allo sport, insieme alle società sportive del paese.",
-      "da_definire": true,
-      "mese": "Giugno"
+      "testo": "Un giro in bicicletta per il paese, con tappe enogastronomiche lungo il percorso."
     },
     {
-      "mese": "Settembre",
-      "testo": "Il festival di fine estate in paese.",
-      "titolo": "Festival Fabbrico",
+      "testo": "Una giornata dedicata allo sport, insieme alle società sportive del paese.",
+      "mese": "Giugno",
+      "da_definire": true,
+      "colore": "bianco",
+      "titolo": "Festa dello Sport"
+    },
+    {
       "colore": "azzurro",
+      "testo": "Il festival di fine estate in paese.",
+      "mese": "Settembre",
+      "titolo": "Festival Fabbrico",
       "da_definire": false
     },
     {
+      "testo": "La tradizionale festa d’autunno in piazza.",
       "mese": "Novembre",
-      "titolo": "San Martino",
-      "colore": "bianco",
       "da_definire": false,
-      "testo": "La tradizionale festa d’autunno in piazza."
+      "colore": "bianco",
+      "titolo": "San Martino"
     },
     {
       "colore": "grande",
       "titolo": "Vigilia di Natale",
-      "da_definire": false,
       "testo": "La festa della notte di Natale, per farsi gli auguri tutti insieme.",
+      "da_definire": false,
       "mese": "Dicembre"
     }
   ],
-  "sottotitolo": "6 eventi confermati e 1 in via di definizione. Date e programmi completi arrivano qui e sui social qualche settimana prima.",
-  "anno": "2027"
+  "anno": "2027",
+  "_proposta": "2026-12-11"
 }
