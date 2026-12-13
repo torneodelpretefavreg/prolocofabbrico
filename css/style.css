@@ -317,7 +317,7 @@ a.sticker:hover { color: var(--ink); }
 .doc .kind { margin-left: auto; font-size: 13px; font-weight: 700; color: var(--blue); white-space: nowrap; }
 
 /* ---------- Contatti e piè di pagina ---------- */
-.site-footer { background: var(--ink); color: #C9D8EA; padding: 112px 0 32px; margin-top: 112px; border-radius: 48px 48px 0 0; overflow: hidden; }
+.site-footer { background: var(--ink); color: #C9D8EA; padding: 56px 0 28px; margin-top: 96px; border-radius: 48px 48px 0 0; overflow: hidden; }
 .footer-top { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 56px; align-items: end; }
 .footer-label { display: block; font-size: 13px; text-transform: uppercase; letter-spacing: .12em; color: var(--sky); font-weight: 700; margin-bottom: 14px; }
 .social-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -328,7 +328,7 @@ a.sticker:hover { color: var(--ink); }
 .social-ico { flex: none; width: 46px; height: 46px; border-radius: 14px; background: var(--sky); color: var(--ink); display: flex; align-items: center; justify-content: center; }
 .social-card:hover .social-ico { background: var(--ink); color: var(--sky); }
 .social-ico .ico { width: 22px; height: 22px; }
-.footer-info { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 56px; padding-top: 32px; border-top: 1px solid #24405F; }
+.footer-info { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 32px; padding-top: 28px; border-top: 1px solid #24405F; }
 .footer-info > div { display: flex; gap: 14px; align-items: flex-start; color: var(--white); font-size: 17px; }
 .footer-info .ico { color: var(--sky); margin-top: 3px; }
 .footer-info small { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--sky); font-weight: 700; }
@@ -593,7 +593,7 @@ a.tool:hover { border-color: var(--sky); transform: translateY(-2px); color: var
   .edit-actions { width: 100%; }
   .edit-actions .btn { flex: 1 1 auto; justify-content: center; }
 }
-.admin-page .footer-top, .admin-page .footer-info { display: none; }
+.admin-page .foot-head, .admin-page .footer-info { display: none; }
 .admin-page .site-footer { padding-top: 40px; }
 
 /* ---------- Ritocchi per il telefono ---------- */
@@ -698,4 +698,49 @@ a.info-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
   .page-body { padding-top: 48px; }
   .signup.standalone { padding: 136px 0 64px; border-radius: 0 0 32px 32px; }
   .info-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------------------------------------------------------------- home essenziale e piè di pagina compatto */
+.foot-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+.foot-brand { display: flex; align-items: center; gap: 14px; color: var(--white); text-decoration: none; }
+.foot-brand img { width: 56px; height: auto; background: var(--white); border-radius: 16px; padding: 4px; }
+.foot-brand strong { display: block; font-family: var(--display); font-size: 20px; }
+.foot-brand small { display: block; color: #93A9C4; font-size: 13px; }
+.foot-social { display: flex; align-items: center; gap: 14px; }
+.foot-social > span { font-size: 13px; text-transform: uppercase; letter-spacing: .12em; color: var(--sky); font-weight: 700; }
+.footer-info a { color: var(--white); text-decoration: none; overflow-wrap: anywhere; }
+.footer-info a:hover { color: var(--sky); text-decoration: underline; }
+.site-footer .legal { margin-top: 32px; }
+.nl-card { margin-top: 56px; background: var(--ink); color: #C9D8EA; border-radius: var(--radius); padding: 36px; }
+.nl-card .title { color: var(--white); margin: 10px 0 18px; }
+.nl-card .newsletter { max-width: 560px; }
+.info-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.explore .event { min-height: 180px; padding: 24px; }
+.explore .event p { font-size: 15px; }
+.explore .event.big h3 { font-size: clamp(34px, 3.6vw, 52px); }
+@media (max-width: 1080px) { .info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .explore { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .explore .event { min-height: 0; padding: 18px; gap: 6px; border-radius: 20px; }
+  .explore .event.big { grid-column: 1 / -1; }
+  .explore .event h3 { font-size: 20px; }
+  .explore .event.big h3 { font-size: 30px; }
+  .explore .event:not(.big) p { display: none; }
+  .explore .event .go { font-size: 14px; margin-top: 6px; }
+  .explore .event .month { font-size: 12px; }
+  .info-grid { grid-template-columns: minmax(0, 1fr); }
+  .nl-card { padding: 26px 20px; margin-top: 40px; }
+  .site-footer { padding: 40px 0 24px; margin-top: 64px; border-radius: 32px 32px 0 0; }
+  .footer-info { gap: 16px; margin-top: 24px; padding-top: 22px; }
+  .foot-head { flex-direction: column; align-items: flex-start; }
+  .foot-social { flex-wrap: wrap; }
+  .foot-social .social-pills { display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; }
+  .home .hero-art { display: none; }
+  .home .hero { padding-bottom: 56px; }
+  .next .poster { max-width: 260px; margin: 0 auto; }
+  .next .when { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .next .when > div { padding: 14px; }
+  .next .when > div:last-child { grid-column: 1 / -1; }
+  .home .next { padding-bottom: 24px; }
+  .home #esplora { padding-top: 40px; }
 }

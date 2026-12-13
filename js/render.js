@@ -148,28 +148,27 @@
       socialIcons(S, "nav-social") + '\n<a class="btn btn-sky" href="tesseramento.html"' + (current === "tesseramento.html" ? ' aria-current="page"' : "") + '>Diventa socio</a>\n</nav>\n</div>\n</header>';
   }
 
-  function footerSlot(C) {
-    var S = C.sito || {}, PZ = C.piazza || {};
-    var social = [["Instagram", S.instagram_nome, S.instagram, "camera"], ["Facebook", S.facebook_nome, S.facebook, "people"],
-      ["La Piazza", "Il giornale del paese", PZ.link, "news"]];
-    var cards = social.filter(function (s) { return safeUrl(s[2]); }).map(function (s) {
-      return '<a class="social-card" href="' + a(s[2]) + '"><span class="social-ico">' + I[s[3]] + "</span><span><strong>" + t(s[0]) + "</strong><small>" + t(s[1]) + "</small></span></a>";
-    }).join("\n");
-    return '<div class="footer-top">\n<div class="reveal">\n<span class="eyebrow light">Contatti</span>\n<h2>Scrivici, rispondiamo volentieri.</h2>\n' +
-      '<a class="mail" href="mailto:' + a(S.email) + '">' + t(S.email) + "</a>\n" +
-      '<form class="newsletter" data-newsletter novalidate>\n<label for="nl-email">Ricevi le novità della Pro Loco via email</label>\n<div class="nl-row">' +
+  function newsletterForm() {
+    return '<form class="newsletter" data-newsletter novalidate>\n<label for="nl-email">Ricevi le novità della Pro Loco via email</label>\n<div class="nl-row">' +
       '<input id="nl-email" name="email" type="email" autocomplete="email" placeholder="la-tua@email.it" required>' +
       '<input class="hp" name="sito_web" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<button class="btn btn-sky" type="submit">Iscriviti</button></div>\n' +
       '<label class="nl-check"><input type="checkbox" name="ok" required><span>Accetto l’<a href="privacy.html">informativa privacy</a></span></label>\n' +
-      '<p class="nl-msg" role="status"></p>\n</form>\n</div>\n' +
-      '<div class="footer-social reveal d1">\n<span class="footer-label">Seguici</span>\n<div class="social-grid">\n' + cards + "\n</div>\n</div>\n</div>\n" +
-      '<div class="footer-info reveal">\n<div>' + I.pin + "<span><small>Sede</small>" + t(S.sede) + "</span></div>\n" +
-      "<div>" + I.phone + "<span><small>Telefono</small>" + t(S.telefono) + "</span></div>\n" +
-      "<div>" + I.doc + "<span><small>Codice fiscale</small>" + t(S.codice_fiscale) + "</span></div>\n</div>\n" +
-      '<svg class="wordmark" viewBox="0 0 1000 170" aria-hidden="true"><text x="0" y="150" textLength="1000" lengthAdjust="spacingAndGlyphs">Fabbrico</text></svg>\n' +
-      '<div class="legal">\n<span>© ' + (C._anno || new Date().getFullYear()) + " Pro Loco Fabbrico APS · Associazione di Promozione Sociale · " + t(S.sede) + " · C.F. " + t(S.codice_fiscale) + "</span>\n" +
-      '<span><a href="trasparenza.html">Trasparenza</a> · <a href="privacy.html">Privacy e cookie</a> · <a href="admin.html">Area riservata</a></span>\n</div>';
+      '<p class="nl-msg" role="status"></p>\n</form>';
+  }
+  function mapsLink(q) { return "https://www.google.com/maps/search/?api=1&amp;query=" + encodeURIComponent(q).replace(/%20/g, "+"); }
+  function footerSlot(C) {
+    var S = C.sito || {}, tel = String(S.telefono || "").replace(/[^0-9+]/g, "");
+    function item(ico, label, value, href) {
+      return "<div>" + I[ico] + "<span><small>" + label + "</small>" + (href ? '<a href="' + href + '">' + value + "</a>" : value) + "</span></div>";
+    }
+    return '<div class="foot-head">\n<a class="foot-brand" href="index.html"><img src="' + LOGO + '" alt="" width="56" height="60"><span><strong>Pro Loco Fabbrico APS</strong><small>Associazione di Promozione Sociale</small></span></a>\n' +
+      '<div class="foot-social"><span>Seguici</span>' + socialIcons(S, "social-pills") + "</div>\n</div>\n" +
+      '<div class="footer-info">\n' + item("pin", "Sede", t(S.sede), mapsLink("Pro Loco " + (S.sede || "Fabbrico"))) + "\n" +
+      item("phone", "Telefono", t(S.telefono), tel.length > 5 ? "tel:" + tel : "") + "\n" +
+      item("mail", "Email", t(S.email), S.email ? "mailto:" + a(S.email) : "") + "\n</div>\n" +
+      '<div class="legal">\n<span>© ' + (C._anno || new Date().getFullYear()) + " Pro Loco Fabbrico APS</span>\n" +
+      '<span><a href="contatti.html">Newsletter</a> · <a href="trasparenza.html">Trasparenza</a> · <a href="privacy.html">Privacy e cookie</a> · <a href="admin.html">Area riservata</a></span>\n</div>';
   }
 
   function footer(C) {
@@ -264,13 +263,13 @@
     var cards = [
       ["big", "eventi.html", "Calendario " + t(EV.anno), "Un anno di feste.", events.length + " appuntamenti: " + t(names) + (events.length > 4 ? " e altri." : "."), "Tutti gli eventi"],
       ["sky", "lotteria.html", "Solidarietà", "Lotteria di Idea Verde", arr(LOT.premi).length + " premi offerti dal paese, l’incasso va alle associazioni di volontariato.", "Premi e numeri"],
-      ["ink", "tesseramento.html", "Tesseramento", "Diventa socio", "La domanda si compila online in 3 minuti; quota e tessera in sede o agli eventi del tesseramento. Quota annuale: " + t(S.quota) + ".", "Compila il modulo"],
+      ["ink", "tesseramento.html", "Tesseramento", "Diventa socio", "La domanda si compila online in 3 minuti; quota e tessera in sede o agli eventi del tesseramento. Quota annuale: " + t(S.quota) + ".", "Iscriviti"],
+      ["", "archivio.html", "Notizie", "Avvisi e articoli", "Comunicazioni ai soci ed eventi, dal più recente.", "Leggi"],
+      ["", "la-piazza.html", "Il giornale", "La Piazza", "Il giornale del paese, da leggere online.", "Sfoglia"],
       ["", "chi-siamo.html", "Chi siamo", "I volontari", members + " persone nel direttivo e tanti amici che danno una mano.", "Conoscici"],
-      ["", "archivio.html", "Notizie", "Tutti gli articoli", "Avvisi ai soci, eventi e comunicazioni, dal più recente.", "Vai all’archivio"],
-      ["", "trasparenza.html", "Trasparenza", "Documenti", "Statuto, bilanci e contributi pubblici ricevuti.", "Apri i documenti"],
-      ["", "contatti.html", "Contatti", "Scrivici", "Email, telefono, sede e social della Pro Loco.", "Come trovarci"],
+      ["", "contatti.html", "Contatti", "Scrivici", "Email, telefono, sede, social e newsletter.", "Come trovarci"],
     ];
-    return '<section class="section" id="esplora">\n<div class="wrap">\n<div class="section-head">\n<div class="reveal"><span class="eyebrow">Il sito</span><h2>Cosa trovi qui.</h2></div>\n</div>\n<div class="events explore">\n' +
+    return '<section class="section" id="esplora">\n<div class="wrap">\n<div class="section-head">\n<div class="reveal"><span class="eyebrow">Scegli cosa cercare</span><h2>Tutto il resto.</h2></div>\n</div>\n<div class="events explore">\n' +
       cards.map(function (c, i) {
         return '<a class="event ' + c[0] + " reveal" + (i % 2 ? " d1" : "") + '" href="' + c[1] + '">\n<span class="month">' + c[2] + "</span>\n<h3>" + c[3] + "</h3>\n<p>" + c[4] + '</p>\n<span class="go">' + c[5] + " " + I.arrow + "</span>\n</a>";
       }).join("\n") + "\n</div>\n</div>\n</section>";
@@ -399,7 +398,7 @@
     var maps = "https://www.google.com/maps/search/?api=1&amp;query=" + encodeURIComponent("Pro Loco " + (S.sede || "Fabbrico")).replace(/%20/g, "+");
     var tel = String(S.telefono || "").replace(/[^0-9+]/g, "");
     var info = [["mail", "Email", t(S.email), S.email ? "mailto:" + a(S.email) : ""], ["phone", "Telefono", t(S.telefono), tel.length > 5 ? "tel:" + tel : ""],
-      ["pin", "Sede", t(S.sede), maps], ["doc", "Codice fiscale", t(S.codice_fiscale), ""]];
+      ["pin", "Sede", t(S.sede), maps]];
     var social = [["camera", "Instagram", S.instagram_nome, S.instagram], ["people", "Facebook", S.facebook_nome, S.facebook], ["news", "La Piazza", "Il giornale del paese", PZ.link]];
     function card(ico, label, value, href, i) {
       var inner = '<span class="ico-box">' + (I[ico] || I.doc) + "</span><span><small>" + label + "</small><strong>" + value + "</strong></span>";
@@ -407,7 +406,8 @@
     }
     return '<div class="info-grid">\n' + info.map(function (x, i) { return card(x[0], x[1], x[2], x[3], i); }).join("\n") + "\n</div>\n" +
       '<section>\n<span class="eyebrow reveal">Social</span>\n<h2 class="title reveal">Seguici.</h2>\n<div class="info-grid">\n' +
-      social.filter(function (x) { return safeUrl(x[3]); }).map(function (x, i) { return card(x[0], x[1], t(x[2]), a(x[3]), i); }).join("\n") + "\n</div>\n</section>";
+      social.filter(function (x) { return safeUrl(x[3]); }).map(function (x, i) { return card(x[0], x[1], t(x[2]), a(x[3]), i); }).join("\n") + "\n</div>\n</section>\n" +
+      '<section class="nl-card on-dark reveal">\n<span class="eyebrow light">Newsletter</span>\n<h2 class="title">Le novità nella tua email.</h2>\n' + newsletterForm() + "\n</section>";
   }
 
   /* ---------------------------------------------------------------- altre pagine */
@@ -473,7 +473,7 @@
   var PAGES = {
     "index.html": { body: "home", page: "home", title: "Pro Loco Fabbrico – Eventi, lotteria e tesseramento",
       desc: "Pro Loco Fabbrico APS: il prossimo evento, il calendario, la Lotteria di Idea Verde, La Piazza, il tesseramento e i contatti.",
-      slots: [["hero", heroSlot], ["marquee", marqueeSlot], ["prossimo", nextSlot], ["esplora", exploreSlot], ["notizie", newsSlot], ["piazza", piazzaSlot]] },
+      slots: [["hero", heroSlot], ["prossimo", nextSlot], ["esplora", exploreSlot]] },
     "eventi.html": { body: "inner", page: "eventi", title: "Calendario eventi – Pro Loco Fabbrico", desc: "Il calendario delle feste e degli eventi organizzati dalla Pro Loco a Fabbrico.",
       hero: function (C) { var EV = C.eventi || {}; return pageHero("Calendario " + t(EV.anno), "Un anno di feste.", t(EV.sottotitolo)); },
       content: "page-body", slots: [["eventi", function (C, ctx) { return eventsSlot(C, ctx, true); }]] },
