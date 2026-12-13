@@ -147,13 +147,13 @@
    {
     "titolo": "Archivio 21-40",
     "file": "almanacco/Archivio_21_40.pdf",
-    "mb": 0.0,
+    "mb": 0,
     "copertina": "almanacco/copertine/Archivio_21_40.jpg"
    },
    {
     "titolo": "Archivio 41-60",
     "file": "almanacco/Archivio_41_60.pdf",
-    "mb": 0.0,
+    "mb": 0,
     "copertina": "almanacco/copertine/Archivio_41_60.jpg"
    },
    {
@@ -195,7 +195,7 @@
    {
     "titolo": "Almanacco n° 61-62",
     "file": "almanacco/almanacco_61_62.pdf",
-    "mb": 2.0,
+    "mb": 2,
     "copertina": "almanacco/copertine/almanacco_61_62.jpg"
    },
    {
@@ -286,7 +286,7 @@
    "titolo": "La Piazza n. 5",
    "originale": "05_La piazza 5.pdf",
    "file": "La-Piazza-n05.pdf",
-   "mb": 17.0,
+   "mb": 17,
    "copertina": "piazza/La-Piazza-n05.jpg"
   },
   {
@@ -294,7 +294,7 @@
    "titolo": "La Piazza n. 6",
    "originale": "06_ la piazza 6.pdf",
    "file": "La-Piazza-n06.pdf",
-   "mb": 8.0,
+   "mb": 8,
    "copertina": "piazza/La-Piazza-n06.jpg"
   },
   {
@@ -302,7 +302,7 @@
    "titolo": "La Piazza n. 7",
    "originale": "07_La piazza 7.pdf",
    "file": "La-Piazza-n07.pdf",
-   "mb": 21.0,
+   "mb": 21,
    "copertina": "piazza/La-Piazza-n07.jpg"
   },
   {
@@ -318,7 +318,7 @@
    "titolo": "La Piazza n. 9",
    "originale": "09_La piazza 9.pdf",
    "file": "La-Piazza-n09.pdf",
-   "mb": 14.0,
+   "mb": 14,
    "copertina": "piazza/La-Piazza-n09.jpg"
   },
   {
@@ -342,7 +342,7 @@
    "titolo": "La Piazza n. 12",
    "originale": "12_La piazza 12.pdf",
    "file": "La-Piazza-n12.pdf",
-   "mb": 14.0,
+   "mb": 14,
    "copertina": "piazza/La-Piazza-n12.jpg"
   },
   {
@@ -358,7 +358,7 @@
    "titolo": "La Piazza n. 14",
    "originale": "14_La piazza 14.pdf",
    "file": "La-Piazza-n14.pdf",
-   "mb": 14.0,
+   "mb": 14,
    "copertina": "piazza/La-Piazza-n14.jpg"
   },
   {
@@ -446,7 +446,7 @@
    "titolo": "La Piazza n. 25",
    "originale": "25_La Piazza 25.pdf",
    "file": "La-Piazza-n25.pdf",
-   "mb": 2.0,
+   "mb": 2,
    "copertina": "piazza/La-Piazza-n25.jpg"
   },
   {
@@ -494,7 +494,7 @@
    "titolo": "La Piazza n. 31",
    "originale": "31_La Piazza 31.pdf",
    "file": "La-Piazza-n31.pdf",
-   "mb": 3.0,
+   "mb": 3,
    "copertina": "piazza/La-Piazza-n31.jpg"
   },
   {
@@ -566,7 +566,7 @@
    "titolo": "La Piazza n. 40",
    "originale": "40_La Piazza 40.pdf",
    "file": "La-Piazza-n40.pdf",
-   "mb": 3.0,
+   "mb": 3,
    "copertina": "piazza/La-Piazza-n40.jpg"
   },
   {
