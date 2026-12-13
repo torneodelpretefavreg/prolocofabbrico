@@ -1,5 +1,5 @@
 {
-  "mandato": "Il Consiglio Direttivo resta in carica 3 anni: le prossime elezioni sono previste alla fine del 2029 (indicativamente a ottobre).",
+  "_proposta": "2026-12-11",
   "consiglieri": [
     "Federico Galaverni",
     "Matteo Cottafava",
@@ -9,7 +9,6 @@
     "Angelo Alberti",
     "Pierluigi Zaniboni"
   ],
-  "_proposta": "2026-12-11",
   "cariche": [
     {
       "ruolo": "Presidente",
@@ -20,12 +19,13 @@
       "ruolo": "Vicepresidente"
     },
     {
-      "nome": "Virginio Bianchi",
-      "ruolo": "Tesoriere"
+      "ruolo": "Tesoriere",
+      "nome": "Virginio Bianchi"
     },
     {
       "nome": "Maria Grazia Folloni",
       "ruolo": "Segretaria"
     }
-  ]
+  ],
+  "mandato": "Il Consiglio Direttivo resta in carica 3 anni: le prossime elezioni sono previste alla fine del 2029 (indicativamente a ottobre)."
 }
