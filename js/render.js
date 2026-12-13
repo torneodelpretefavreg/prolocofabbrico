@@ -265,7 +265,7 @@
       ["sky", "lotteria.html", "Solidarietà", "Lotteria di Idea Verde", arr(LOT.premi).length + " premi offerti dal paese, l’incasso va alle associazioni di volontariato.", "Premi e numeri"],
       ["ink", "tesseramento.html", "Tesseramento", "Diventa socio", "La domanda si compila online in 3 minuti; quota e tessera in sede o agli eventi del tesseramento. Quota annuale: " + t(S.quota) + ".", "Iscriviti"],
       ["", "archivio.html", "Notizie", "Avvisi e articoli", "Comunicazioni ai soci ed eventi, dal più recente.", "Leggi"],
-      ["", "la-piazza.html", "Il giornale", "La Piazza", "Il giornale del paese, da leggere online.", "Sfoglia"],
+      ["lp-card", "la-piazza.html", "Il giornale", "La Piazza", "Il giornale del paese, da leggere online.", "Sfoglia"],
       ["", "chi-siamo.html", "Chi siamo", "I volontari", members + " persone nel direttivo e tanti amici che danno una mano.", "Conoscici"],
       ["", "contatti.html", "Contatti", "Scrivici", "Email, telefono, sede, social e newsletter.", "Come trovarci"],
     ];
@@ -297,14 +297,34 @@
       '<a class="btn btn-outline reveal d1" href="archivio.html">Tutti gli articoli ' + I.arrow + "</a>\n</div>\n" + '<div class="posts">\n' + posts + "\n</div>\n</div>\n</section>";
   }
 
-  function piazzaSlot(C) {
-    var PZ = C.piazza || {};
+  /* La Piazza: marchio e colori del giornale (bordeaux, ocra, carta) */
+  function piazzaLogo(cls) {
+    return '<span class="lp-logo' + (cls ? " " + cls : "") + '" role="img" aria-label="La Piazza di Fabbrico"><span class="lp-la" aria-hidden="true">La</span>' +
+      '<span class="lp-dx" aria-hidden="true"><span class="lp-pz">Piazza</span><span class="lp-di">di Fabbrico</span></span></span>';
+  }
+  function piazzaCover(C, ctx) {
+    var PZ = C.piazza || {}, img = mediaUrl(ctx, PZ.copertina), link = safeUrl(PZ.link);
+    if (img) {
+      var pic = '<img src="' + a(img) + '" alt="Copertina de La Piazza' + (PZ.ultimo_numero ? ", " + a(PZ.ultimo_numero) : "") + '" width="600" height="848" loading="lazy">';
+      return link ? '<a class="lp-cover lp-cover-img" href="' + a(link) + '">' + pic + "</a>" : '<div class="lp-cover lp-cover-img">' + pic + "</div>";
+    }
+    // nessuna copertina caricata: una prima pagina vuota con il marchio del giornale
+    var tags = arr(PZ.sezioni).slice(0, 4).map(function (x) { return "<span>" + t(x) + "</span>"; }).join("");
+    return '<div class="lp-cover lp-cover-empty" role="img" aria-label="Copertina de La Piazza: il prossimo numero è in arrivo">\n' +
+      '<div class="lp-c-top">' + piazzaLogo("light") + "</div>\n" +
+      '<div class="lp-c-strip"><span>' + t(PZ.ultimo_numero || "Numero 1") + "</span><span>Fabbrico (RE)</span></div>\n" +
+      '<div class="lp-c-body">\n<span class="lp-c-kicker">In arrivo</span>\n<strong class="lp-c-title">Il prossimo numero esce il ' + t(PZ.prossima_uscita) + "</strong>\n" +
+      '<div class="lp-c-photo"><i></i></div>\n<div class="lp-c-cols"><div><i></i><i></i><i></i></div><div><i></i><i></i><i></i></div></div>\n' +
+      '<div class="lp-c-tags">' + tags + "</div>\n</div>\n</div>";
+  }
+  function piazzaSlot(C, ctx) {
+    var PZ = C.piazza || {}, link = safeUrl(PZ.link);
     var tags = arr(PZ.sezioni).map(function (x) { return '<span class="pill">' + t(x) + "</span>"; }).join("");
-    return '<section class="section tight" id="lapiazza">\n<div class="wrap">\n<div class="piazza reveal">\n' +
-      '<div class="paper-mock" aria-hidden="true">\n<div class="mast">La Piazza</div>\n<div class="sub">Il giornale di Fabbrico</div>\n<div class="img"></div>\n<div class="lines"><i></i><i></i><i></i></div>\n</div>\n' +
-      '<div class="copy">\n<span class="eyebrow">Il giornale del paese</span>\n<div class="masthead">La Piazza</div>\n<p>' + t(PZ.testo) + "</p>\n" +
-      '<div class="tags">' + tags + '</div>\n<div class="row">\n<a class="btn btn-navy" href="' + a(safeUrl(PZ.link) || "#") + '">Leggi La Piazza online ' + I.arrow + "</a>\n" +
-      "<span><strong>Prossima uscita:</strong> " + t(PZ.prossima_uscita) + "</span>\n</div>\n</div>\n</div>\n</div>\n</section>";
+    return '<section class="section tight" id="lapiazza">\n<div class="wrap">\n<div class="piazza lp reveal">\n' + piazzaCover(C, ctx) + "\n" +
+      '<div class="copy">\n<span class="eyebrow">Il giornale del paese</span>\n' + piazzaLogo("big") + "\n<p>" + t(PZ.testo) + "</p>\n" +
+      '<div class="tags">' + tags + '</div>\n<div class="row">\n<a class="btn btn-lp" href="' + a(link || "#") + '">Leggi La Piazza online ' + I.arrow + "</a>\n" +
+      '<span class="lp-when">' + (PZ.ultimo_numero && PZ.copertina ? "<span><strong>Ultimo numero:</strong> " + t(PZ.ultimo_numero) + "</span>" : "") +
+      "<span><strong>Prossima uscita:</strong> " + t(PZ.prossima_uscita) + "</span></span>\n</div>\n</div>\n</div>\n</div>\n</section>";
   }
 
   function aboutSlot(C, ctx, page) {
@@ -411,8 +431,8 @@
   }
 
   /* ---------------------------------------------------------------- altre pagine */
-  function pageHero(eyebrow, title, text, extra) {
-    return '<section class="page-hero"' + (extra ? ' style="padding-bottom:120px"' : "") + '>\n<div class="wrap">\n<span class="eyebrow light">' + eyebrow + "</span>\n<h1>" + title + "</h1>\n<p>" + text + "</p>\n" + (extra || "") + "</div>\n</section>";
+  function pageHero(eyebrow, title, text, extra, cls) {
+    return '<section class="page-hero' + (cls ? " " + cls : "") + '"' + (extra ? ' style="padding-bottom:120px"' : "") + '>\n<div class="wrap">\n<span class="eyebrow light">' + eyebrow + "</span>\n<h1>" + title + "</h1>\n<p>" + text + "</p>\n" + (extra || "") + "</div>\n</section>";
   }
 
   function archiveSlot(C, ctx) {
@@ -487,7 +507,7 @@
       hero: function () { return pageHero("Trasparenza", "Documenti dell’associazione.", "Statuto, bilanci, rendiconti e contributi pubblici ricevuti, come previsto per gli enti del Terzo settore."); },
       content: "content", slots: [["documenti", function (C, ctx) { return docsSlot(C, ctx, true); }]] },
     "la-piazza.html": { body: "inner", page: "la-piazza", title: "La Piazza, il giornale di Fabbrico – Pro Loco Fabbrico", desc: "La Piazza, il giornale del paese di Fabbrico: leggilo online.",
-      hero: function () { return pageHero("Il giornale del paese", "La Piazza.", "Notizie, storie e appuntamenti di Fabbrico, raccontati da chi ci vive."); },
+      hero: function () { return pageHero("Il giornale del paese", piazzaLogo("xl light"), "Notizie, storie e appuntamenti di Fabbrico, raccontati da chi ci vive.", "", "lp-hero"); },
       content: "page-body", slots: [["piazza", piazzaSlot]] },
     "contatti.html": { body: "inner", page: "contatti", title: "Contatti – Pro Loco Fabbrico", desc: "Email, telefono, sede e social della Pro Loco Fabbrico APS.",
       hero: function () { return pageHero("Contatti", "Come trovarci.", "Per eventi, tesseramento, lotteria o per dare una mano come volontario."); },

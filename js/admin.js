@@ -72,6 +72,8 @@
         { n: "titolo", l: "Titolo", t: "string" }, { n: "file", l: "PDF", t: "file" }, { n: "link", l: "Oppure link esterno", t: "string" } ] } ] },
     piazza: { label: "La Piazza", fields: [
       { n: "link", l: "Link al sito de La Piazza", t: "string" }, { n: "prossima_uscita", l: "Prossima uscita", t: "string" },
+      { n: "ultimo_numero", l: "Ultimo numero uscito (es. N. 1 – Gennaio 2027)", t: "string" },
+      { n: "copertina", l: "Copertina dell’ultimo numero", t: "image", d: "Finché non la carichi, il sito mostra una copertina vuota con il marchio del giornale." },
       { n: "testo", l: "Testo", t: "text" }, { n: "sezioni", l: "Sezioni del giornale", t: "lines", d: "Una per riga." } ] },
     associazione: { label: "Chi siamo", fields: [
       { n: "testo", l: "Presentazione", t: "text" }, { n: "nota", l: "Nota sotto il testo", t: "text" }, { n: "anno_fondazione", l: "Anno di fondazione", t: "string" } ] },
