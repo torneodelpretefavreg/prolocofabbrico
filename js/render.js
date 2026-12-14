@@ -381,6 +381,16 @@
     assicurazione: "La Pro Loco si riserva la facoltà di assicurare l’associato che presta attività di volontariato per la Pro Loco stessa. I suoi dati saranno comunicati alla compagnia di assicurazione e verranno utilizzati per attivare una polizza assicurativa sugli infortuni a suo nome come da condizioni allegate. Qualora non dia il consenso, la assicurazione non sarà attivata.",
   };
 
+  /* quote annuali: il testo dell'area riservata, diviso in voci se separate da virgole o "e" */
+  function fees(C) {
+    var q = String((C.sito || {}).quota || "").trim();
+    if (!q) return "";
+    var parts = q.split(/\s*(?:,|;|·|\be\b(?=\s*\d))\s*/).filter(Boolean);
+    return '<div class="fees reveal d2"><strong>Quota annuale</strong>' + parts.map(function (p) {
+      var m = /^(\d+[.,]?\d*\s*€)\s*(.*)$/.exec(p);
+      return m ? '<span><b>' + t(m[1]) + "</b>" + t(m[2]) + "</span>" : "<span>" + t(p) + "</span>";
+    }).join("") + "</div>\n";
+  }
   function signupSlot(C, ctx, page) {
     var info = '<details class="infopriv"><summary>Leggi l’informativa privacy del modulo (GDPR)</summary><p><strong>' + t(MODULO.informativa_titolo) + "</strong></p>" +
       MODULO.informativa.map(function (x) { return "<p>" + t(x) + "</p>"; }).join("") + "<ul>" + MODULO.punti.map(function (x) { return "<li>" + t(x) + "</li>"; }).join("") + "</ul></details>";
@@ -404,7 +414,7 @@
     return '<section class="section signup on-dark' + (page ? " standalone" : "") + '" id="tesseramento">\n<div class="wrap">\n<span class="eyebrow reveal">Tesseramento</span>\n' +
       (page ? '<h1 class="reveal d1">Iscriviti alla Pro Loco.</h1>\n' : '<h2 class="reveal d1">Iscriviti alla Pro Loco.</h2>\n') +
       '<p class="intro reveal d2">È la domanda di adesione ufficiale, da compilare online in 3 minuti. Poi paghi la quota, ritiri la tessera e firmi il modulo in sede o durante gli appositi eventi del tesseramento 2027, che comunicheremo sul sito e sui social. I campi con <span class="req">*</span> sono obbligatori. ' +
-      'Preferisci la carta? <a href="documenti/modulo-adesione-socio.pdf" download>Scarica il modulo (PDF)</a>.</p>\n' + form + "\n</div>\n</section>";
+      'Preferisci la carta? <a href="documenti/modulo-adesione-socio.pdf" download>Scarica il modulo (PDF)</a>.</p>\n' + fees(C) + form + "\n</div>\n</section>";
   }
 
   function docRow(d, ctx) {
@@ -418,6 +428,15 @@
       '<p class="lead">Bilanci, rendiconti e contributi pubblici ricevuti, come previsto per gli enti del Terzo settore.</p>\n</div>\n<div class="doc-list reveal d1">\n' + rows + "\n</div>\n</div>\n</section>";
   }
 
+  function prestitoBox(C) {
+    var S = C.sito || {}, tel = String(S.telefono || "").replace(/[^0-9+]/g, "");
+    return '<aside class="prestito reveal">\n<span class="ico-box">' + I.doc + '</span>\n<div>\n<h3>Associazioni: prestito di attrezzature</h3>\n' +
+      "<p>Se alla vostra associazione serve materiale per una manifestazione (cavalletti, pannelli, espositori…), contattateci al " + t(S.telefono) + " o a " + t(S.email) +
+      ": vi mandiamo il modulo di prestito da firmare, che serve per ritirare il materiale al magazzino.</p>\n" +
+      '<div class="row">' + (tel.length > 5 ? '<a class="btn btn-navy" href="tel:' + tel + '">' + I.phone + " Chiama</a>" : "") +
+      (S.email ? '<a class="btn btn-outline" href="mailto:' + a(S.email) + '?subject=Prestito%20attrezzature">' + I.mail + " Scrivi</a>" : "") +
+      '<a class="btn btn-outline" href="documenti/modulo-prestito-attrezzature.pdf">' + I.download + " Modulo (PDF)</a></div>\n</div>\n</aside>";
+  }
   function contactSlot(C) {
     var S = C.sito || {}, PZ = C.piazza || {};
     var maps = "https://www.google.com/maps/search/?api=1&amp;query=" + encodeURIComponent("Pro Loco " + (S.sede || "Fabbrico")).replace(/%20/g, "+");
@@ -432,6 +451,7 @@
     return '<div class="info-grid">\n' + info.map(function (x, i) { return card(x[0], x[1], x[2], x[3], i); }).join("\n") + "\n</div>\n" +
       '<section>\n<span class="eyebrow reveal">Social</span>\n<h2 class="title reveal">Seguici.</h2>\n<div class="info-grid">\n' +
       social.filter(function (x) { return safeUrl(x[3]); }).map(function (x, i) { return card(x[0], x[1], t(x[2]), a(x[3]), i); }).join("\n") + "\n</div>\n</section>\n" +
+      prestitoBox(C) + "\n" +
       '<section class="nl-card on-dark reveal">\n<span class="eyebrow light">Newsletter</span>\n<h2 class="title">Le novità nella tua email.</h2>\n' + newsletterForm() + "\n</section>";
   }
 
@@ -606,7 +626,7 @@
       slots: [["tesseramento", function (C, ctx) { return signupSlot(C, ctx, true); }]] },
     "chi-siamo.html": { body: "inner", page: "chi-siamo", title: "Chi siamo – Pro Loco Fabbrico", desc: "La Pro Loco di Fabbrico APS: i volontari, il consiglio direttivo e come diventare socio.",
       hero: function (C) { return pageHero("Chi siamo", "Un gruppo di volontari, aperto a tutti.", "Organizziamo feste ed eventi a Fabbrico insieme alle associazioni, ai negozi e al Comune."); },
-      content: "page-body", slots: [["associazione", function (C, ctx) { return aboutSlot(C, ctx, true); }]] },
+      content: "page-body", slots: [["associazione", function (C, ctx) { return aboutSlot(C, ctx, true) + '\n<section class="section tight"><div class="wrap">' + prestitoBox(C) + "</div></section>"; }]] },
     "trasparenza.html": { body: "inner", page: "trasparenza", title: "Trasparenza – Pro Loco Fabbrico", desc: "Statuto, bilanci, rendiconti e contributi pubblici ricevuti dalla Pro Loco di Fabbrico APS.",
       hero: function () { return pageHero("Trasparenza", "Documenti dell’associazione.", "Statuto, bilanci, rendiconti e contributi pubblici ricevuti, come previsto per gli enti del Terzo settore."); },
       content: "content", slots: [["documenti", function (C, ctx) { return docsSlot(C, ctx, true); }]] },

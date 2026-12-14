@@ -928,3 +928,14 @@ a.event.st-home p { color: #F3E7D6; }
 .st-contacts { display: flex; flex-direction: column; gap: 4px; margin: 8px 0 20px; padding: 18px 20px; border-radius: 16px; background: var(--st-carta); border: 1px solid var(--st-line); font-size: 16px; }
 .st-contacts strong { color: var(--st-sepia-2); }
 .st-contacts a { color: var(--st-sepia); font-weight: 700; }
+.fees { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 28px; }
+.fees > strong { color: var(--sky); text-transform: uppercase; letter-spacing: .12em; font-size: 13px; margin-right: 6px; }
+.fees span { display: inline-flex; align-items: baseline; gap: 8px; padding: 10px 16px; border-radius: 16px; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .18); color: #DCE8F5; }
+.fees b { font-family: var(--display); font-size: 22px; color: var(--white); }
+.prestito { display: flex; gap: 18px; align-items: flex-start; margin-top: 40px; padding: 26px; border-radius: var(--radius); background: var(--mist); border: 1px solid var(--line); }
+.prestito h3 { font-size: 22px; margin: 2px 0 8px; }
+.prestito p { margin: 0 0 16px; color: var(--muted); max-width: 720px; }
+.prestito .row { display: flex; flex-wrap: wrap; gap: 10px; }
+.prestito .btn svg { width: 18px; height: 18px; }
+.prestito .ico-box { flex: none; }
+@media (max-width: 640px) { .prestito { flex-direction: column; padding: 20px; } .prestito .btn { width: 100%; justify-content: center; } .fees > strong { width: 100%; } .fees span { flex: 1 1 0; min-width: 0; flex-direction: column; gap: 0; padding: 10px 12px; font-size: 13px; line-height: 1.25; } .fees b { font-size: 20px; } }
