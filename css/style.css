@@ -925,3 +925,6 @@ a.event.st-home p { color: #F3E7D6; }
 .st-intro a { color: var(--st-sepia); font-weight: 700; }
 .storia h2.title { margin: 48px 0 20px; }
 .st-docs .doc span small { display: block; }
+.st-contacts { display: flex; flex-direction: column; gap: 4px; margin: 8px 0 20px; padding: 18px 20px; border-radius: 16px; background: var(--st-carta); border: 1px solid var(--st-line); font-size: 16px; }
+.st-contacts strong { color: var(--st-sepia-2); }
+.st-contacts a { color: var(--st-sepia); font-weight: 700; }

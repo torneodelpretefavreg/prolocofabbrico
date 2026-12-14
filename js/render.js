@@ -329,7 +329,7 @@
       '<div class="copy">\n<span class="eyebrow">Il giornale del paese</span>\n' + piazzaLogo("big") + "\n<p>" + t(PZ.testo) + "</p>\n" +
       '<div class="tags">' + tags + '</div>\n<div class="row">\n<a class="btn btn-lp" href="' + a(link || "#") + '">Leggi La Piazza online ' + I.arrow + "</a>\n" +
       '<span class="lp-when">' + (PZ.ultimo_numero && PZ.copertina ? "<span><strong>Ultimo numero:</strong> " + t(PZ.ultimo_numero) + "</span>" : "") +
-      "<span><strong>Prossima uscita:</strong> " + t(PZ.prossima_uscita) + '</span><a href="la-piazza-arretrati.html">I numeri arretrati dal 2015 ' + I.arrow + "</a></span>\n</div>\n</div>\n</div>\n</div>\n</section>";
+      "<span><strong>Prossima uscita:</strong> " + t(PZ.prossima_uscita) + '</span><a href="la-piazza-arretrati.html">I numeri arretrati dal 2014 ' + I.arrow + "</a></span>\n</div>\n</div>\n</div>\n</div>\n</section>";
   }
 
   function aboutSlot(C, ctx, page) {
@@ -368,10 +368,10 @@
 
   /* testo del modulo ufficiale "Domanda di adesione alla Pro Loco di Fabbrico APS" (usato anche per la stampa nell'area riservata) */
   var MODULO = {
-    domanda: "di essere ammessa/o in qualità di socio alla “Pro Loco di Fabbrico APS” con sede in Fabbrico (RE) via Piave nr. 56/b. Mi impegno al rispetto dello Statuto Sociale. Dichiaro di non avere pendenze penali e di avere il pieno godimento dei Diritti Civili.",
+    domanda: "di essere ammessa/o in qualità di socio alla “Pro Loco di Fabbrico APS” con sede in Fabbrico (RE) via Roma nr. 44. Mi impegno al rispetto dello Statuto Sociale. Dichiaro di non avere pendenze penali e di avere il pieno godimento dei Diritti Civili.",
     informativa_titolo: "Informativa ai sensi del Regolamento (UE) 2016/679 del Parlamento europeo e del Consiglio del 27 aprile 2016 – GDPR (General Data Protection Regulation) – Pro Loco di Fabbrico APS.",
     informativa: [
-      "Titolare del trattamento è la Pro Loco di Fabbrico APS, con sede in via Piave nr. 56/b – Fabbrico (RE), dati di contatto – e-mail: prolocofabbrico@gmail.com",
+      "Titolare del trattamento è la Pro Loco di Fabbrico APS, con sede in via Roma nr. 44 – Fabbrico (RE), dati di contatto – e-mail: prolocofabbrico@gmail.com",
       "I dati conferiti saranno trattati nel rispetto del GDPR garantendo la riservatezza e la protezione dei dati raccolti. Il conferimento dei dati è necessario per l’instaurazione o il mantenimento del rapporto associativo e il raggiungimento delle finalità dell’associazione, e i dati conferiti saranno utilizzati esclusivamente per lo svolgimento dell’attività istituzionale, ed in particolare si informa:"],
     punti: [
       "che i dati personali raccolti con la domanda di adesione alla Pro Loco verranno trattati per esclusive finalità associative, mediante elaborazione con criteri prefissati e l’acquisizione dei dati personali è presupposto per l’instaurazione e mantenimento del contratto associativo e lo svolgimento dei rapporti cui la acquisizione è finalizzata;",
@@ -458,12 +458,12 @@
       "L’Istituto Marani ha pubblicato fino a dicembre 2018 la Rassegna di studi storici e ricerche sulla società contemporanea “L’Almanacco” con periodicità semestrale, arrivando al numero 72.",
       "Attualmente L’Almanacco esce saltuariamente, pubblicando specifici saggi, l’ultimo dei quali è del dicembre 2021: “Lega contro Cooperativa: il caso dei truciolai” a cura di Nando Odescalchi.",
       "Qui trovi gli indici di tutti i numeri pubblicati e le versioni complete, in PDF, dei numeri a partire dal 54."],
-    piazza: "Dal 2015 l’Istituto Marani pubblica con cadenza bimestrale La Piazza, una rivista locale principalmente rivolta a temi di Fabbrico, ma non solo. Qui trovi tutti i numeri arretrati in PDF.",
+    piazza: "Dal 2014 l’Istituto Marani pubblica con cadenza bimestrale La Piazza, una rivista locale principalmente rivolta a temi di Fabbrico, ma non solo. Qui trovi tutti i numeri arretrati in PDF.",
   };
   function stHero(eyebrow, title, text) { return pageHero(eyebrow, title, text, "", "st-hero"); }
   function stBreadcrumb(here) {
     return '<div class="wrap"><nav class="st-crumbs" aria-label="Sezione Storia"><a href="storia.html"' + (here ? "" : ' aria-current="page"') + ">Storia</a>" +
-      [["archivio-foto.html", "Archivio fotografico"], ["almanacco.html", "L’Almanacco"], ["la-piazza-arretrati.html", "La Piazza dal 2015"]].map(function (x) {
+      [["archivio-foto.html", "Archivio fotografico"], ["almanacco.html", "L’Almanacco"], ["la-piazza-arretrati.html", "La Piazza dal 2014"]].map(function (x) {
         return '<a href="' + x[0] + '"' + (x[0] === here ? ' aria-current="page"' : "") + ">" + x[1] + "</a>";
       }).join("") + "</nav></div>";
   }
@@ -480,7 +480,7 @@
       card("archivio-foto.html", "st-big", '<div class="st-mosaic">' + mosaic + "</div>", "Archivio fotografico", fmtN(ST.totale_foto || 3095) + " foto di Fabbrico",
         "Gli album di famiglia consegnati dai fabbricesi all’Istituto Marani, in " + (cats.length || 16) + " temi: dalle vie del paese al lavoro, dallo sport al carnevale.", "Sfoglia le foto") + "\n" +
       card("almanacco.html", "", almCover ? '<img src="' + ARCH + a(almCover) + '" alt="" loading="lazy">' : "", "Rivista storica", "L’Almanacco", "Rassegna di studi storici e ricerche sulla società contemporanea: indici di tutti i numeri e PDF dal 54.", "Leggi i numeri") + "\n" +
-      card("la-piazza-arretrati.html", "st-lp", pzCover ? '<img src="' + ARCH + a(pzCover) + '" alt="" loading="lazy">' : "", "Rivista locale", "La Piazza dal 2015", (pz.length || 41) + " numeri pubblicati dall’Istituto Marani, tutti da scaricare.", "Vai ai numeri") + "\n</div>\n" +
+      card("la-piazza-arretrati.html", "st-lp", pzCover ? '<img src="' + ARCH + a(pzCover) + '" alt="" loading="lazy">' : "", "Rivista locale", "La Piazza dal 2014", (pz.length || 41) + " numeri pubblicati dall’Istituto Marani, tutti da scaricare.", "Vai ai numeri") + "\n</div>\n" +
       (cats.length ? '<div class="st-cats reveal"><span>Cerca per tema:</span>' + cats.map(function (c) { return '<a class="pill" href="archivio-foto.html#c=' + a(c.k) + '">' + t(c.nome) + " <small>" + fmtN(c.n) + "</small></a>"; }).join("") + "</div>\n" : "") +
       "</div>\n</section>\n" +
       '<section class="section tight st-istituto">\n<div class="wrap st-text">\n<div class="reveal">\n<img class="st-logo" src="' + ARCH + 'ismos/mi1_820.jpg" alt="Logo dell’ISMOS, Istituto Pietro Marani" loading="lazy" onerror="this.remove()">\n' +
@@ -488,6 +488,9 @@
       ISMOS_TESTI.istituto.map(function (p) { return "<p>" + t(p) + "</p>"; }).join("\n") + "</div>\n</div>\n</section>\n" +
       '<section class="section tight">\n<div class="wrap st-text">\n<div class="reveal"><span class="eyebrow">Archivio foto storiche di Fabbrico</span>\n<h2>Perché questo archivio</h2></div>\n<div class="reveal">' +
       ISMOS_TESTI.archivio.map(function (p) { return "<p>" + t(p) + "</p>"; }).join("\n") +
+      '<div class="st-contacts"><strong>Contatti dell’Istituto Pietro Marani</strong>' +
+      '<span>Telefono: <a href="tel:+393356563975">335/6563975</a> (Terenziani) – <a href="tel:+393398817352">339/8817352</a> (Odescalchi)</span>' +
+      '<span>Mail: <a href="mailto:dino.terenziani@gmail.com">dino.terenziani@gmail.com</a></span></div>' +
       '<p class="small">Testi, foto e documenti provengono dai siti dell’Istituto Marani (istitutomarani-almanacco.it e archiviofotofabbrico-ismos.it), chiusi nel 2026 e raccolti qui dalla Pro Loco perché restino a disposizione di tutti. ' +
       'Se riconosci qualcuno o vuoi aggiungere una foto, <a href="contatti.html">scrivici</a>.</p></div>\n</div>\n</section>';
   }
@@ -622,9 +625,9 @@
       desc: "L’Almanacco, rassegna di studi storici e ricerche sulla società contemporanea dell’Istituto Pietro Marani: indici e numeri in PDF.",
       hero: function () { return stHero("Rivista storica", "L’Almanacco.", "Rassegna di studi storici e ricerche sulla società contemporanea, pubblicata dall’Istituto Pietro Marani."); },
       main: almanaccoMain, slots: [] },
-    "la-piazza-arretrati.html": { body: "inner storia", page: "la-piazza-arretrati", title: "La Piazza: i numeri arretrati dal 2015 – Pro Loco Fabbrico",
+    "la-piazza-arretrati.html": { body: "inner storia", page: "la-piazza-arretrati", title: "La Piazza: i numeri arretrati dal 2014 – Pro Loco Fabbrico",
       desc: "Tutti i numeri arretrati de La Piazza pubblicati dall’Istituto Marani, da scaricare in PDF.",
-      hero: function () { return pageHero("Numeri arretrati", piazzaLogo("xl light"), "I numeri de La Piazza pubblicati dall’Istituto Pietro Marani dal 2015.", "", "lp-hero"); },
+      hero: function () { return pageHero("Numeri arretrati", piazzaLogo("xl light"), "I numeri de La Piazza pubblicati dall’Istituto Pietro Marani dal 2014.", "", "lp-hero"); },
       main: piazzaArretratiMain, slots: [] },
     "contatti.html": { body: "inner", page: "contatti", title: "Contatti – Pro Loco Fabbrico", desc: "Email, telefono, sede e social della Pro Loco Fabbrico APS.",
       hero: function () { return pageHero("Contatti", "Come trovarci.", "Per eventi, tesseramento, lotteria o per dare una mano come volontario."); },
