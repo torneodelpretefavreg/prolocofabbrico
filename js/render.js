@@ -431,11 +431,11 @@
   function prestitoBox(C) {
     var S = C.sito || {}, tel = String(S.telefono || "").replace(/[^0-9+]/g, "");
     return '<aside class="prestito reveal">\n<span class="ico-box">' + I.doc + '</span>\n<div>\n<h3>Associazioni: prestito di attrezzature</h3>\n' +
-      "<p>Se alla vostra associazione serve materiale per una manifestazione (cavalletti, pannelli, espositori…), contattateci al " + t(S.telefono) + " o a " + t(S.email) +
-      ": vi mandiamo il modulo di prestito da firmare, che serve per ritirare il materiale al magazzino.</p>\n" +
-      '<div class="row">' + (tel.length > 5 ? '<a class="btn btn-navy" href="tel:' + tel + '">' + I.phone + " Chiama</a>" : "") +
-      (S.email ? '<a class="btn btn-outline" href="mailto:' + a(S.email) + '?subject=Prestito%20attrezzature">' + I.mail + " Scrivi</a>" : "") +
-      '<a class="btn btn-outline" href="documenti/modulo-prestito-attrezzature.pdf">' + I.download + " Modulo (PDF)</a></div>\n</div>\n</aside>";
+      "<p>Se alla vostra associazione serve materiale per una manifestazione (cavalletti, pannelli, espositori…), scaricate il modulo di prestito, compilatelo e firmatelo. " +
+      "Poi contattateci al " + t(S.telefono) + " o a " + t(S.email) + " per fissare il ritiro al magazzino: il modulo firmato va consegnato quando ritirate l’attrezzatura.</p>\n" +
+      '<div class="row"><a class="btn btn-navy" href="documenti/modulo-prestito-attrezzature.pdf" download>' + I.download + " Scarica il modulo (PDF)</a>" +
+      (tel.length > 5 ? '<a class="btn btn-outline" href="tel:' + tel + '">' + I.phone + " Chiama</a>" : "") +
+      (S.email ? '<a class="btn btn-outline" href="mailto:' + a(S.email) + '?subject=Prestito%20attrezzature">' + I.mail + " Scrivi</a>" : "") + "</div>\n</div>\n</aside>";
   }
   function contactSlot(C) {
     var S = C.sito || {}, PZ = C.piazza || {};
