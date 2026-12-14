@@ -1,4 +1,5 @@
 {
+  "mandato": "Il Consiglio Direttivo resta in carica 3 anni: le prossime elezioni sono previste alla fine del 2029 (indicativamente a ottobre).",
   "cariche": [
     {
       "nome": "Davide Lodi",
@@ -9,8 +10,8 @@
       "nome": "Riccardo Nicolini"
     },
     {
-      "ruolo": "Tesoriere",
-      "nome": "Virginio Bianchi"
+      "nome": "Virginio Bianchi",
+      "ruolo": "Tesoriere"
     },
     {
       "ruolo": "Segretaria",
@@ -26,6 +27,5 @@
     "Angelo Alberti",
     "Pierluigi Zaniboni"
   ],
-  "mandato": "Il Consiglio Direttivo resta in carica 3 anni: le prossime elezioni sono previste alla fine del 2029 (indicativamente a ottobre).",
   "_proposta": "2026-12-11"
 }

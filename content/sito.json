@@ -1,16 +1,16 @@
 {
-  "codice_fiscale": "91178240353",
-  "goatcounter": "",
+  "quota": "10 € per i privati, 30 € per le imprese, 50 € per le associazioni",
+  "facebook": "https://www.facebook.com/GenesioRighi/",
+  "facebook_nome": "Pagina Facebook",
   "hero_titolo": "Fare qualcosa in più",
-  "_proposta": "2026-12-11",
+  "instagram": "https://www.instagram.com/prolocofabbrico",
   "instagram_nome": "@prolocofabbrico",
   "hero_titolo_colorato": "per Fabbrico.",
-  "instagram": "https://www.instagram.com/prolocofabbrico",
-  "facebook_nome": "Pagina Facebook",
-  "facebook": "https://www.facebook.com/GenesioRighi/",
   "email": "prolocofabbrico@gmail.com",
   "telefono": "370 3518540",
+  "codice_fiscale": "91178240353",
+  "_proposta": "2026-12-14",
   "hero_testo": "Siamo i volontari che animano piazze e vie del paese tutto l’anno: da Idea Verde a San Martino, fino alla Vigilia. Insieme alle associazioni, ai negozi e al Comune.",
   "sede": "Via Roma 44, 42042 Fabbrico (RE)",
-  "quota": "[€ QUOTA]"
+  "goatcounter": ""
 }
