@@ -1,4 +1,5 @@
 {
+  "_proposta": "2026-12-11",
   "documenti": [
     {
       "link": "https://prolocofabbrico.it/wp-content/uploads/2026/07/Ufficiale-RENDICONTO-DI-CASSA-MOD.-D-2025.pdf",
@@ -6,20 +7,19 @@
       "file": ""
     },
     {
+      "file": "",
       "link": "https://prolocofabbrico.it/wp-content/uploads/2026/07/Griglia-contributi-pubblici-2025.pdf",
-      "titolo": "Griglia contributi pubblici 2025",
-      "file": ""
+      "titolo": "Griglia contributi pubblici 2025"
     },
     {
-      "titolo": "Statuto della Pro Loco Fabbrico APS (sintesi, registrato il 17/07/2019)",
+      "file": "",
       "link": "documenti/statuto-pro-loco-fabbrico-sintesi.pdf",
-      "file": ""
+      "titolo": "Statuto della Pro Loco Fabbrico APS (sintesi, registrato il 17/07/2019)"
     },
     {
       "file": "",
       "titolo": "Modulo di adesione socio",
       "link": "documenti/modulo-adesione-socio.pdf"
     }
-  ],
-  "_proposta": "2026-12-11"
+  ]
 }
