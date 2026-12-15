@@ -6,9 +6,9 @@
       "file": ""
     },
     {
-      "file": "",
       "link": "https://prolocofabbrico.it/wp-content/uploads/2026/07/Griglia-contributi-pubblici-2025.pdf",
-      "titolo": "Griglia contributi pubblici 2025"
+      "titolo": "Griglia contributi pubblici 2025",
+      "file": ""
     },
     {
       "file": "",
@@ -16,14 +16,14 @@
       "link": "documenti/statuto-pro-loco-fabbrico-sintesi.pdf"
     },
     {
-      "titolo": "Modulo di adesione socio",
       "file": "",
-      "link": "documenti/modulo-adesione-socio.pdf"
+      "link": "documenti/modulo-adesione-socio.pdf",
+      "titolo": "Modulo di adesione socio"
     },
     {
-      "titolo": "Modulo di prestito attrezzature (per le associazioni)",
+      "link": "documenti/modulo-prestito-attrezzature.pdf",
       "file": "",
-      "link": "documenti/modulo-prestito-attrezzature.pdf"
+      "titolo": "Modulo di prestito attrezzature (per le associazioni)"
     }
   ],
   "_proposta": "2026-12-14"
