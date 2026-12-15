@@ -1,22 +1,5 @@
 {
-  "cariche": [
-    {
-      "ruolo": "Presidente",
-      "nome": "Davide Lodi"
-    },
-    {
-      "ruolo": "Vicepresidente",
-      "nome": "Riccardo Nicolini"
-    },
-    {
-      "ruolo": "Tesoriere",
-      "nome": "Virginio Bianchi"
-    },
-    {
-      "nome": "Maria Grazia Folloni",
-      "ruolo": "Segretaria"
-    }
-  ],
+  "mandato": "Il Consiglio Direttivo resta in carica 3 anni: le prossime elezioni sono previste alla fine del 2029 (indicativamente a ottobre).",
   "_proposta": "2026-12-11",
   "consiglieri": [
     "Federico Galaverni",
@@ -27,5 +10,22 @@
     "Angelo Alberti",
     "Pierluigi Zaniboni"
   ],
-  "mandato": "Il Consiglio Direttivo resta in carica 3 anni: le prossime elezioni sono previste alla fine del 2029 (indicativamente a ottobre)."
+  "cariche": [
+    {
+      "ruolo": "Presidente",
+      "nome": "Davide Lodi"
+    },
+    {
+      "ruolo": "Vicepresidente",
+      "nome": "Riccardo Nicolini"
+    },
+    {
+      "nome": "Virginio Bianchi",
+      "ruolo": "Tesoriere"
+    },
+    {
+      "nome": "Maria Grazia Folloni",
+      "ruolo": "Segretaria"
+    }
+  ]
 }

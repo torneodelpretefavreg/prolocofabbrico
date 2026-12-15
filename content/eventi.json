@@ -1,55 +1,55 @@
 {
-  "_proposta": "2026-12-11",
   "sottotitolo": "6 eventi confermati e 1 in via di definizione. Date e programmi completi arrivano qui e sui social qualche settimana prima.",
   "anno": "2027",
+  "_proposta": "2026-12-11",
   "eventi": [
     {
-      "testo": "La fiera florovivaistica nelle vie del centro, con la Lotteria a favore delle associazioni.",
-      "titolo": "Idea Verde",
       "mese": "Aprile",
+      "titolo": "Idea Verde",
       "da_definire": false,
+      "testo": "La fiera florovivaistica nelle vie del centro, con la Lotteria a favore delle associazioni.",
       "colore": "scuro"
     },
     {
-      "colore": "azzurro",
+      "titolo": "Fabbrico Run",
+      "da_definire": false,
       "testo": "Una corsa per tutti in occasione della Festa della Liberazione.",
       "mese": "25 aprile",
-      "titolo": "Fabbrico Run",
-      "da_definire": false
+      "colore": "azzurro"
     },
     {
-      "mese": "Maggio",
       "da_definire": false,
       "colore": "bianco",
       "testo": "Un giro in bicicletta per il paese, con tappe enogastronomiche lungo il percorso.",
+      "mese": "Maggio",
       "titolo": "Magnalonga"
     },
     {
       "titolo": "Festa dello Sport",
       "mese": "Giugno",
       "da_definire": true,
-      "colore": "bianco",
-      "testo": "Una giornata dedicata allo sport, insieme alle società sportive del paese."
+      "testo": "Una giornata dedicata allo sport, insieme alle società sportive del paese.",
+      "colore": "bianco"
     },
     {
-      "testo": "Il festival di fine estate in paese.",
-      "colore": "azzurro",
-      "da_definire": false,
       "mese": "Settembre",
-      "titolo": "Festival Fabbrico"
+      "titolo": "Festival Fabbrico",
+      "da_definire": false,
+      "colore": "azzurro",
+      "testo": "Il festival di fine estate in paese."
     },
     {
-      "colore": "bianco",
       "mese": "Novembre",
-      "da_definire": false,
       "titolo": "San Martino",
-      "testo": "La tradizionale festa d’autunno in piazza."
+      "testo": "La tradizionale festa d’autunno in piazza.",
+      "colore": "bianco",
+      "da_definire": false
     },
     {
       "colore": "grande",
-      "mese": "Dicembre",
-      "titolo": "Vigilia di Natale",
       "da_definire": false,
+      "titolo": "Vigilia di Natale",
+      "mese": "Dicembre",
       "testo": "La festa della notte di Natale, per farsi gli auguri tutti insieme."
     }
   ]
