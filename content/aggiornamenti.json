@@ -1,42 +1,46 @@
 {
-  "id": "2026-12-14",
-  "data": "14 dicembre 2026",
+  "id": "2026-12-15",
+  "data": "15 dicembre 2026",
   "voci": [
-    "Quote di tesseramento: 10 € per i privati, 30 € per le imprese, 50 € per le associazioni",
-    "Documenti: aggiunto il modulo di prestito attrezzature per le associazioni (PDF con il nuovo logo)"
+    "Calendario 2027: solo gli eventi definiti (Idea Verde 10–11 aprile, Magnalonga a maggio, Festival Fabbrico, Vigilia 24 dicembre)",
+    "Testo di apertura della home: tolto il riferimento a San Martino"
   ],
   "campi": {
-    "sito": {
-      "quota": "10 € per i privati, 30 € per le imprese, 50 € per le associazioni"
-    },
-    "documenti": {
-      "documenti": [
+    "eventi": {
+      "eventi": [
         {
-          "link": "https://prolocofabbrico.it/wp-content/uploads/2026/07/Ufficiale-RENDICONTO-DI-CASSA-MOD.-D-2025.pdf",
-          "titolo": "Rendiconto di cassa 2025 (Mod. D)",
-          "file": ""
+          "testo": "La fiera florovivaistica nelle vie del centro, con la Lotteria a favore delle associazioni.",
+          "titolo": "Idea Verde",
+          "mese": "10–11 aprile",
+          "da_definire": false,
+          "colore": "scuro"
         },
         {
-          "file": "",
-          "link": "https://prolocofabbrico.it/wp-content/uploads/2026/07/Griglia-contributi-pubblici-2025.pdf",
-          "titolo": "Griglia contributi pubblici 2025"
+          "mese": "Maggio (indicativo)",
+          "da_definire": false,
+          "colore": "bianco",
+          "testo": "Un giro in bicicletta per il paese, con tappe enogastronomiche lungo il percorso.",
+          "titolo": "Magnalonga"
         },
         {
-          "file": "",
-          "link": "documenti/statuto-pro-loco-fabbrico-sintesi.pdf",
-          "titolo": "Statuto della Pro Loco Fabbrico APS (sintesi, registrato il 17/07/2019)"
+          "testo": "Il festival di fine estate in paese.",
+          "colore": "azzurro",
+          "da_definire": false,
+          "mese": "Settembre",
+          "titolo": "Festival Fabbrico"
         },
         {
-          "file": "",
-          "titolo": "Modulo di adesione socio",
-          "link": "documenti/modulo-adesione-socio.pdf"
-        },
-        {
-          "titolo": "Modulo di prestito attrezzature (per le associazioni)",
-          "link": "documenti/modulo-prestito-attrezzature.pdf",
-          "file": ""
+          "colore": "scuro",
+          "mese": "24 dicembre",
+          "titolo": "Vigilia di Natale",
+          "da_definire": false,
+          "testo": "La festa della notte di Natale, per farsi gli auguri tutti insieme."
         }
-      ]
+      ],
+      "sottotitolo": "Gli appuntamenti già fissati. Gli altri eventi dell’anno li annunceremo qui e sui social appena le date saranno confermate."
+    },
+    "sito": {
+      "hero_testo": "Siamo i volontari che animano piazze e vie del paese tutto l’anno: da Idea Verde alla Magnalonga, fino alla Vigilia. Insieme alle associazioni, ai negozi e al Comune."
     }
   }
 }
