@@ -319,8 +319,9 @@
   function piazzaCover(C, ctx) {
     var PZ = C.piazza || {}, img = mediaUrl(ctx, PZ.copertina), link = safeUrl(PZ.link);
     if (img) {
-      var pic = '<img src="' + a(img) + '" alt="Copertina de La Piazza' + (PZ.ultimo_numero ? ", " + a(PZ.ultimo_numero) : "") + '" width="600" height="848" loading="lazy">';
-      return link ? '<a class="lp-cover lp-cover-img" href="' + a(link) + '">' + pic + "</a>" : '<div class="lp-cover lp-cover-img">' + pic + "</div>";
+      var pic = '<img src="' + a(img) + '" alt="Copertina de La Piazza' + (PZ.ultimo_numero ? ", " + a(PZ.ultimo_numero) : "") + '" width="1730" height="2435" loading="lazy" decoding="async">';
+      // la copertina si apre a piena qualità
+      return '<a class="lp-cover lp-cover-img" href="' + a(img) + '" target="_blank" rel="noopener" title="Apri la copertina a piena qualità">' + pic + "</a>";
     }
     // nessuna copertina caricata: una prima pagina vuota con il marchio del giornale
     var tags = arr(PZ.sezioni).slice(0, 4).map(function (x) { return "<span>" + t(x) + "</span>"; }).join("");
