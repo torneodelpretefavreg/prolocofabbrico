@@ -1,16 +1,16 @@
 {
-  "codice_fiscale": "91178240353",
-  "quota": "10 € per i privati, 30 € per le imprese, 50 € per le associazioni",
-  "telefono": "370 3518540",
-  "sede": "Via Roma 44, 42042 Fabbrico (RE)",
-  "email": "prolocofabbrico@gmail.com",
   "_proposta": "2026-12-15",
-  "hero_titolo": "Fare qualcosa in più",
-  "instagram_nome": "@prolocofabbrico",
   "facebook": "https://www.facebook.com/GenesioRighi/",
-  "facebook_nome": "Pagina Facebook",
   "hero_titolo_colorato": "per Fabbrico.",
-  "goatcounter": "",
+  "telefono": "370 3518540",
+  "hero_testo": "Siamo i volontari che animano piazze e vie del paese tutto l’anno: da Idea Verde alla Magnalonga, fino alla Vigilia. Insieme alle associazioni, ai negozi e al Comune.",
+  "quota": "10 € per i privati, 30 € per le imprese, 50 € per le associazioni",
   "instagram": "https://www.instagram.com/prolocofabbrico",
-  "hero_testo": "Siamo i volontari che animano piazze e vie del paese tutto l’anno: da Idea Verde alla Magnalonga, fino alla Vigilia. Insieme alle associazioni, ai negozi e al Comune."
+  "email": "prolocofabbrico@gmail.com",
+  "goatcounter": "",
+  "hero_titolo": "Fare qualcosa in più",
+  "codice_fiscale": "91178240353",
+  "instagram_nome": "@prolocofabbrico",
+  "facebook_nome": "Pagina Facebook",
+  "sede": "Via Roma 44, 42042 Fabbrico (RE)"
 }
