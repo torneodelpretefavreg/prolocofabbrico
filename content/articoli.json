@@ -1,12 +1,12 @@
 {
   "articoli": [
     {
-      "riassunto": "Avviso di convocazione dell’assemblea dei soci, con il documento in PDF.",
-      "categoria": "Avvisi ai soci",
+      "titolo": "Assemblea dei Soci",
       "data": "2026-10-09",
-      "link": "https://prolocofabbrico.it/2026/10/09/291/",
+      "categoria": "Avvisi ai soci",
       "file": "",
-      "titolo": "Assemblea dei Soci"
+      "riassunto": "Avviso di convocazione dell’assemblea dei soci, con il documento in PDF.",
+      "link": "https://prolocofabbrico.it/2026/10/09/291/"
     },
     {
       "categoria": "Trasparenza",
@@ -17,28 +17,28 @@
       "link": "https://prolocofabbrico.it/2026/07/19/rendiconto-e-prospetto-contributi-pubblici-2025/"
     },
     {
-      "file": "",
-      "link": "https://prolocofabbrico.it/2026/04/04/convocazione-assemblea-ordinaria-dei-soci-per-lapprovazione-del-bilancio-2025/",
-      "data": "2026-04-04",
       "titolo": "Assemblea ordinaria: approvazione del bilancio 2025",
+      "data": "2026-04-04",
       "categoria": "Avvisi ai soci",
-      "riassunto": "Convocazione dell’assemblea ordinaria per l’approvazione del bilancio 2025."
+      "file": "",
+      "riassunto": "Convocazione dell’assemblea ordinaria per l’approvazione del bilancio 2025.",
+      "link": "https://prolocofabbrico.it/2026/04/04/convocazione-assemblea-ordinaria-dei-soci-per-lapprovazione-del-bilancio-2025/"
     },
     {
-      "categoria": "Notizie",
       "riassunto": "L’impegno delle associazioni di volontariato di Fabbrico contro la violenza sulle donne.",
-      "data": "2021-03-04",
       "link": "https://prolocofabbrico.it/2021/03/04/8-marzo-giornata-internazionale-delle-donne/",
+      "categoria": "Notizie",
       "titolo": "8 Marzo: giornata internazionale delle donne",
-      "file": ""
+      "file": "",
+      "data": "2021-03-04"
     },
     {
-      "data": "2021-03-01",
       "link": "https://prolocofabbrico.it/2021/03/01/mostra-statica-sulla-memoria/",
       "file": "",
       "categoria": "Eventi",
-      "riassunto": "Con le altre associazioni e il Comune per la ricorrenza del 27 febbraio, nel segno della memoria come bene comune.",
-      "titolo": "Mostra statica sulla Memoria"
+      "data": "2021-03-01",
+      "titolo": "Mostra statica sulla Memoria",
+      "riassunto": "Con le altre associazioni e il Comune per la ricorrenza del 27 febbraio, nel segno della memoria come bene comune."
     }
   ]
 }
