@@ -554,6 +554,16 @@
       }).join("") + "</div>\n" + (pz.length ? "" : '<p class="box">I numeri arretrati sono in fase di caricamento: torna tra poco.</p>') + "</div>\n</section>";
   }
 
+  /* dati strutturati per Google: nome, logo, contatti e social della Pro Loco */
+  function orgLd(C) {
+    var S = C.sito || {};
+    var ld = { "@context": "https://schema.org", "@type": "Organization", name: "Pro Loco di Fabbrico APS", alternateName: "Pro Loco Fabbrico",
+      url: BASE, logo: BASE + "img/icona-512.png", email: S.email || undefined, telephone: S.telefono || undefined,
+      address: { "@type": "PostalAddress", streetAddress: String(S.sede || "").split(",")[0], postalCode: "42042", addressLocality: "Fabbrico", addressRegion: "RE", addressCountry: "IT" },
+      sameAs: [S.instagram, S.facebook].filter(function (u) { return safeUrl(u); }) };
+    return '<script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, "\\u003c") + "</script>";
+  }
+
   /* ---------------------------------------------------------------- altre pagine */
   function pageHero(eyebrow, title, text, extra, cls) {
     return '<section class="page-hero' + (cls ? " " + cls : "") + '"' + (extra ? ' style="padding-bottom:120px"' : "") + '>\n<div class="wrap">\n<span class="eyebrow light">' + eyebrow + "</span>\n<h1>" + title + "</h1>\n<p>" + text + "</p>\n" + (extra || "") + "</div>\n</section>";
@@ -691,7 +701,7 @@
       '<meta property="og:type" content="website">\n<meta property="og:site_name" content="Pro Loco Fabbrico">\n' +
       '<meta property="og:title" content="' + a(P.title) + '">\n<meta property="og:description" content="' + a(P.desc) + '">\n' +
       '<meta property="og:url" content="' + url + '">\n<meta property="og:image" content="' + BASE + LOGO + '">\n<meta property="og:locale" content="it_IT">\n' +
-      '<meta name="theme-color" content="#0B3C78">\n<link rel="icon" type="image/png" href="' + LOGO + '">\n' +
+      '<meta name="theme-color" content="#0B3C78">\n<link rel="icon" href="favicon.ico" sizes="48x48">\n' + (name === "index.html" ? orgLd(C) : "") + '\n<link rel="icon" type="image/png" sizes="96x96" href="img/icona-96.png">\n<link rel="icon" type="image/png" sizes="192x192" href="img/icona-192.png">\n<link rel="apple-touch-icon" href="img/apple-touch-icon.png">\n' +
       '<link rel="preload" href="fonts/montserrat.woff" as="font" type="font/woff" crossorigin>\n<link rel="stylesheet" href="css/style.css">\n' +
       "<script>document.documentElement.classList.add('js')</script>\n</head>";
     var data = ' data-page="' + P.page + '" data-version="' + hash(C) + '" data-media="' + a((ctx.builtMedia || []).join(",")) + '"' +
