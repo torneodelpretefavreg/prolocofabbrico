@@ -1,14 +1,23 @@
 {
-  "id": "2026-12-16c",
+  "id": "2026-12-16d",
   "data": "16 dicembre 2026",
   "voci": [
-    "La Piazza: copertina dell’ultimo numero (n. 69, novembre 2026); il prossimo è il n. 70"
+    "La Piazza: copertina dell’ultimo numero (n. 69, novembre 2026); il prossimo è il n. 70",
+    "La Piazza: aggiunto il tema Cinema"
   ],
   "campi": {
     "piazza": {
       "copertina": "img/la-piazza-ultimo-numero.jpg",
       "ultimo_numero": "N. 69 – Novembre 2026",
-      "prossima_uscita": "15 gennaio 2027 (n. 70)"
+      "prossima_uscita": "15 gennaio 2027 (n. 70)",
+      "sezioni": [
+        "Vita di paese",
+        "Sport",
+        "Musica",
+        "Cinema",
+        "Storia"
+      ],
+      "testo": "Le storie, lo sport, la musica, il cinema e gli appuntamenti di Fabbrico, raccontati da chi ci vive. Sfoglia i numeri anche online."
     }
   }
 }
