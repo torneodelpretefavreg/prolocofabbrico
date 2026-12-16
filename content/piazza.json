@@ -1,11 +1,11 @@
 {
-  "link": "https://lapiazzafabbrico.it/",
-  "testo": "Le storie, lo sport, la musica e gli appuntamenti di Fabbrico, raccontati da chi ci vive. Sfoglia i numeri anche online.",
   "prossima_uscita": "15 gennaio 2027",
+  "link": "https://lapiazzafabbrico.it/",
   "sezioni": [
     "Vita di paese",
     "Sport",
     "Musica",
     "Storia"
-  ]
+  ],
+  "testo": "Le storie, lo sport, la musica e gli appuntamenti di Fabbrico, raccontati da chi ci vive. Sfoglia i numeri anche online."
 }
