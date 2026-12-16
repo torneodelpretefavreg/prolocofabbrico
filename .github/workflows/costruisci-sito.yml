@@ -23,11 +23,10 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  pubblica:
+  costruisci:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      pubblica: ${{ steps.decidi.outputs.pubblica }}
     steps:
       - uses: actions/checkout@v4
 
@@ -52,14 +51,31 @@ jobs:
             echo "cambiato=si" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Pubblicare?
+        id: decidi
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ] || [ "${{ steps.salva.outputs.cambiato }}" = "si" ]; then
+            echo "pubblica=si" >> "$GITHUB_OUTPUT"
+          else
+            echo "pubblica=no" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/configure-pages@v5
-        if: github.event_name != 'schedule' || steps.salva.outputs.cambiato == 'si'
+        if: steps.decidi.outputs.pubblica == 'si'
 
       - uses: actions/upload-pages-artifact@v3
-        if: github.event_name != 'schedule' || steps.salva.outputs.cambiato == 'si'
+        if: steps.decidi.outputs.pubblica == 'si'
         with:
           path: .
 
+  # la pubblicazione è un job a parte: così trova sempre il pacchetto appena caricato
+  pubblica:
+    needs: costruisci
+    if: needs.costruisci.outputs.pubblica == 'si'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
-        if: github.event_name != 'schedule' || steps.salva.outputs.cambiato == 'si'
         uses: actions/deploy-pages@v4
