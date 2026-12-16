@@ -81,11 +81,13 @@
     cur = i;
     var f = list[i];
     var img = lb.querySelector("[data-lb-img]");
-    img.removeAttribute("src");
+    img.classList.add("loading");
+    img.onload = img.onerror = function () { img.classList.remove("loading"); };
     img.src = ARCH + "foto/" + f.id + ".jpg";
     img.alt = label(f);
     lb.querySelector("[data-lb-title]").textContent = label(f);
-    lb.querySelector("[data-lb-meta]").textContent = catLabel(f.c) + (desc(f) && f.t ? " · " + f.t : "") + " · " + (i + 1) + " di " + fmt(list.length);
+    lb.querySelector("[data-lb-meta]").textContent = catLabel(f.c) + (desc(f) && f.t ? " · " + f.t : "");
+    lb.querySelector("[data-lb-count]").textContent = (i + 1) + " di " + fmt(list.length);
     var dl = lb.querySelector("[data-lb-dl]");
     dl.href = ARCH + "foto/" + f.id + ".jpg";
     dl.setAttribute("download", "fabbrico-" + f.id + ".jpg");
@@ -97,6 +99,7 @@
     if (!lb.open) { if (lb.showModal) lb.showModal(); else lb.setAttribute("open", ""); }
     writeHash(f.id);
     if (i >= shown - 4 && shown < list.length) page();
+    [i - 1, i + 1].forEach(function (j) { if (list[j]) { var p = new Image(); p.src = ARCH + "foto/" + list[j].id + ".jpg"; } });
   }
   function close() { if (lb.open) { if (lb.close) lb.close(); else lb.removeAttribute("open"); } cur = -1; writeHash(); }
 
@@ -112,7 +115,7 @@
   lb.addEventListener("click", function (e) {
     if (e.target.closest("[data-lb-prev]")) open(cur - 1);
     else if (e.target.closest("[data-lb-next]")) open(cur + 1);
-    else if (e.target.closest("[data-lb-close]") || e.target === lb) close();
+    else if (e.target.closest("[data-lb-close]") || e.target === lb || e.target.hasAttribute("data-lb-stage")) close();
   });
   lb.addEventListener("close", function () { cur = -1; writeHash(); });
   document.addEventListener("keydown", function (e) {
@@ -120,12 +123,13 @@
     if (e.key === "ArrowLeft") open(cur - 1);
     else if (e.key === "ArrowRight") open(cur + 1);
   });
-  var x0 = null;
-  lb.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  // scorrimento col dito: a sinistra la successiva, a destra la precedente
+  var x0 = null, y0 = null;
+  lb.addEventListener("touchstart", function (e) { if (e.touches.length === 1) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; } else x0 = null; }, { passive: true });
   lb.addEventListener("touchend", function (e) {
     if (x0 == null) return;
-    var dx = e.changedTouches[0].clientX - x0; x0 = null;
-    if (Math.abs(dx) > 50) open(cur + (dx < 0 ? 1 : -1));
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) open(cur + (dx < 0 ? 1 : -1));
   });
 
   fetch(ARCH + "dati/foto.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (data) {

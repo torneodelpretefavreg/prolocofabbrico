@@ -336,9 +336,10 @@
     var PZ = C.piazza || {}, link = safeUrl(PZ.link);
     var tags = arr(PZ.sezioni).map(function (x) { return '<span class="pill">' + t(x) + "</span>"; }).join("");
     return '<section class="section tight" id="lapiazza">\n<div class="wrap">\n<div class="piazza lp reveal">\n' + piazzaCover(C, ctx) + "\n" +
-      '<div class="copy">\n<span class="eyebrow">Il giornale del paese</span>\n' + piazzaLogo("big") + "\n<p>" + t(PZ.testo) + "</p>\n" +
+      '<div class="copy">\n' + (PZ.ultimo_numero && PZ.copertina ? '<span class="eyebrow">Ultimo numero</span>\n<h2 class="lp-num">' + t(PZ.ultimo_numero) + "</h2>" :
+        '<span class="eyebrow">Il giornale del paese</span>\n' + piazzaLogo("big")) + "\n<p>" + t(PZ.testo) + "</p>\n" +
       '<div class="tags">' + tags + '</div>\n<div class="row">\n<a class="btn btn-lp" href="' + a(link || "#") + '">Leggi La Piazza online ' + I.arrow + "</a>\n" +
-      '<span class="lp-when">' + (PZ.ultimo_numero && PZ.copertina ? "<span><strong>Ultimo numero:</strong> " + t(PZ.ultimo_numero) + "</span>" : "") +
+      '<span class="lp-when">' +
       "<span><strong>Prossima uscita:</strong> " + t(PZ.prossima_uscita) + '</span><a href="la-piazza-arretrati.html">I numeri arretrati dal 2014 ' + I.arrow + "</a></span>\n</div>\n</div>\n</div>\n</div>\n</section>";
   }
 
@@ -498,7 +499,11 @@
       }).join("") + "</nav></div>";
   }
   function storiaMain(C) {
-    var ST = stData(C), cats = arr(ST.categorie).filter(function (c) { return !c.padre; });
+    var ST = stData(C), all = arr(ST.categorie);
+    var cats = all.filter(function (c) { return !c.padre; }).map(function (c) {
+      var n = (+c.n || 0) + all.filter(function (x) { return x.padre === c.k; }).reduce(function (s, x) { return s + (+x.n || 0); }, 0);
+      return { k: c.k, nome: c.nome, n: n };
+    });
     var mosaic = arr(ST.campioni).slice(0, 6).map(function (id) { return '<img src="' + ARCH + "mini/" + id + '.jpg" alt="" loading="lazy" width="200" height="150">'; }).join("");
     var alm = arr((ST.istituto || {}).pdf).filter(function (x) { return x.copertina; });
     var almCover = alm.length ? alm[alm.length - 1].copertina : "";
@@ -531,10 +536,13 @@
       '<div class="g-tools">\n<label class="g-search"><span class="sr-only">Cerca nell’archivio</span>' + I.search + '<input type="search" placeholder="Cerca un nome, un luogo, un anno…" autocomplete="off" data-q></label>\n<p class="g-count" data-count aria-live="polite">Carico l’archivio…</p>\n</div>\n' +
       '<div class="g-cats" data-cats></div>\n<div class="g-sub" data-sub></div>\n<div class="g-grid" data-grid></div>\n<div class="g-more"><button class="btn btn-outline" type="button" data-more hidden>Mostra altre foto</button></div>\n' +
       "<noscript><p>Per sfogliare le foto serve JavaScript. Temi dell’archivio:</p><ul>" + fallback + "</ul></noscript>\n</div>\n</div>\n</section>\n" +
-      '<dialog class="lightbox" data-lightbox aria-label="Foto">\n<figure><img alt="" data-lb-img><figcaption><strong data-lb-title></strong><span data-lb-meta></span>' +
-      '<span class="lb-links"><a data-lb-dl download>' + I.download + ' Scarica la foto</a><a data-lb-orig>Originale ad alta risoluzione</a></span></figcaption></figure>\n' +
-      '<button class="lb-btn lb-prev" type="button" data-lb-prev aria-label="Foto precedente">‹</button><button class="lb-btn lb-next" type="button" data-lb-next aria-label="Foto successiva">›</button>' +
-      '<button class="lb-btn lb-close" type="button" data-lb-close aria-label="Chiudi" autofocus>×</button>\n</dialog>';
+      '<dialog class="lightbox" data-lightbox aria-label="Foto">\n<div class="lb-top"><span class="lb-count" data-lb-count></span>' +
+      '<button class="lb-btn lb-close" type="button" data-lb-close aria-label="Chiudi" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>\n' +
+      '<div class="lb-stage" data-lb-stage><img alt="" data-lb-img>' +
+      '<button class="lb-btn lb-arrow lb-prev" type="button" data-lb-prev aria-label="Foto precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>' +
+      '<button class="lb-btn lb-arrow lb-next" type="button" data-lb-next aria-label="Foto successiva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>\n' +
+      '<div class="lb-cap"><strong data-lb-title></strong><span data-lb-meta></span>' +
+      '<span class="lb-links"><a data-lb-dl download>' + I.download + ' Scarica la foto</a><a data-lb-orig>Originale ad alta risoluzione</a></span></div>\n</dialog>';
   }
   function mbTxt(mb) { mb = +mb || 0; return mb < 0.1 ? "meno di 0,1 MB" : String(mb).replace(".", ",") + " MB"; }
   function almTitle(s) {
