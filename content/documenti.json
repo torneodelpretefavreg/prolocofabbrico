@@ -16,14 +16,14 @@
       "titolo": "Statuto della Pro Loco Fabbrico APS (sintesi, registrato il 17/07/2019)"
     },
     {
-      "titolo": "Modulo di adesione socio",
       "file": "",
-      "link": "documenti/modulo-adesione-socio.pdf"
+      "link": "documenti/modulo-adesione-socio.pdf",
+      "titolo": "Modulo di adesione socio"
     },
     {
-      "titolo": "Modulo di prestito attrezzature (per le associazioni)",
       "link": "documenti/modulo-prestito-attrezzature.pdf",
-      "file": ""
+      "file": "",
+      "titolo": "Modulo di prestito attrezzature (per le associazioni)"
     }
   ],
   "_proposta": "2026-12-14"
