@@ -1,13 +1,5 @@
 {
-  "consiglieri": [
-    "Federico Galaverni",
-    "Matteo Cottafava",
-    "Alessandro Corbetta",
-    "Gianluca Scardovelli",
-    "Michele Ghidetti",
-    "Angelo Alberti",
-    "Pierluigi Zaniboni"
-  ],
+  "mandato": "Il Consiglio Direttivo resta in carica 3 anni: le prossime elezioni sono previste alla fine del 2029 (indicativamente a ottobre).",
   "_proposta": "2026-12-11",
   "cariche": [
     {
@@ -27,5 +19,13 @@
       "nome": "Maria Grazia Folloni"
     }
   ],
-  "mandato": "Il Consiglio Direttivo resta in carica 3 anni: le prossime elezioni sono previste alla fine del 2029 (indicativamente a ottobre)."
+  "consiglieri": [
+    "Federico Galaverni",
+    "Matteo Cottafava",
+    "Alessandro Corbetta",
+    "Gianluca Scardovelli",
+    "Michele Ghidetti",
+    "Angelo Alberti",
+    "Pierluigi Zaniboni"
+  ]
 }
