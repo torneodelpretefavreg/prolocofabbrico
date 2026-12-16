@@ -1,16 +1,16 @@
 {
-  "instagram_nome": "@prolocofabbrico",
-  "_proposta": "2026-12-15",
-  "codice_fiscale": "91178240353",
-  "hero_testo": "Siamo i volontari che animano piazze e vie del paese tutto l’anno: da Idea Verde alla Magnalonga, fino alla Vigilia. Insieme alle associazioni, ai negozi e al Comune.",
   "email": "prolocofabbrico@gmail.com",
-  "instagram": "https://www.instagram.com/prolocofabbrico",
-  "hero_titolo": "Fare qualcosa in più",
-  "hero_titolo_colorato": "per Fabbrico.",
-  "telefono": "370 3518540",
-  "facebook_nome": "Pagina Facebook",
-  "goatcounter": "",
   "facebook": "https://www.facebook.com/GenesioRighi/",
+  "hero_titolo_colorato": "per Fabbrico.",
+  "hero_titolo": "Fare qualcosa in più",
+  "_proposta": "2026-12-15",
   "sede": "Via Roma 44, 42042 Fabbrico (RE)",
-  "quota": "10 € per i privati, 30 € per le imprese, 50 € per le associazioni"
+  "telefono": "370 3518540",
+  "goatcounter": "",
+  "hero_testo": "Siamo i volontari che animano piazze e vie del paese tutto l’anno: da Idea Verde alla Magnalonga, fino alla Vigilia. Insieme alle associazioni, ai negozi e al Comune.",
+  "quota": "10 € per i privati, 30 € per le imprese, 50 € per le associazioni",
+  "codice_fiscale": "91178240353",
+  "instagram_nome": "@prolocofabbrico",
+  "instagram": "https://www.instagram.com/prolocofabbrico",
+  "facebook_nome": "Pagina Facebook"
 }
