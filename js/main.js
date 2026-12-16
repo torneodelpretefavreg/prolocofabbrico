@@ -11,6 +11,11 @@
   var DOCS = "https://firestore.googleapis.com/v1/projects/" + PROJECT + "/databases/(default)/documents";
   var PAGE = body.getAttribute("data-page") === "home" ? "index.html" : body.getAttribute("data-page") + ".html";
 
+  /* nella barra degli indirizzi niente "index.html" né ".html": /eventi invece di /eventi.html */
+  if (/\.html$/.test(location.pathname) && history.replaceState) {
+    try { history.replaceState(null, "", location.pathname.replace(/(^|\/)index\.html$/, "$1").replace(/\.html$/, "") + location.search + location.hash); } catch (e) {}
+  }
+
   /* vecchi link alle sezioni della home (es. index.html#tesseramento): ora sono pagine a sé */
   if (PAGE === "index.html") {
     var MOVED = { eventi: "eventi.html", lotteria: "lotteria.html", notizie: "archivio.html", lapiazza: "la-piazza.html", associazione: "chi-siamo.html", socio: "chi-siamo.html",
