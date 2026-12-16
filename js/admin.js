@@ -595,7 +595,7 @@
       ".c{text-align:center;font-weight:700;letter-spacing:.35em;margin:10px 0}.b{font-weight:700;margin:0 0 12px}.row{display:flex;justify-content:space-between;align-items:flex-end;font-weight:700;margin:14px 0 18px}" +
       ".line{display:inline-block;width:240px;border-bottom:1px solid #000}.legal{font-size:9.6px;line-height:1.4}.legal p{margin:0 0 6px}.box{display:inline-block;width:13px;height:13px;border:1px solid #000;text-align:center;line-height:12px;font-weight:700;margin-right:4px;vertical-align:-2px}" +
       ".sig{margin:12px 0 0;font-size:11px}.note{margin-top:16px;font-size:9.5px;color:#555;border-top:1px solid #bbb;padding-top:6px}</style></head><body>" +
-      '<div class="head"><img src="' + logo + '" alt=""><div><b>Pro Loco di Fabbrico APS</b><br>Via Roma n°44<br>42042 Fabbrico (RE)<br>prolocofabbrico@gmail.com<br>PEC: info@pec.prolocofabbrico.it<br>Telefono: 370 3518540<br>Codice fiscale: 91178240353</div></div>' +
+      '<div class="head"><img src="' + logo + '" alt=""><div><b>Pro Loco di Fabbrico APS</b><br>Via Piave n°56/b<br>42042 Fabbrico (RE)<br>prolocofabbrico@gmail.com<br>PEC: info@pec.prolocofabbrico.it<br>Telefono: 370 3518540<br>Codice fiscale: 91178240353</div></div>' +
       "<h1>Domanda di adesione alla Pro Loco di Fabbrico APS</h1>" +
       '<p class="f">Io sottoscritta/o ' + v(x.nome + " " + x.cognome, 230) + " nata/o a " + v(x.nascita_luogo, 150) + " ( " + v(x.nascita_prov, 28) + " ) il " + v(x.nascita_data ? PLF.dataIt(x.nascita_data) : "", 90) + "</p>" +
       '<p class="f">residente a ' + v(x.comune, 150) + " ( " + v(x.provincia, 28) + " ) in via " + v([x.indirizzo, x.cap].filter(Boolean).join(" – "), 300) + "</p>" +

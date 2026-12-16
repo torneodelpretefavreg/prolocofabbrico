@@ -368,10 +368,10 @@
 
   /* testo del modulo ufficiale "Domanda di adesione alla Pro Loco di Fabbrico APS" (usato anche per la stampa nell'area riservata) */
   var MODULO = {
-    domanda: "di essere ammessa/o in qualità di socio alla “Pro Loco di Fabbrico APS” con sede in Fabbrico (RE) via Roma nr. 44. Mi impegno al rispetto dello Statuto Sociale. Dichiaro di non avere pendenze penali e di avere il pieno godimento dei Diritti Civili.",
+    domanda: "di essere ammessa/o in qualità di socio alla “Pro Loco di Fabbrico APS” con sede in Fabbrico (RE) via Piave nr. 56/b. Mi impegno al rispetto dello Statuto Sociale. Dichiaro di non avere pendenze penali e di avere il pieno godimento dei Diritti Civili.",
     informativa_titolo: "Informativa ai sensi del Regolamento (UE) 2016/679 del Parlamento europeo e del Consiglio del 27 aprile 2016 – GDPR (General Data Protection Regulation) – Pro Loco di Fabbrico APS.",
     informativa: [
-      "Titolare del trattamento è la Pro Loco di Fabbrico APS, con sede in via Roma nr. 44 – Fabbrico (RE), dati di contatto – e-mail: prolocofabbrico@gmail.com",
+      "Titolare del trattamento è la Pro Loco di Fabbrico APS, con sede in via Piave nr. 56/b – Fabbrico (RE), dati di contatto – e-mail: prolocofabbrico@gmail.com",
       "I dati conferiti saranno trattati nel rispetto del GDPR garantendo la riservatezza e la protezione dei dati raccolti. Il conferimento dei dati è necessario per l’instaurazione o il mantenimento del rapporto associativo e il raggiungimento delle finalità dell’associazione, e i dati conferiti saranno utilizzati esclusivamente per lo svolgimento dell’attività istituzionale, ed in particolare si informa:"],
     punti: [
       "che i dati personali raccolti con la domanda di adesione alla Pro Loco verranno trattati per esclusive finalità associative, mediante elaborazione con criteri prefissati e l’acquisizione dei dati personali è presupposto per l’instaurazione e mantenimento del contratto associativo e lo svolgimento dei rapporti cui la acquisizione è finalizzata;",

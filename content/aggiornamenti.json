@@ -1,46 +1,12 @@
 {
-  "id": "2026-12-15",
-  "data": "15 dicembre 2026",
+  "id": "2026-12-16",
+  "data": "16 dicembre 2026",
   "voci": [
-    "Calendario 2027: solo gli eventi definiti (Idea Verde 10–11 aprile, Magnalonga a maggio, Festival Fabbrico, Vigilia 24 dicembre)",
-    "Testo di apertura della home: tolto il riferimento a San Martino"
+    "Sede: torna in via Piave 56/B (il cambio in via Roma 44 è rimandato)"
   ],
   "campi": {
-    "eventi": {
-      "eventi": [
-        {
-          "testo": "La fiera florovivaistica nelle vie del centro, con la Lotteria a favore delle associazioni.",
-          "titolo": "Idea Verde",
-          "mese": "10–11 aprile",
-          "da_definire": false,
-          "colore": "scuro"
-        },
-        {
-          "mese": "Maggio (indicativo)",
-          "da_definire": false,
-          "colore": "bianco",
-          "testo": "Un giro in bicicletta per il paese, con tappe enogastronomiche lungo il percorso.",
-          "titolo": "Magnalonga"
-        },
-        {
-          "testo": "Il festival di fine estate in paese.",
-          "colore": "azzurro",
-          "da_definire": false,
-          "mese": "Settembre",
-          "titolo": "Festival Fabbrico"
-        },
-        {
-          "colore": "scuro",
-          "mese": "24 dicembre",
-          "titolo": "Vigilia di Natale",
-          "da_definire": false,
-          "testo": "La festa della notte di Natale, per farsi gli auguri tutti insieme."
-        }
-      ],
-      "sottotitolo": "Gli appuntamenti già fissati. Gli altri eventi dell’anno li annunceremo qui e sui social appena le date saranno confermate."
-    },
     "sito": {
-      "hero_testo": "Siamo i volontari che animano piazze e vie del paese tutto l’anno: da Idea Verde alla Magnalonga, fino alla Vigilia. Insieme alle associazioni, ai negozi e al Comune."
+      "sede": "Via Piave 56/B, 42042 Fabbrico (RE)"
     }
   }
 }
