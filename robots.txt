@@ -1,6 +1,6 @@
 User-agent: *
 Allow: /
-Disallow: /admin.html
-Disallow: /scarica.html
+Disallow: /admin
+Disallow: /scarica
 
 Sitemap: https://www.prolocofabbrico.it/sitemap.xml

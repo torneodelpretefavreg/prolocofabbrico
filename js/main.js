@@ -16,7 +16,7 @@
     var MOVED = { eventi: "eventi.html", lotteria: "lotteria.html", notizie: "archivio.html", lapiazza: "la-piazza.html", associazione: "chi-siamo.html", socio: "chi-siamo.html",
       tesseramento: "tesseramento.html", trasparenza: "trasparenza.html", contatti: "contatti.html" };
     var moved = MOVED[location.hash.slice(1)];
-    if (moved) { location.replace(moved); return; }
+    if (moved) { location.replace("/" + moved.replace(/\.html$/, "")); return; }
   }
   if (PAGE === "home.html") PAGE = "index.html";
 
@@ -240,7 +240,7 @@
 
   function isVisible(el) { var r = el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }
   function apply(C, data) {
-    var ctx = { media: function (id) { return built[id] || data[id] || "scarica.html#" + id; } };
+    var ctx = { media: function (id) { return built[id] || data[id] || "/scarica#" + id; } };
     var html = PLF.renderSlots(PAGE, C, ctx);
     Object.keys(html).forEach(function (name) {
       var el = document.querySelector('[data-slot="' + name + '"]');

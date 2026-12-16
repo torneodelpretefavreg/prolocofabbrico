@@ -164,6 +164,6 @@ for (const name of Object.keys(PLF.PAGES)) {
 const pages = ["", "eventi.html", "lotteria.html", "archivio.html", "la-piazza.html", "chi-siamo.html", "tesseramento.html", "trasparenza.html", "contatti.html", "storia.html", "archivio-foto.html", "almanacco.html", "la-piazza-arretrati.html", "privacy.html"];
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"),
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  pages.map((p) => `  <url><loc>${PLF.BASE}${p}</loc></url>\n`).join("") + "</urlset>\n");
+  pages.map((p) => `  <url><loc>${PLF.BASE}${p ? PLF.cleanUrl(p).slice(1) : ""}</loc></url>\n`).join("") + "</urlset>\n");
 fs.writeFileSync(path.join(ROOT, "robots.txt"),
-  `User-agent: *\nAllow: /\nDisallow: /admin.html\nDisallow: /scarica.html\n\nSitemap: ${PLF.BASE}sitemap.xml\n`);
+  `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /scarica\n\nSitemap: ${PLF.BASE}sitemap.xml\n`);

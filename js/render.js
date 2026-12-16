@@ -137,6 +137,13 @@
   }
 
   /* ---------------------------------------------------------------- parti comuni */
+  /* indirizzi puliti: "/" invece di index.html, "/eventi" invece di eventi.html (GitHub Pages li serve entrambi) */
+  function cleanUrl(f) { return f === "index.html" || f === "" ? "/" : "/" + f.replace(/\.html$/, ""); }
+  function cleanLinks(html) {
+    return html.replace(/href="(index|[a-z0-9-]+)\.html((?:[#?][^"]*)?)"/g, function (m, page, rest) {
+      return 'href="' + (page === "index" ? "/" : "/" + page) + rest + '"';
+    });
+  }
   function slot(name, html) { return '<div data-slot="' + name + '" class="slot">' + html + "</div>"; }
 
   var MENU = [["Eventi", "eventi.html"], ["Lotteria", "lotteria.html"], ["Notizie", "archivio.html"], ["La Piazza", "la-piazza.html"], ["Storia", "storia.html"], ["Chi siamo", "chi-siamo.html"], ["Contatti", "contatti.html"]];
@@ -685,12 +692,12 @@
 
   function renderSlots(name, C, ctx) {
     var P = PAGES[name], out = {};
-    (P.slots || []).concat([["footer", footerSlot]]).forEach(function (s) { out[s[0]] = s[1](C, ctx); });
+    (P.slots || []).concat([["footer", footerSlot]]).forEach(function (s) { out[s[0]] = cleanLinks(s[1](C, ctx)); });
     return out;
   }
 
   function renderPage(name, C, ctx) {
-    var P = PAGES[name], url = BASE + (name === "index.html" ? "" : name), S = C.sito || {};
+    var P = PAGES[name], url = BASE + cleanUrl(name).slice(1), S = C.sito || {};
     var main = (P.main ? P.main(C, ctx) + "\n" : "") + (P.slots || []).map(function (s) { return slot(s[0], s[1](C, ctx)); }).join("\n\n");
     if (P.content) main = '<div class="' + P.content + '">\n' + main + (P.admin ? '<div id="admin-app"><p class="box">Caricamento…</p></div>' : "") + "\n</div>";
     if (P.hero) main = P.hero(C) + "\n" + main;
@@ -715,11 +722,11 @@
         '<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>\n' +
         '<script src="js/admin.js"></script>\n';
     }
-    return head + '\n<body class="' + P.body + '"' + data + ">\n" + header(C, name) + '\n<main id="contenuto">\n' + main + "\n</main>\n\n" + footer(C) + "\n" + scripts + "</body>\n</html>\n";
+    return head + cleanLinks('\n<body class="' + P.body + '"' + data + ">\n" + header(C, name) + '\n<main id="contenuto">\n' + main + "\n</main>\n\n" + footer(C)) + "\n" + scripts + "</body>\n</html>\n";
   }
 
   return {
-    BASE: BASE, SECTIONS: SECTIONS, PAGES: PAGES, CAT: CAT, MENU: MENU,
+    BASE: BASE, SECTIONS: SECTIONS, PAGES: PAGES, CAT: CAT, MENU: MENU, cleanUrl: cleanUrl,
     renderPage: renderPage, renderSlots: renderSlots, hash: hash, mediaIds: mediaIds, placeholders: placeholders,
     parseStart: parseStart, dataIt: dataIt, MODULO: MODULO, applyUpdate: applyUpdate, esc: t, attr: a, safeUrl: safeUrl, icons: I,
   };
