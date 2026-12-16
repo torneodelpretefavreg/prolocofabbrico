@@ -8,7 +8,7 @@
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
 
-  var BASE = "https://torneodelpretefavreg.github.io/prolocofabbrico/";
+  var BASE = "https://www.prolocofabbrico.it/";
   var LOGO = "img/logo-proloco-fabbrico.png";
   var MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
   var GIORNI = ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"];

@@ -1,7 +1,7 @@
 # Pro Loco Fabbrico · sito pubblico
 
-- Sito: <https://torneodelpretefavreg.github.io/prolocofabbrico/>
-- Area riservata: <https://torneodelpretefavreg.github.io/prolocofabbrico/admin.html> (si entra con l’utente del gestionale del direttivo)
+- Sito: <https://www.prolocofabbrico.it/>
+- Area riservata: <https://www.prolocofabbrico.it/admin.html> (si entra con l’utente del gestionale del direttivo)
 
 ## Come funziona
 

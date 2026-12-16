@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin.html
 Disallow: /scarica.html
 
-Sitemap: https://torneodelpretefavreg.github.io/prolocofabbrico/sitemap.xml
+Sitemap: https://www.prolocofabbrico.it/sitemap.xml
