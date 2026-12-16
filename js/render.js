@@ -15,6 +15,8 @@
   var CAT = { "Avvisi ai soci": "soci", "Trasparenza": "trasparenza", "Eventi": "eventi", "Notizie": "notizie" };
   var COLORE = { grande: "big", azzurro: "sky", scuro: "ink", bianco: "" };
   var ARCH = "https://torneodelpretefavreg.github.io/archivio-storico/";
+  var ASSET = ""; /* versione di CSS e JS, la imposta la build: chi torna sul sito scarica subito i file nuovi */
+  function v(f) { return ASSET ? f + "?v=" + ASSET : f; }
   var ARCH_REL = "https://github.com/torneodelpretefavreg/archivio-storico/releases/download/";
   var SECTIONS = ["sito", "prossimo", "eventi", "articoli", "direttivo", "documenti", "lotteria", "piazza", "associazione"];
 
@@ -709,24 +711,24 @@
       '<meta property="og:title" content="' + a(P.title) + '">\n<meta property="og:description" content="' + a(P.desc) + '">\n' +
       '<meta property="og:url" content="' + url + '">\n<meta property="og:image" content="' + BASE + LOGO + '">\n<meta property="og:locale" content="it_IT">\n' +
       '<meta name="theme-color" content="#0B3C78">\n<link rel="icon" href="favicon.ico" sizes="48x48">\n' + (name === "index.html" ? orgLd(C) : "") + '\n<link rel="icon" type="image/png" sizes="96x96" href="img/icona-96.png">\n<link rel="icon" type="image/png" sizes="192x192" href="img/icona-192.png">\n<link rel="apple-touch-icon" href="img/apple-touch-icon.png">\n' +
-      '<link rel="preload" href="fonts/montserrat.woff" as="font" type="font/woff" crossorigin>\n<link rel="stylesheet" href="css/style.css">\n' +
+      '<link rel="preload" href="fonts/montserrat.woff" as="font" type="font/woff" crossorigin>\n<link rel="stylesheet" href="' + v("css/style.css") + '">\n' +
       "<script>document.documentElement.classList.add('js')</script>\n</head>";
     var data = ' data-page="' + P.page + '" data-version="' + hash(C) + '" data-media="' + a((ctx.builtMedia || []).join(",")) + '"' +
       ' data-fb-project="' + a(cfg.projectId || "") + '" data-fb-key="' + a(cfg.apiKey || "") + '"' + (P.nostats ? ' data-nostats="1"' : "");
-    var scripts = '<script src="js/render.js"></script>\n<script src="js/main.js"></script>\n' + (P.scripts || []).map(function (x) { return '<script src="' + x + '"></script>\n'; }).join("");
+    var scripts = '<script src="' + v("js/render.js") + '"></script>\n<script src="' + v("js/main.js") + '"></script>\n' + (P.scripts || []).map(function (x) { return '<script src="' + v(x) + '"></script>\n'; }).join("");
     if (P.admin) {
       scripts += '<script type="application/json" id="plf-content">' + JSON.stringify(C).replace(/</g, "\\u003c") + "</script>\n" +
         '<script>window.PLF_FIREBASE = ' + JSON.stringify(cfg).replace(/</g, "\\u003c") + ";</script>\n" +
         '<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>\n' +
         '<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>\n' +
         '<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>\n' +
-        '<script src="js/admin.js"></script>\n';
+        '<script src="' + v("js/admin.js") + '"></script>\n';
     }
     return head + cleanLinks('\n<body class="' + P.body + '"' + data + ">\n" + header(C, name) + '\n<main id="contenuto">\n' + main + "\n</main>\n\n" + footer(C)) + "\n" + scripts + "</body>\n</html>\n";
   }
 
   return {
-    BASE: BASE, SECTIONS: SECTIONS, PAGES: PAGES, CAT: CAT, MENU: MENU, cleanUrl: cleanUrl,
+    setAsset: function (x) { ASSET = x; }, BASE: BASE, SECTIONS: SECTIONS, PAGES: PAGES, CAT: CAT, MENU: MENU, cleanUrl: cleanUrl,
     renderPage: renderPage, renderSlots: renderSlots, hash: hash, mediaIds: mediaIds, placeholders: placeholders,
     parseStart: parseStart, dataIt: dataIt, MODULO: MODULO, applyUpdate: applyUpdate, esc: t, attr: a, safeUrl: safeUrl, icons: I,
   };

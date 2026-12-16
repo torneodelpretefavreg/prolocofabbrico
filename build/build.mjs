@@ -150,6 +150,12 @@ if (!OFFLINE) {
     console.log("archivio storico non raggiungibile, uso l'ultima copia:", e.message);
   }
 }
+{
+  const { createHash } = await import("node:crypto");
+  const h = createHash("sha1");
+  for (const f of ["css/style.css", "js/render.js", "js/main.js", "js/archivio.js", "js/admin.js"]) if (fs.existsSync(path.join(ROOT, f))) h.update(fs.readFileSync(path.join(ROOT, f)));
+  PLF.setAsset(h.digest("hex").slice(0, 8));
+}
 C.storia = fs.existsSync(STORIA_FILE) ? JSON.parse(fs.readFileSync(STORIA_FILE, "utf8")) : {};
 const built = await saveMedia(C, online);
 const byId = Object.fromEntries(built.map((f) => [f.split(".")[0], "img/media/" + f]));
