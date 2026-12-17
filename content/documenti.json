@@ -6,9 +6,9 @@
       "file": ""
     },
     {
+      "link": "documenti/griglia-contributi-pubblici-2025.pdf",
       "file": "",
-      "titolo": "Griglia contributi pubblici 2025",
-      "link": "documenti/griglia-contributi-pubblici-2025.pdf"
+      "titolo": "Griglia contributi pubblici 2025"
     },
     {
       "link": "documenti/statuto-pro-loco-fabbrico-sintesi.pdf",
@@ -16,14 +16,14 @@
       "titolo": "Statuto della Pro Loco Fabbrico APS (sintesi, registrato il 17/07/2019)"
     },
     {
-      "titolo": "Modulo di adesione socio",
       "link": "documenti/modulo-adesione-socio.pdf",
-      "file": ""
+      "file": "",
+      "titolo": "Modulo di adesione socio"
     },
     {
-      "link": "documenti/modulo-prestito-attrezzature.pdf",
       "titolo": "Modulo di prestito attrezzature (per le associazioni)",
-      "file": ""
+      "file": "",
+      "link": "documenti/modulo-prestito-attrezzature.pdf"
     }
   ],
   "_proposta": "2026-12-16b"

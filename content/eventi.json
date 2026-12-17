@@ -1,31 +1,31 @@
 {
   "eventi": [
     {
-      "testo": "La fiera florovivaistica nelle vie del centro, con la Lotteria a favore delle associazioni.",
+      "mese": "10–11 aprile",
       "colore": "scuro",
+      "testo": "La fiera florovivaistica nelle vie del centro, con la Lotteria a favore delle associazioni.",
       "titolo": "Idea Verde",
-      "da_definire": false,
-      "mese": "10–11 aprile"
-    },
-    {
-      "mese": "Maggio (indicativo)",
-      "titolo": "Magnalonga",
-      "colore": "bianco",
-      "testo": "Un giro in bicicletta per il paese, con tappe enogastronomiche lungo il percorso.",
       "da_definire": false
     },
     {
-      "mese": "Settembre",
-      "testo": "Il festival di fine estate in paese.",
+      "da_definire": false,
+      "testo": "Un giro in bicicletta per il paese, con tappe enogastronomiche lungo il percorso.",
+      "colore": "bianco",
+      "titolo": "Magnalonga",
+      "mese": "Maggio (indicativo)"
+    },
+    {
       "colore": "azzurro",
       "titolo": "Festival Fabbrico",
+      "testo": "Il festival di fine estate in paese.",
+      "mese": "Settembre",
       "da_definire": false
     },
     {
-      "titolo": "Vigilia di Natale",
       "colore": "scuro",
       "da_definire": false,
       "testo": "La festa della notte di Natale, per farsi gli auguri tutti insieme.",
+      "titolo": "Vigilia di Natale",
       "mese": "24 dicembre"
     }
   ],
