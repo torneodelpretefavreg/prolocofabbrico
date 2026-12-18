@@ -1,35 +1,35 @@
 {
+  "_proposta": "2026-12-15",
+  "anno": "2027",
   "eventi": [
     {
-      "da_definire": false,
-      "colore": "scuro",
-      "titolo": "Idea Verde",
+      "mese": "10–11 aprile",
       "testo": "La fiera florovivaistica nelle vie del centro, con la Lotteria a favore delle associazioni.",
-      "mese": "10–11 aprile"
+      "titolo": "Idea Verde",
+      "da_definire": false,
+      "colore": "scuro"
     },
     {
+      "colore": "bianco",
+      "titolo": "Magnalonga",
       "da_definire": false,
       "testo": "Un giro in bicicletta per il paese, con tappe enogastronomiche lungo il percorso.",
-      "titolo": "Magnalonga",
-      "colore": "bianco",
       "mese": "Maggio (indicativo)"
     },
     {
-      "da_definire": false,
-      "testo": "Il festival di fine estate in paese.",
-      "mese": "Settembre",
+      "titolo": "Festival Fabbrico",
       "colore": "azzurro",
-      "titolo": "Festival Fabbrico"
+      "da_definire": false,
+      "mese": "Settembre",
+      "testo": "Il festival di fine estate in paese."
     },
     {
-      "colore": "scuro",
       "titolo": "Vigilia di Natale",
+      "colore": "scuro",
+      "testo": "La festa della notte di Natale, per farsi gli auguri tutti insieme.",
       "mese": "24 dicembre",
-      "da_definire": false,
-      "testo": "La festa della notte di Natale, per farsi gli auguri tutti insieme."
+      "da_definire": false
     }
   ],
-  "sottotitolo": "Gli appuntamenti già fissati. Gli altri eventi dell’anno li annunceremo qui e sui social appena le date saranno confermate.",
-  "_proposta": "2026-12-15",
-  "anno": "2027"
+  "sottotitolo": "Gli appuntamenti già fissati. Gli altri eventi dell’anno li annunceremo qui e sui social appena le date saranno confermate."
 }
