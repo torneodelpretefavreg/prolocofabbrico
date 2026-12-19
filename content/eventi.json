@@ -1,35 +1,35 @@
 {
   "_proposta": "2026-12-15",
-  "anno": "2027",
   "eventi": [
     {
-      "testo": "La fiera florovivaistica nelle vie del centro, con la Lotteria a favore delle associazioni.",
-      "colore": "scuro",
       "titolo": "Idea Verde",
+      "testo": "La fiera florovivaistica nelle vie del centro, con la Lotteria a favore delle associazioni.",
       "da_definire": false,
+      "colore": "scuro",
       "mese": "10–11 aprile"
     },
     {
-      "mese": "Maggio (indicativo)",
+      "titolo": "Magnalonga",
       "da_definire": false,
       "testo": "Un giro in bicicletta per il paese, con tappe enogastronomiche lungo il percorso.",
-      "titolo": "Magnalonga",
-      "colore": "bianco"
+      "colore": "bianco",
+      "mese": "Maggio (indicativo)"
     },
     {
-      "titolo": "Festival Fabbrico",
-      "mese": "Settembre",
+      "testo": "Il festival di fine estate in paese.",
       "colore": "azzurro",
+      "mese": "Settembre",
       "da_definire": false,
-      "testo": "Il festival di fine estate in paese."
+      "titolo": "Festival Fabbrico"
     },
     {
       "titolo": "Vigilia di Natale",
-      "colore": "scuro",
-      "mese": "24 dicembre",
+      "testo": "La festa della notte di Natale, per farsi gli auguri tutti insieme.",
       "da_definire": false,
-      "testo": "La festa della notte di Natale, per farsi gli auguri tutti insieme."
+      "colore": "scuro",
+      "mese": "24 dicembre"
     }
   ],
+  "anno": "2027",
   "sottotitolo": "Gli appuntamenti già fissati. Gli altri eventi dell’anno li annunceremo qui e sui social appena le date saranno confermate."
 }
