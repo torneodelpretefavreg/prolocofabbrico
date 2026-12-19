@@ -2,20 +2,20 @@
   "_proposta": "2026-12-11",
   "cariche": [
     {
-      "nome": "Davide Lodi",
-      "ruolo": "Presidente"
+      "ruolo": "Presidente",
+      "nome": "Davide Lodi"
     },
     {
-      "nome": "Riccardo Nicolini",
-      "ruolo": "Vicepresidente"
+      "ruolo": "Vicepresidente",
+      "nome": "Riccardo Nicolini"
     },
     {
       "nome": "Virginio Bianchi",
       "ruolo": "Tesoriere"
     },
     {
-      "nome": "Maria Grazia Folloni",
-      "ruolo": "Segretaria"
+      "ruolo": "Segretaria",
+      "nome": "Maria Grazia Folloni"
     }
   ],
   "consiglieri": [
