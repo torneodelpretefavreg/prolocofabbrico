@@ -1,6 +1,8 @@
 {
-  "_proposta": "2026-12-16d",
   "ultimo_numero": "N. 69 – Novembre 2026",
+  "link": "https://lapiazzafabbrico.it/",
+  "copertina": "img/la-piazza-ultimo-numero.jpg",
+  "testo": "Le storie, lo sport, la musica, il cinema e gli appuntamenti di Fabbrico, raccontati da chi ci vive. Sfoglia i numeri anche online.",
   "sezioni": [
     "Vita di paese",
     "Sport",
@@ -8,8 +10,6 @@
     "Cinema",
     "Storia"
   ],
-  "copertina": "img/la-piazza-ultimo-numero.jpg",
-  "testo": "Le storie, lo sport, la musica, il cinema e gli appuntamenti di Fabbrico, raccontati da chi ci vive. Sfoglia i numeri anche online.",
   "prossima_uscita": "15 gennaio 2027 (n. 70)",
-  "link": "https://lapiazzafabbrico.it/"
+  "_proposta": "2026-12-16d"
 }
