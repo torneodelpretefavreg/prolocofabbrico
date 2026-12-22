@@ -1,4 +1,5 @@
 {
+  "mandato": "Il Consiglio Direttivo resta in carica 3 anni: le prossime elezioni sono previste alla fine del 2029 (indicativamente a ottobre).",
   "consiglieri": [
     "Federico Galaverni",
     "Matteo Cottafava",
@@ -8,15 +9,15 @@
     "Angelo Alberti",
     "Pierluigi Zaniboni"
   ],
-  "mandato": "Il Consiglio Direttivo resta in carica 3 anni: le prossime elezioni sono previste alla fine del 2029 (indicativamente a ottobre).",
+  "_proposta": "2026-12-11",
   "cariche": [
     {
-      "nome": "Davide Lodi",
-      "ruolo": "Presidente"
+      "ruolo": "Presidente",
+      "nome": "Davide Lodi"
     },
     {
-      "nome": "Riccardo Nicolini",
-      "ruolo": "Vicepresidente"
+      "ruolo": "Vicepresidente",
+      "nome": "Riccardo Nicolini"
     },
     {
       "ruolo": "Tesoriere",
@@ -26,6 +27,5 @@
       "nome": "Maria Grazia Folloni",
       "ruolo": "Segretaria"
     }
-  ],
-  "_proposta": "2026-12-11"
+  ]
 }
