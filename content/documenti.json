@@ -1,14 +1,15 @@
 {
+  "_proposta": "2026-12-16b",
   "documenti": [
     {
+      "file": "",
       "titolo": "Rendiconto di cassa 2025 (Mod. D)",
-      "link": "documenti/rendiconto-di-cassa-2025.pdf",
-      "file": ""
+      "link": "documenti/rendiconto-di-cassa-2025.pdf"
     },
     {
-      "titolo": "Griglia contributi pubblici 2025",
       "link": "documenti/griglia-contributi-pubblici-2025.pdf",
-      "file": ""
+      "file": "",
+      "titolo": "Griglia contributi pubblici 2025"
     },
     {
       "titolo": "Statuto della Pro Loco Fabbrico APS (sintesi, registrato il 17/07/2019)",
@@ -16,15 +17,14 @@
       "link": "documenti/statuto-pro-loco-fabbrico-sintesi.pdf"
     },
     {
-      "file": "",
+      "link": "documenti/modulo-adesione-socio.pdf",
       "titolo": "Modulo di adesione socio",
-      "link": "documenti/modulo-adesione-socio.pdf"
+      "file": ""
     },
     {
+      "file": "",
       "titolo": "Modulo di prestito attrezzature (per le associazioni)",
-      "link": "documenti/modulo-prestito-attrezzature.pdf",
-      "file": ""
+      "link": "documenti/modulo-prestito-attrezzature.pdf"
     }
-  ],
-  "_proposta": "2026-12-16b"
+  ]
 }
