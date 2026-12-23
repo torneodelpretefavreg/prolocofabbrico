@@ -580,8 +580,22 @@
  ],
  "eventi_foto": [
   {
+   "k": "festival-fabbrico/2026",
+   "data": "2026-09",
+   "evento": "Festival Fabbrico",
+   "nome": "2026",
+   "desc": "settembre, in piazza",
+   "n": 12,
+   "cover": [
+    "festival2026-01",
+    "festival2026-07",
+    "festival2026-03",
+    "festival2026-05"
+   ]
+  },
+  {
    "k": "torneo-del-prete/2026",
-   "data": "",
+   "data": "2026-06",
    "evento": "Torneo del Prete",
    "nome": "2026 · III edizione",
    "desc": "dal 22 giugno al 17 luglio",
@@ -594,17 +608,17 @@
    ]
   },
   {
-   "k": "festival-fabbrico/2026",
-   "data": "",
-   "evento": "Festival Fabbrico",
+   "k": "idea-verde/2026",
+   "data": "2026-04",
+   "evento": "Idea Verde",
    "nome": "2026",
-   "desc": "settembre, in piazza",
-   "n": 12,
+   "desc": "10 e 11 aprile, nelle vie del centro",
+   "n": 13,
    "cover": [
-    "festival2026-01",
-    "festival2026-07",
-    "festival2026-03",
-    "festival2026-05"
+    "ideaverde2026-01",
+    "ideaverde2026-06",
+    "ideaverde2026-08",
+    "ideaverde2026-11"
    ]
   }
  ]
