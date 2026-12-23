@@ -48,7 +48,7 @@
       }).join("");
     var subs = cats.filter(function (c) { return c.padre && c.padre === parent; });
     subBox.innerHTML = subs.length ? '<span>Dentro “' + esc(byKey[parent].nome) + '”:</span><button type="button" class="pill' + (state.c === parent ? " on" : "") + '" data-c="' + esc(parent) + '">Tutte</button>' +
-      subs.map(function (c) { return '<button type="button" class="pill' + (state.c === c.k ? " on" : "") + '" data-c="' + esc(c.k) + '">' + esc(c.nome) + " <small>" + fmt(c.n) + "</small></button>"; }).join("") : "";
+      subs.map(function (c) { return '<button type="button" class="pill' + (state.c === c.k ? " on" : "") + '" data-c="' + esc(c.k) + '">' + esc(c.nome) + " <small>" + fmt(all.filter(function (f) { return f.c === c.k || f.c.indexOf(c.k + "/") === 0; }).length) + "</small></button>"; }).join("") : "";
     subBox.hidden = !subs.length;
   }
 
@@ -134,10 +134,20 @@
     if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) open(cur + (dx < 0 ? 1 : -1));
   });
 
-  fetch(ARCH + DATA).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (data) {
+  // foto nascoste dall'area riservata: quelle scritte nella pagina più quelle salvate da poco
+  var hidden = {};
+  (root.getAttribute("data-hidden") || "").split(" ").forEach(function (id) { if (id) hidden[id] = 1; });
+  var fresh = root.hasAttribute("data-json") && window.fetch ? fetch("https://firestore.googleapis.com/v1/projects/proloco-fabbrico/databases/(default)/documents/sito_contenuti/eventi?mask.fieldPaths=foto_nascoste")
+    .then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      var v = d && d.fields && d.fields.foto_nascoste && d.fields.foto_nascoste.arrayValue;
+      if (v) { hidden = {}; (v.values || []).forEach(function (x) { if (x.stringValue) hidden[x.stringValue] = 1; }); }
+    }).catch(function () {}) : Promise.resolve();
+  Promise.all([fresh, fetch(ARCH + DATA)]).then(function (res) { return res[1]; }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (data) {
     cats = data.categorie || [];
     cats.forEach(function (c) { byKey[c.k] = c; });
-    all = (data.foto || []).filter(function (f) { return !f.errore; });
+    all = (data.foto || []).filter(function (f) { return !f.errore && !hidden[f.id]; });
+    // le categorie restano solo se hanno ancora foto visibili
+    cats = cats.filter(function (c) { return all.some(function (f) { return f.c === c.k || f.c.indexOf(c.k + "/") === 0; }); });
     var f = readHash();
     input.value = state.q;
     chips(); filter();

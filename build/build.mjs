@@ -148,7 +148,7 @@ if (!OFFLINE) {
         st.eventi_foto = eventi.categorie.filter((c) => c.padre).map((c) => {
           const ids = eventi.foto.filter((f) => f.c === c.k).map((f) => f.id);
           const top = eventi.categorie.find((x) => x.k === c.padre) || {};
-          return { k: c.k, data: c.data || "", evento: top.nome || "", nome: c.nome, desc: c.desc || "", n: ids.length, cover: (c.cover || ids).slice(0, 4) };
+          return { k: c.k, data: c.data || "", evento: top.nome || "", nome: c.nome, desc: c.desc || "", n: ids.length, ids, cover: (c.cover || ids).slice(0, 4) };
         }).filter((a) => a.n).sort((x, y) => String(y.data || "").localeCompare(String(x.data || "")));
       }
       fs.writeFileSync(STORIA_FILE, JSON.stringify(st, null, 1) + "\n");

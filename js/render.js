@@ -288,8 +288,18 @@
   }
 
   /* pagina eventi: gli album delle foto degli eventi già fatti */
+  function hiddenPhotos(C) { var h = {}; arr((C.eventi || {}).foto_nascoste).forEach(function (id) { h[id] = 1; }); return h; }
+  function visibleAlbums(C) {
+    var hid = hiddenPhotos(C);
+    return arr((C.storia || {}).eventi_foto).map(function (x) {
+      var ids = x.ids ? arr(x.ids).filter(function (id) { return !hid[id]; }) : null;
+      var cover = arr(x.cover).filter(function (id) { return !hid[id]; });
+      if (ids) cover = cover.concat(ids.filter(function (id) { return cover.indexOf(id) === -1; })).slice(0, 4);
+      return Object.assign({}, x, { n: ids ? ids.length : x.n, cover: cover });
+    }).filter(function (x) { return x.n; });
+  }
   function albumsSlot(C) {
-    var al = arr((C.storia || {}).eventi_foto);
+    var al = visibleAlbums(C);
     if (!al.length) return "";
     return '<section class="section tight" id="foto">\n<div class="wrap">\n<div class="section-head">\n<div class="reveal"><span class="eyebrow">Foto degli eventi</span><h2>Com’è andata.</h2></div>\n' +
       '<p class="reveal d1">Una selezione di foto per ogni evento. Le apri, le sfogli con le frecce e le scarichi.</p>\n</div>\n<div class="albums">\n' +
@@ -580,12 +590,13 @@
   }
   /* foto degli eventi recenti: stesse funzioni dell'archivio, dati in archivio-storico/dati/eventi.json */
   function fotoEventiMain(C) {
-    var al = arr((C.storia || {}).eventi_foto);
+    var al = visibleAlbums(C);
     var fallback = al.map(function (a) { return "<li>" + t(a.evento) + " " + t(a.nome) + " (" + a.n + " foto)</li>"; }).join("");
-    return gallery("dati/eventi.json", "eventi/", "Cerca una serata, una partita…", "Carico le foto…", "Album:", fallback);
+    return gallery("dati/eventi.json", "eventi/", "Cerca una serata, una partita…", "Carico le foto…", "Album:", fallback, Object.keys(hiddenPhotos(C)));
   }
-  function gallery(json, base, ph, loading, fbTitle, fallback) {
-    return '<section class="section tight">\n<div class="wrap">\n<div id="galleria" class="gallery" data-arch="' + ARCH + '" data-rel="' + ARCH_REL + '"' + (json ? ' data-json="' + json + '" data-base="' + base + '"' : "") + '>\n' +
+  function gallery(json, base, ph, loading, fbTitle, fallback, hidden) {
+    return '<section class="section tight">\n<div class="wrap">\n<div id="galleria" class="gallery" data-arch="' + ARCH + '" data-rel="' + ARCH_REL + '"' + (json ? ' data-json="' + json + '" data-base="' + base + '"' : "") +
+      (hidden && hidden.length ? ' data-hidden="' + a(hidden.join(" ")) + '"' : "") + '>\n' +
       '<div class="g-tools">\n<label class="g-search"><span class="sr-only">Cerca tra le foto</span>' + I.search + '<input type="search" placeholder="' + ph + '" autocomplete="off" data-q></label>\n<p class="g-count" data-count aria-live="polite">' + loading + '</p>\n</div>\n' +
       '<div class="g-cats" data-cats></div>\n<div class="g-sub" data-sub></div>\n<div class="g-grid" data-grid></div>\n<div class="g-more"><button class="btn btn-outline" type="button" data-more hidden>Mostra altre foto</button></div>\n' +
       "<noscript><p>Per sfogliare le foto serve JavaScript. " + fbTitle + "</p><ul>" + fallback + "</ul></noscript>\n</div>\n</div>\n</section>\n" +
@@ -795,7 +806,7 @@
   }
 
   return {
-    setAsset: function (x) { ASSET = x; }, BASE: BASE, SECTIONS: SECTIONS, PAGES: PAGES, CAT: CAT, MENU: MENU, menuItems: menuItems, cleanUrl: cleanUrl,
+    setAsset: function (x) { ASSET = x; }, BASE: BASE, SECTIONS: SECTIONS, PAGES: PAGES, CAT: CAT, MENU: MENU, menuItems: menuItems, ARCH: ARCH, cleanUrl: cleanUrl,
     renderPage: renderPage, renderSlots: renderSlots, hash: hash, mediaIds: mediaIds, placeholders: placeholders,
     parseStart: parseStart, dataIt: dataIt, MODULO: MODULO, applyUpdate: applyUpdate, esc: t, attr: a, safeUrl: safeUrl, icons: I,
   };

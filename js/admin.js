@@ -89,7 +89,9 @@
 { n: "menu", l: "Menu del sito: ordine e nomi delle pagine", t: "list", fixed: true, item: "nome",
         d: "Con le frecce ↑ ↓ cambi l’ordine del menu e delle schede della home; puoi rinominare ogni voce o nasconderla dal menu (la pagina resta raggiungibile).",
         fields: [{ n: "nome", l: "Nome nel menu", t: "string", req: true }, { n: "mostra", l: "Mostra nel menu", t: "bool" }] } ] };
-  var ORDER = ["prossimo", "eventi", "articoli", "lotteria", "direttivo", "documenti", "piazza", "associazione", "menu", "sito"];
+  // foto degli eventi: i dati (foto nascoste e foto nuove da importare) stanno nel documento "eventi"
+  SCHEMA.foto = { label: "Foto degli eventi", doc: "eventi", fields: [{ n: "foto_admin", l: "Foto degli eventi", t: "fotoeventi" }] };
+  var ORDER = ["prossimo", "eventi", "foto", "articoli", "lotteria", "direttivo", "documenti", "piazza", "associazione", "menu", "sito"];
   function docOf(k) { return (SCHEMA[k] && SCHEMA[k].doc) || k; }
 
   /* ------------------------------------------------ utilità */
@@ -272,6 +274,106 @@
     f.onsubmit = function (e) { e.preventDefault(); save(doc); };
     $("#undo").onclick = function () { C[doc] = JSON.parse(saved[doc]); dirty[doc] = false; viewContent(); };
     hydrateMedia(f);
+    var fa = $("[data-fotoeventi]", f);
+    if (fa) fotoAdmin(fa);
+  }
+
+  /* ------------------------------------------------ foto degli eventi
+     Le foto pubblicate stanno nell'archivio su GitHub (archivio-storico/dati/eventi.json).
+     Nascondere: la foto sparisce subito dal sito (elenco foto_nascoste).
+     Aggiungere: le foto ridotte finiscono nel database; GitHub le importa nell'archivio entro un'ora. */
+  var archEventi = null, faAlbum = "", faEvento = "", faAnno = String(new Date().getFullYear());
+  function loadArchEventi(force) {
+    if (archEventi && !force) return Promise.resolve(archEventi);
+    return fetch(PLF.ARCH + "dati/eventi.json?t=" + Date.now()).then(function (r) { return r.ok ? r.json() : { categorie: [], foto: [] }; })
+      .catch(function () { return { categorie: [], foto: [] }; }).then(function (d) { archEventi = d; return d; });
+  }
+  function fotoAdmin(box) {
+    loadArchEventi().then(function (A) {
+      // le foto già importate da GitHub escono dall'elenco "da pubblicare" e dal database
+      var done = {}; (A.foto || []).forEach(function (f) { if (f.media) done[f.media] = 1; });
+      var nuove = Array.isArray(C.eventi.foto_nuove) ? C.eventi.foto_nuove : [];
+      var rest = nuove.filter(function (x) { return !done[String(x.media).replace(/^media:/, "")]; });
+      if (rest.length !== nuove.length) {
+        nuove.filter(function (x) { return done[String(x.media).replace(/^media:/, "")]; }).forEach(function (x) { db.collection("sito_media").doc(String(x.media).replace(/^media:/, "")).delete().catch(function () {}); });
+        C.eventi.foto_nuove = rest;
+        var sv = JSON.parse(saved.eventi); sv.foto_nuove = rest; saved.eventi = JSON.stringify(sv); markDirty("eventi");
+        db.collection("sito_contenuti").doc("eventi").update({ foto_nuove: rest }).catch(function () {});
+      }
+      drawFotoAdmin(box, A);
+    });
+  }
+  function albumName(A, k) {
+    var c = (A.categorie || []).filter(function (x) { return x.k === k; })[0]; if (!c) return k;
+    var p = (A.categorie || []).filter(function (x) { return x.k === c.padre; })[0];
+    return (p ? p.nome + " · " : "") + c.nome;
+  }
+  function drawFotoAdmin(box, A) {
+    var hid = {}; (C.eventi.foto_nascoste || []).forEach(function (id) { hid[id] = 1; });
+    var albums = (A.categorie || []).filter(function (c) { return c.padre; }).sort(function (x, y) { return String(y.data || "").localeCompare(String(x.data || "")); });
+    var nuove = C.eventi.foto_nuove || [];
+    box.innerHTML =
+      '<section class="fa-sec"><h3>Aggiungi foto</h3>' +
+      '<p class="muted">Scegli l’album e carica una selezione di foto (meglio 15–40 per evento, non tutte). Le foto vengono ridotte prima di caricarle. Dopo <b>Salva e pubblica</b> compaiono sul sito entro un’ora.</p>' +
+      '<div class="fa-row"><label>Album<select data-fa-album><option value="">+ Nuovo album</option>' +
+      albums.map(function (c) { return '<option value="' + attr(c.k) + '"' + (c.k === faAlbum ? " selected" : "") + ">" + esc(albumName(A, c.k)) + "</option>"; }).join("") + "</select></label>" +
+      '<label' + (faAlbum ? " hidden" : "") + ' data-fa-new>Evento<input data-fa-evento placeholder="es. Vigilia di Natale" value="' + attr(faEvento) + '"></label>' +
+      '<label' + (faAlbum ? " hidden" : "") + ' data-fa-new>Anno<input data-fa-anno inputmode="numeric" value="' + attr(faAnno) + '"></label></div>' +
+      '<label class="btn btn-navy fa-pick">Scegli le foto<input type="file" accept="image/*" multiple hidden data-fa-files></label> <span class="muted" data-fa-status></span>' +
+      (nuove.length ? '<h4>Da pubblicare (' + nuove.length + ")</h4><div class=\"fa-new\">" + nuove.map(function (x, i) {
+        return '<div class="fa-card"><div class="thumb" data-fa-thumb="' + attr(x.media) + '"></div><small>' + esc(x.album ? albumName(A, x.album) : x.evento + " · " + x.anno) + "</small>" +
+          '<input placeholder="Didascalia (facoltativa)" value="' + attr(x.didascalia || "") + '" data-path="eventi.foto_nuove.' + i + '.didascalia">' +
+          '<button type="button" class="link-btn" data-fa-del="' + i + '">Togli</button></div>';
+      }).join("") + "</div>" : "") + "</section>" +
+      '<section class="fa-sec"><h3>Foto pubblicate</h3><p class="muted">Tocca una foto per nasconderla dal sito (o per rimetterla). Poi premi <b>Salva e pubblica</b>.</p>' +
+      albums.map(function (c) {
+        var fs = (A.foto || []).filter(function (f) { return f.c === c.k; });
+        var vis = fs.filter(function (f) { return !hid[f.id]; }).length;
+        return "<h4>" + esc(albumName(A, c.k)) + " <small>" + vis + " visibili su " + fs.length + '</small></h4><div class="fa-grid">' + fs.map(function (f) {
+          return '<button type="button" class="fa-ph' + (hid[f.id] ? " off" : "") + '" data-fa-toggle="' + attr(f.id) + '" title="' + attr(f.t || "") + '"><img src="' + PLF.ARCH + "eventi/mini/" + attr(f.id) + '.jpg" alt="" loading="lazy"><span>' + (hid[f.id] ? "Nascosta" : "") + "</span></button>";
+        }).join("") + "</div>";
+      }).join("") + "</section>";
+    $$("[data-fa-thumb]", box).forEach(function (th) { mediaSrc(th.getAttribute("data-fa-thumb")).then(function (src) { th.innerHTML = src ? '<img src="' + attr(src) + '" alt="">' : ""; }); });
+    $("[data-fa-album]", box).onchange = function (e) { faAlbum = e.target.value; $$("[data-fa-new]", box).forEach(function (l) { l.hidden = !!faAlbum; }); };
+    $("[data-fa-evento]", box).oninput = function (e) { faEvento = e.target.value; };
+    $("[data-fa-anno]", box).oninput = function (e) { faAnno = e.target.value; };
+    box.onclick = function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      var id = b.getAttribute("data-fa-toggle");
+      if (id) {
+        var list = (C.eventi.foto_nascoste || []).slice(), i = list.indexOf(id);
+        if (i === -1) list.push(id); else list.splice(i, 1);
+        set("eventi.foto_nascoste", list);
+        b.classList.toggle("off", i === -1); $("span", b).textContent = i === -1 ? "Nascosta" : "";
+        return;
+      }
+      var del = b.getAttribute("data-fa-del");
+      if (del != null) {
+        var arrN = (C.eventi.foto_nuove || []).slice(), it = arrN.splice(+del, 1)[0];
+        if (it) db.collection("sito_media").doc(String(it.media).replace(/^media:/, "")).delete().catch(function () {});
+        set("eventi.foto_nuove", arrN); drawFotoAdmin(box, A);
+      }
+    };
+    $("[data-fa-files]", box).onchange = function (e) {
+      var files = Array.prototype.slice.call(e.target.files || []);
+      if (!files.length) return;
+      if (!faAlbum && (!faEvento.trim() || !/^\d{4}$/.test(faAnno.trim()))) { toast("Scrivi il nome dell’evento e l’anno (es. 2026) per il nuovo album.", true); return; }
+      var st = $("[data-fa-status]", box), n = 0;
+      files.reduce(function (p, file) {
+        return p.then(function () {
+          st.textContent = "Carico " + (++n) + " di " + files.length + "…";
+          return shrink(file).then(function (data) {
+            var ref = db.collection("sito_media").doc();
+            return ref.set({ data: data, nome: file.name, tipo: "image/jpeg", ts: FV.serverTimestamp(), da: me.nome }).then(function () {
+              mediaCache[ref.id] = data;
+              var list = (C.eventi.foto_nuove || []).slice();
+              list.push({ album: faAlbum, evento: faAlbum ? "" : faEvento.trim(), anno: faAlbum ? "" : faAnno.trim(), media: "media:" + ref.id, didascalia: "" });
+              set("eventi.foto_nuove", list);
+            });
+          }).catch(function (er) { toast(file.name + ": " + (er.code === "permission-denied" ? "mancano le regole di Firebase." : er.message), true); });
+        });
+      }, Promise.resolve()).then(function () { toast("Foto caricate: ora premi Salva e pubblica."); drawFotoAdmin(box, A); });
+    };
   }
 
   function get(path) {
@@ -315,6 +417,8 @@
           '<div class="media-btns"><label class="btn btn-outline">' + (fd.t === "image" ? "Carica immagine" : "Carica PDF") +
           '<input type="file" accept="' + (fd.t === "image" ? "image/*" : "application/pdf") + '" hidden></label>' +
           (v ? '<button class="link-btn" type="button" data-clear>Togli</button>' : "") + "</div></div>" + help + "</div>";
+      case "fotoeventi":
+        return '<div class="fa" data-fotoeventi><p class="muted">Carico le foto…</p></div>';
       case "list":
         var items = Array.isArray(v) ? v : [];
         return '<fieldset class="ef-list"><legend>' + esc(fd.l) + " <span>" + items.length + "</span></legend>" + (fd.d ? '<p class="muted small">' + esc(fd.d) + "</p>" : "") +
