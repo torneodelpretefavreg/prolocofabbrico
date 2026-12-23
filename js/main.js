@@ -259,6 +259,17 @@
       el.innerHTML = html[name];
       reveal(el, isVisible(el));
     });
+    // menu: ordine e nomi salvati nell'area riservata valgono subito, senza aspettare la ricostruzione del sito
+    var nav = document.querySelector(".site-header .nav");
+    if (nav && PLF.header) {
+      var h = document.createElement("div");
+      h.innerHTML = PLF.header(C, PAGE);
+      var nn = h.querySelector(".nav");
+      if (nn) {
+        nn.querySelectorAll("a[href]").forEach(function (x) { var u = x.getAttribute("href"); if (!/^(https?:|mailto:|tel:|#)/.test(u)) x.setAttribute("href", PLF.cleanUrl(u)); });
+        if (nn.innerHTML !== nav.innerHTML) nav.innerHTML = nn.innerHTML;
+      }
+    }
     body.setAttribute("data-version", PLF.hash(C));
     countdowns();
   }
