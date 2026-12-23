@@ -305,13 +305,21 @@
   function ticket(C, home) {
     var LOT = C.lotteria || {};
     var actions = home ? '<div class="actions">\n<a class="btn btn-sky" href="lotteria.html#estrazione">Numeri estratti ' + I.arrow + '</a>\n<a class="btn btn-ghost" href="lotteria.html#premi">Tutti i premi</a>\n</div>' : "";
-    var title = home ? "Lotteria di Idea Verde" : "Edizione " + t(LOT.anno);
+    var anno = String(LOT.anno || "").trim();
+    var title = home ? "Lotteria di Idea Verde" : anno ? "Edizione " + t(anno) : "Prossima edizione";
     var text = home ? "L’intero incasso viene ripartito tra le associazioni di volontariato di Fabbrico. I premi li offrono artisti, negozi e artigiani del paese."
-      : "I biglietti si trovano nei negozi e nelle attività di Fabbrico. L’elenco dei premi " + t(LOT.anno) + " sarà pubblicato qui prima dell’inizio della vendita.";
+      : anno ? "I biglietti si trovano nei negozi e nelle attività di Fabbrico. L’elenco dei premi " + t(anno) + " sarà pubblicato qui prima dell’inizio della vendita."
+      : "Date, vendita dei biglietti ed estrazione della prossima edizione le comunicheremo più avanti, qui sul sito e sui social. Intanto qui sotto trovi i premi e i numeri vincenti dell’ultima edizione.";
     var big = home ? '<div><div class="big-num">' + arr(LOT.premi).length + '</div><div class="big-cap">premi nel ' + t(LOT.premi_anno) + "</div></div>" : "";
-    return '<div class="ticket reveal">\n<div class="ticket-main">\n<span class="eyebrow light">' + (home ? "Solidarietà" : "Prossima edizione") + "</span>\n<h2>" + title + "</h2>\n<p>" + text + "</p>\n" + actions + "\n</div>\n" +
-      '<div class="ticket-stub">\n' + big + "\n<dl>\n<div><dt>Biglietti</dt><dd>Da " + t(LOT.inizio_vendita) + " nei negozi di Fabbrico</dd></div>\n" +
-      "<div><dt>Prezzo</dt><dd>" + t(LOT.prezzo) + "</dd></div>\n<div><dt>Estrazione</dt><dd>" + t(LOT.estrazione) + "</dd></div>\n</dl>\n</div>\n</div>";
+    return '<div class="ticket reveal">\n<div class="ticket-main">\n<span class="eyebrow light">' + (home ? "Solidarietà" : anno ? "Prossima edizione" : "Lotteria di Idea Verde") + "</span>\n<h2>" + title + "</h2>\n<p>" + text + "</p>\n" + actions + "\n</div>\n" +
+      '<div class="ticket-stub">\n' + big + "\n" + stub(LOT, anno) + "\n</div>\n</div>";
+  }
+  /* i dati della prossima edizione compaiono solo quando sono decisi (anno compilato nell'area riservata) */
+  function stub(LOT, anno) {
+    if (!anno) return '<dl>\n<div><dt>Prossima edizione</dt><dd>Date in arrivo</dd></div>\n<div><dt>Ultima estrazione</dt><dd>' + t(LOT.premi_anno) + "</dd></div>\n</dl>";
+    var rows = [["Biglietti", LOT.inizio_vendita ? "Da " + t(LOT.inizio_vendita) + " nei negozi di Fabbrico" : ""], ["Prezzo", t(LOT.prezzo)], ["Estrazione", t(LOT.estrazione)]]
+      .filter(function (r) { return String(r[1]).trim(); });
+    return "<dl>\n" + rows.map(function (r) { return "<div><dt>" + r[0] + "</dt><dd>" + r[1] + "</dd></div>"; }).join("\n") + "\n</dl>";
   }
 
   function lotterySlot(C) {
@@ -635,7 +643,8 @@
       return '<li class="prize"><b>' + (i + 1) + "</b><span>" + t(p.premio) + "<small>Offerto da " + t(p.offerto_da) + "</small></span>" +
         (String(p.numero || "").trim() ? '<em class="won">N. ' + t(p.numero) + "</em>" : "") + "</li>";
     }).join("\n");
-    return ticket(C, false) + '\n<section id="estrazione">\n<span class="eyebrow reveal">Estrazione</span>\n<h2 class="title reveal">Numeri estratti</h2>\n' + estr + "\n</section>\n" +
+    var prossima = String(LOT.anno || "").trim();
+    return ticket(C, false) + (prossima || nums.length ? '\n<section id="estrazione">\n<span class="eyebrow reveal">Estrazione</span>\n<h2 class="title reveal">Numeri estratti</h2>\n' + estr + "\n</section>\n" : '\n<span id="estrazione"></span>\n') +
       '<section id="premi">\n<span class="eyebrow reveal">Edizione ' + t(LOT.premi_anno) + '</span>\n<h2 class="title reveal">I ' + arr(LOT.premi).length + " premi dell’ultima edizione</h2>\n" + (LOT.premi_nota ? '<p class="lead reveal">' + t(LOT.premi_nota) + "</p>\n" : "") +
       '<ol class="prizes">\n' + prizes + "\n</ol>\n</section>";
   }

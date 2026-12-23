@@ -53,7 +53,7 @@
         { n: "file", l: "PDF allegato (facoltativo)", t: "file" },
         { n: "link", l: "Link esterno (facoltativo, se non c’è il PDF)", t: "string" } ] } ] },
     lotteria: { label: "Lotteria di Idea Verde", fields: [
-      { n: "anno", l: "Edizione in corso", t: "string" },
+      { n: "anno", l: "Anno della prossima edizione (lascia vuoto finché non è decisa: il sito non mostra date)", t: "string" },
       { n: "inizio_vendita", l: "Inizio vendita biglietti (es. 10 marzo)", t: "string" },
       { n: "prezzo", l: "Prezzo del biglietto", t: "string" },
       { n: "estrazione", l: "Data e luogo dell’estrazione", t: "string" },
