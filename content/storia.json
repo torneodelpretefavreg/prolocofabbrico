@@ -577,5 +577,35 @@
    "mb": 3.3,
    "copertina": "piazza/La-Piazza-n41.jpg"
   }
+ ],
+ "eventi_foto": [
+  {
+   "k": "festival-fabbrico/2026",
+   "data": "2026-09",
+   "evento": "Festival Fabbrico",
+   "nome": "2026",
+   "desc": "settembre, in piazza",
+   "n": 12,
+   "cover": [
+    "festival2026-01",
+    "festival2026-07",
+    "festival2026-03",
+    "festival2026-05"
+   ]
+  },
+  {
+   "k": "torneo-del-prete/2026",
+   "data": "2026-06",
+   "evento": "Torneo del Prete",
+   "nome": "2026 · III edizione",
+   "desc": "dal 22 giugno al 17 luglio",
+   "n": 25,
+   "cover": [
+    "tdp2026-07",
+    "tdp2026-09",
+    "tdp2026-12",
+    "tdp2026-22"
+   ]
+  }
  ]
 }

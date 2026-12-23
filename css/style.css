@@ -980,3 +980,17 @@ a.event.st-home p { color: #F3E7D6; }
 @media (max-width: 360px) {
   .info-card strong { font-size: 15px; }
 }
+
+/* ---- Foto degli eventi: album sulla pagina Eventi ---- */
+.albums { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 22px; }
+.album { display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; color: inherit; text-decoration: none; box-shadow: 0 10px 30px rgba(13, 43, 94, .06); transition: transform .2s ease, box-shadow .2s ease; }
+.album:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(13, 43, 94, .12); }
+.album-mosaic { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); overflow: hidden; grid-template-rows: 1fr 1fr 1fr; gap: 3px; aspect-ratio: 16 / 10; background: var(--line); }
+.album-mosaic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.album-mosaic img:first-child { grid-row: span 3; }
+.album-txt { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 4px; }
+.album-txt h3 { margin: 0; }
+.album-txt p { margin: 0 0 6px; color: var(--muted); }
+#foto .small { margin-top: 18px; }
+.lb-links a[hidden] { display: none; }
+.g-more [hidden], .btn[hidden] { display: none; }

@@ -129,8 +129,8 @@ if (!OFFLINE) {
   try {
     const ARCH = "https://torneodelpretefavreg.github.io/archivio-storico/dati/";
     const get = async (n) => { const r = await fetch(ARCH + n + ".json"); return r.ok ? r.json() : null; };
-    const [foto, istituto, piazza] = await Promise.all([get("foto"), get("istituto"), get("la-piazza")]);
-    if (foto || istituto || piazza) {
+    const [foto, istituto, piazza, eventi] = await Promise.all([get("foto"), get("istituto"), get("la-piazza"), get("eventi")]);
+    if (foto || istituto || piazza || eventi) {
       const old = fs.existsSync(STORIA_FILE) ? JSON.parse(fs.readFileSync(STORIA_FILE, "utf8")) : {};
       const st = { ...old };
       if (foto) {
@@ -143,6 +143,14 @@ if (!OFFLINE) {
       }
       if (istituto) st.istituto = { pdf: istituto.pdf };
       if (piazza) st.piazza = piazza;
+      // foto degli eventi recenti: un album per ogni evento ed edizione
+      if (eventi) {
+        st.eventi_foto = eventi.categorie.filter((c) => c.padre).map((c) => {
+          const ids = eventi.foto.filter((f) => f.c === c.k).map((f) => f.id);
+          const top = eventi.categorie.find((x) => x.k === c.padre) || {};
+          return { k: c.k, data: c.data || "", evento: top.nome || "", nome: c.nome, desc: c.desc || "", n: ids.length, cover: (c.cover || ids).slice(0, 4) };
+        }).filter((a) => a.n).sort((x, y) => String(y.data || "").localeCompare(String(x.data || "")));
+      }
       fs.writeFileSync(STORIA_FILE, JSON.stringify(st, null, 1) + "\n");
       console.log("archivio storico aggiornato:", st.totale_foto || 0, "foto");
     }
@@ -167,7 +175,7 @@ for (const name of Object.keys(PLF.PAGES)) {
   console.log("scritto", name);
 }
 
-const pages = ["", "eventi.html", "lotteria.html", "archivio.html", "la-piazza.html", "chi-siamo.html", "tesseramento.html", "trasparenza.html", "contatti.html", "storia.html", "archivio-foto.html", "almanacco.html", "la-piazza-arretrati.html", "privacy.html"];
+const pages = ["", "eventi.html", "lotteria.html", "archivio.html", "la-piazza.html", "chi-siamo.html", "tesseramento.html", "trasparenza.html", "contatti.html", "storia.html", "archivio-foto.html", "almanacco.html", "la-piazza-arretrati.html", "foto-eventi.html", "privacy.html"];
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"),
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   pages.map((p) => `  <url><loc>${PLF.BASE}${p ? PLF.cleanUrl(p).slice(1) : ""}</loc></url>\n`).join("") + "</urlset>\n");

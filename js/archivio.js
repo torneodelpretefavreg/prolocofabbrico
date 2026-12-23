@@ -4,6 +4,8 @@
   var root = document.getElementById("galleria");
   if (!root) return;
   var ARCH = root.getAttribute("data-arch"), REL = root.getAttribute("data-rel");
+  // stesso visualizzatore per l'archivio storico e per le foto degli eventi
+  var DATA = root.getAttribute("data-json") || "dati/foto.json", BASE = ARCH + (root.getAttribute("data-base") || "");
   var STEP = 48;
   var $ = function (s, el) { return (el || root).querySelector(s); };
   var grid = $("[data-grid]"), count = $("[data-count]"), more = $("[data-more]"), input = $("[data-q]");
@@ -67,7 +69,7 @@
     var html = "", end = Math.min(list.length, shown + STEP);
     for (var i = shown; i < end; i++) {
       var f = list[i];
-      html += '<button type="button" class="g-item" data-i="' + i + '"><img src="' + ARCH + "mini/" + f.id + '.jpg" alt="' + esc(label(f)) + '" loading="lazy" decoding="async"' +
+      html += '<button type="button" class="g-item" data-i="' + i + '"><img src="' + BASE + "mini/" + f.id + '.jpg" alt="' + esc(label(f)) + '" loading="lazy" decoding="async"' +
         (f.w ? ' width="' + Math.round(f.w > f.h ? 400 : 400 * f.w / f.h) + '" height="' + Math.round(f.w > f.h ? 400 * f.h / f.w : 400) + '"' : "") + "><span>" + esc(label(f)) + "</span></button>";
     }
     grid.insertAdjacentHTML("beforeend", html);
@@ -83,13 +85,13 @@
     var img = lb.querySelector("[data-lb-img]");
     img.classList.add("loading");
     img.onload = img.onerror = function () { img.classList.remove("loading"); };
-    img.src = ARCH + "foto/" + f.id + ".jpg";
+    img.src = BASE + "foto/" + f.id + ".jpg";
     img.alt = label(f);
     lb.querySelector("[data-lb-title]").textContent = label(f);
     lb.querySelector("[data-lb-meta]").textContent = catLabel(f.c) + (desc(f) && f.t ? " · " + f.t : "");
     lb.querySelector("[data-lb-count]").textContent = (i + 1) + " di " + fmt(list.length);
     var dl = lb.querySelector("[data-lb-dl]");
-    dl.href = ARCH + "foto/" + f.id + ".jpg";
+    dl.href = BASE + "foto/" + f.id + ".jpg";
     dl.setAttribute("download", "fabbrico-" + f.id + ".jpg");
     var orig = lb.querySelector("[data-lb-orig]");
     orig.hidden = !f.zip;
@@ -99,7 +101,7 @@
     if (!lb.open) { if (lb.showModal) lb.showModal(); else lb.setAttribute("open", ""); }
     writeHash(f.id);
     if (i >= shown - 4 && shown < list.length) page();
-    [i - 1, i + 1].forEach(function (j) { if (list[j]) { var p = new Image(); p.src = ARCH + "foto/" + list[j].id + ".jpg"; } });
+    [i - 1, i + 1].forEach(function (j) { if (list[j]) { var p = new Image(); p.src = BASE + "foto/" + list[j].id + ".jpg"; } });
   }
   function close() { if (lb.open) { if (lb.close) lb.close(); else lb.removeAttribute("open"); } cur = -1; writeHash(); }
 
@@ -132,7 +134,7 @@
     if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) open(cur + (dx < 0 ? 1 : -1));
   });
 
-  fetch(ARCH + "dati/foto.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (data) {
+  fetch(ARCH + DATA).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (data) {
     cats = data.categorie || [];
     cats.forEach(function (c) { byKey[c.k] = c; });
     all = (data.foto || []).filter(function (f) { return !f.errore; });

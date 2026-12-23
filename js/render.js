@@ -268,6 +268,19 @@
       '<p class="reveal d1">' + t(EV.sottotitolo) + "</p>\n</div>\n") + '<div class="events">\n' + cards + "\n</div>\n</div>\n</section>";
   }
 
+  /* pagina eventi: gli album delle foto degli eventi già fatti */
+  function albumsSlot(C) {
+    var al = arr((C.storia || {}).eventi_foto);
+    if (!al.length) return "";
+    return '<section class="section tight" id="foto">\n<div class="wrap">\n<div class="section-head">\n<div class="reveal"><span class="eyebrow">Foto degli eventi</span><h2>Com’è andata.</h2></div>\n' +
+      '<p class="reveal d1">Una selezione di foto per ogni evento. Le apri, le sfogli con le frecce e le scarichi.</p>\n</div>\n<div class="albums">\n' +
+      al.map(function (x) {
+        return '<a class="album reveal" href="foto-eventi.html#c=' + a(x.k) + '">\n<div class="album-mosaic">' + arr(x.cover).map(function (id) {
+          return '<img src="' + ARCH + "eventi/mini/" + a(id) + '.jpg" alt="" loading="lazy" decoding="async" width="400" height="267">'; }).join("") + "</div>\n" +
+          '<div class="album-txt"><span class="month">' + t(x.evento) + "</span><h3>" + t(x.nome) + "</h3><p>" + x.n + " foto" + (x.desc ? " · " + t(x.desc) : "") + '</p><span class="go">Guarda le foto ' + I.arrow + "</span></div>\n</a>";
+      }).join("\n") + '\n</div>\n<p class="small reveal"><a href="foto-eventi.html">Tutte le foto degli eventi ' + I.arrow + "</a></p>\n</div>\n</section>";
+  }
+
   /* home: una scheda per ogni pagina del sito */
   function exploreSlot(C) {
     var EV = C.eventi || {}, LOT = C.lotteria || {}, S = C.sito || {}, DIR = C.direttivo || {};
@@ -532,10 +545,19 @@
   function archivioFotoMain(C) {
     var ST = stData(C), cats = arr(ST.categorie);
     var fallback = cats.filter(function (c) { return !c.padre; }).map(function (c) { return "<li>" + t(c.nome) + " (" + fmtN(c.n) + ")</li>"; }).join("");
-    return stBreadcrumb("archivio-foto.html") + '\n<section class="section tight">\n<div class="wrap">\n<div id="galleria" class="gallery" data-arch="' + ARCH + '" data-rel="' + ARCH_REL + '">\n' +
-      '<div class="g-tools">\n<label class="g-search"><span class="sr-only">Cerca nell’archivio</span>' + I.search + '<input type="search" placeholder="Cerca un nome, un luogo, un anno…" autocomplete="off" data-q></label>\n<p class="g-count" data-count aria-live="polite">Carico l’archivio…</p>\n</div>\n' +
+    return stBreadcrumb("archivio-foto.html") + "\n" + gallery("", "", "Cerca un nome, un luogo, un anno…", "Carico l’archivio…", "Temi dell’archivio:", fallback);
+  }
+  /* foto degli eventi recenti: stesse funzioni dell'archivio, dati in archivio-storico/dati/eventi.json */
+  function fotoEventiMain(C) {
+    var al = arr((C.storia || {}).eventi_foto);
+    var fallback = al.map(function (a) { return "<li>" + t(a.evento) + " " + t(a.nome) + " (" + a.n + " foto)</li>"; }).join("");
+    return gallery("dati/eventi.json", "eventi/", "Cerca una serata, una partita…", "Carico le foto…", "Album:", fallback);
+  }
+  function gallery(json, base, ph, loading, fbTitle, fallback) {
+    return '<section class="section tight">\n<div class="wrap">\n<div id="galleria" class="gallery" data-arch="' + ARCH + '" data-rel="' + ARCH_REL + '"' + (json ? ' data-json="' + json + '" data-base="' + base + '"' : "") + '>\n' +
+      '<div class="g-tools">\n<label class="g-search"><span class="sr-only">Cerca tra le foto</span>' + I.search + '<input type="search" placeholder="' + ph + '" autocomplete="off" data-q></label>\n<p class="g-count" data-count aria-live="polite">' + loading + '</p>\n</div>\n' +
       '<div class="g-cats" data-cats></div>\n<div class="g-sub" data-sub></div>\n<div class="g-grid" data-grid></div>\n<div class="g-more"><button class="btn btn-outline" type="button" data-more hidden>Mostra altre foto</button></div>\n' +
-      "<noscript><p>Per sfogliare le foto serve JavaScript. Temi dell’archivio:</p><ul>" + fallback + "</ul></noscript>\n</div>\n</div>\n</section>\n" +
+      "<noscript><p>Per sfogliare le foto serve JavaScript. " + fbTitle + "</p><ul>" + fallback + "</ul></noscript>\n</div>\n</div>\n</section>\n" +
       '<dialog class="lightbox" data-lightbox aria-label="Foto">\n<div class="lb-top"><span class="lb-count" data-lb-count></span>' +
       '<button class="lb-btn lb-close" type="button" data-lb-close aria-label="Chiudi" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>\n' +
       '<div class="lb-stage" data-lb-stage><img alt="" data-lb-img>' +
@@ -648,7 +670,11 @@
       slots: [["hero", heroSlot], ["prossimo", nextSlot], ["esplora", exploreSlot]] },
     "eventi.html": { body: "inner", page: "eventi", title: "Calendario eventi – Pro Loco Fabbrico", desc: "Il calendario delle feste e degli eventi organizzati dalla Pro Loco a Fabbrico.",
       hero: function (C) { var EV = C.eventi || {}; return pageHero("Calendario " + t(EV.anno), "Un anno di feste.", t(EV.sottotitolo)); },
-      content: "page-body", slots: [["eventi", function (C, ctx) { return eventsSlot(C, ctx, true); }]] },
+      content: "page-body", slots: [["eventi", function (C, ctx) { return eventsSlot(C, ctx, true) + albumsSlot(C); }]] },
+    "foto-eventi.html": { body: "inner", page: "foto-eventi", title: "Foto degli eventi – Pro Loco Fabbrico",
+      desc: "Le foto delle feste e degli eventi di Fabbrico: una selezione per ogni serata.",
+      hero: function () { return pageHero("Foto degli eventi", "Com’è andata.", "Una selezione di foto per ogni evento: partite, pubblico, festa e premiazioni."); },
+      main: fotoEventiMain, slots: [], scripts: ["js/archivio.js"] },
     "tesseramento.html": { body: "inner", page: "tesseramento", title: "Tesseramento: diventa socio – Pro Loco Fabbrico",
       desc: "Domanda di adesione alla Pro Loco di Fabbrico APS: compila il modulo online o scarica quello cartaceo.",
       slots: [["tesseramento", function (C, ctx) { return signupSlot(C, ctx, true); }]] },
