@@ -1,57 +1,57 @@
 {
-  "instagram_nome": "@prolocofabbrico",
-  "hero_titolo_colorato": "per Fabbrico.",
-  "sede": "Via Piave 56/B, 42042 Fabbrico (RE)",
-  "quota": "10 € per i privati, 30 € per le imprese, 50 € per le associazioni",
-  "facebook_nome": "Pagina Facebook",
-  "email": "prolocofabbrico@gmail.com",
   "instagram": "https://www.instagram.com/prolocofabbrico",
-  "codice_fiscale": "91178240353",
-  "hero_testo": "Siamo i volontari che animano piazze e vie del paese tutto l’anno: da Idea Verde alla Magnalonga, fino alla Vigilia. Insieme alle associazioni, ai negozi e al Comune.",
-  "facebook": "https://www.facebook.com/GenesioRighi/",
-  "hero_titolo": "Fare qualcosa in più",
+  "facebook_nome": "Pagina Facebook",
+  "sede": "Via Piave 56/B, 42042 Fabbrico (RE)",
   "goatcounter": "",
+  "hero_titolo": "Fare qualcosa in più",
+  "instagram_nome": "@prolocofabbrico",
   "telefono": "370 3518540",
+  "hero_titolo_colorato": "per Fabbrico.",
+  "quota": "10 € per i privati, 30 € per le imprese, 50 € per le associazioni",
+  "hero_testo": "Siamo i volontari che animano piazze e vie del paese tutto l’anno: da Idea Verde alla Magnalonga, fino alla Vigilia. Insieme alle associazioni, ai negozi e al Comune.",
+  "email": "prolocofabbrico@gmail.com",
+  "facebook": "https://www.facebook.com/GenesioRighi/",
+  "codice_fiscale": "91178240353",
   "menu": [
     {
-      "mostra": true,
       "pagina": "eventi.html",
-      "nome": "Eventi"
-    },
-    {
-      "nome": "Foto",
-      "pagina": "foto-eventi.html",
-      "mostra": false
-    },
-    {
-      "nome": "Notizie",
-      "pagina": "archivio.html",
+      "nome": "Eventi",
       "mostra": true
     },
     {
-      "nome": "La Piazza",
-      "mostra": true,
-      "pagina": "la-piazza.html"
+      "mostra": false,
+      "pagina": "foto-eventi.html",
+      "nome": "Foto"
     },
     {
-      "pagina": "storia.html",
+      "nome": "Notizie",
       "mostra": true,
+      "pagina": "archivio.html"
+    },
+    {
+      "mostra": true,
+      "pagina": "la-piazza.html",
+      "nome": "La Piazza"
+    },
+    {
+      "mostra": true,
+      "pagina": "storia.html",
       "nome": "Storia"
     },
     {
-      "mostra": true,
       "pagina": "lotteria.html",
+      "mostra": true,
       "nome": "Lotteria"
     },
     {
-      "mostra": true,
+      "nome": "Chi siamo",
       "pagina": "chi-siamo.html",
-      "nome": "Chi siamo"
+      "mostra": true
     },
     {
       "mostra": true,
-      "pagina": "contatti.html",
-      "nome": "Contatti"
+      "nome": "Contatti",
+      "pagina": "contatti.html"
     },
     {
       "pagina": "tesseramento.html",
