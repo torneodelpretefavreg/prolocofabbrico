@@ -82,7 +82,10 @@
       { n: "hero_testo", l: "Testo sotto il titolo", t: "text" }, { n: "email", l: "Email", t: "string" }, { n: "sede", l: "Indirizzo della sede", t: "string" },
       { n: "telefono", l: "Telefono", t: "string" }, { n: "codice_fiscale", l: "Codice fiscale", t: "string" },
       { n: "quota", l: "Quota annuale (testo breve)", t: "string" }, { n: "instagram", l: "Link Instagram", t: "string" }, { n: "instagram_nome", l: "Nome Instagram (es. @prolocofabbrico)", t: "string" },
-      { n: "facebook", l: "Link Facebook", t: "string" }, { n: "facebook_nome", l: "Nome pagina Facebook", t: "string" } ] },
+      { n: "facebook", l: "Link Facebook", t: "string" }, { n: "facebook_nome", l: "Nome pagina Facebook", t: "string" },
+      { n: "menu", l: "Menu del sito: ordine e nomi delle pagine", t: "list", fixed: true, item: "nome",
+        d: "Con le frecce ↑ ↓ cambi l’ordine del menu e delle schede della home; puoi rinominare ogni voce o nasconderla dal menu (la pagina resta raggiungibile).",
+        fields: [{ n: "nome", l: "Nome nel menu", t: "string", req: true }, { n: "mostra", l: "Mostra nel menu", t: "bool" }] } ] },
   };
   var ORDER = ["prossimo", "eventi", "articoli", "lotteria", "direttivo", "documenti", "piazza", "associazione", "sito"];
 
@@ -161,6 +164,7 @@
       res[0].forEach(function (d) { var x = d.data(); applied[d.id] = x._proposta; delete x._aggiornato; delete x._da; delete x._proposta; have[d.id] = x; });
       missing = SECTIONS.filter(function (k) { return !have[k]; });
       SECTIONS.forEach(function (k) { C[k] = clone(have[k] || SNAPSHOT[k] || {}); });
+      C.sito.menu = clone(PLF.menuItems(C)); // sempre tutte le pagine, nell'ordine salvato
       UPD = res[1] && res[1].id && res[1].campi ? res[1] : null;
       pending = UPD ? Object.keys(UPD.campi).filter(function (k) { return SECTIONS.indexOf(k) !== -1 && applied[k] !== UPD.id; }) : [];
       pending.forEach(function (k) {
@@ -310,13 +314,14 @@
           (v ? '<button class="link-btn" type="button" data-clear>Togli</button>' : "") + "</div></div>" + help + "</div>";
       case "list":
         var items = Array.isArray(v) ? v : [];
-        return '<fieldset class="ef-list"><legend>' + esc(fd.l) + " <span>" + items.length + "</span></legend>" +
-          '<button class="btn btn-outline add" type="button" data-add="' + path + '">+ ' + esc(fd.add) + "</button>" +
+        return '<fieldset class="ef-list"><legend>' + esc(fd.l) + " <span>" + items.length + "</span></legend>" + (fd.d ? '<p class="muted small">' + esc(fd.d) + "</p>" : "") +
+          (fd.fixed ? "" : '<button class="btn btn-outline add" type="button" data-add="' + path + '">+ ' + esc(fd.add) + "</button>") +
           items.map(function (it, i) {
             var p = path + "." + i;
-            return '<details class="ef-item"' + (items.length <= 8 || i === 0 ? " open" : "") + '><summary><b>' + (i + 1) + "</b> " + esc(it && it[fd.item] || "(senza titolo)") +
+            return '<details class="ef-item"' + (!fd.fixed && (items.length <= 8 || i === 0) ? " open" : "") + '><summary><b>' + (i + 1) + "</b> " + esc(it && it[fd.item] || "(senza titolo)") +
+              (fd.fixed && it.pagina ? ' <small class="muted">' + esc(it.pagina.replace(".html", "")) + (it.mostra === false ? " · nascosta" : "") + "</small>" : "") +
               '<span class="item-btns"><button type="button" class="icon-btn" data-move="' + p + '" data-dir="-1" aria-label="Sposta su">↑</button><button type="button" class="icon-btn" data-move="' + p + '" data-dir="1" aria-label="Sposta giù">↓</button>' +
-              '<button type="button" class="icon-btn del" data-del="' + p + '" aria-label="Elimina">✕</button></span></summary><div class="ef-item-body">' +
+              (fd.fixed ? "" : '<button type="button" class="icon-btn del" data-del="' + p + '" aria-label="Elimina">✕</button>') + "</span></summary><div class=\"ef-item-body\">" +
               fd.fields.map(function (sf) { return fieldHtml(sf, it, p + "." + sf.n); }).join("") + "</div></details>";
           }).join("") + "</fieldset>";
       default:

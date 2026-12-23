@@ -148,17 +148,36 @@
   }
   function slot(name, html) { return '<div data-slot="' + name + '" class="slot">' + html + "</div>"; }
 
-  var MENU = [["Eventi", "eventi.html"], ["Lotteria", "lotteria.html"], ["Notizie", "archivio.html"], ["La Piazza", "la-piazza.html"], ["Storia", "storia.html"], ["Chi siamo", "chi-siamo.html"], ["Contatti", "contatti.html"]];
+  /* menu: ordine, nomi e voci visibili si cambiano dall'area riservata (Impostazioni → Menu del sito) */
+  var MENU_DEFAULT = [
+    { pagina: "eventi.html", nome: "Eventi", mostra: true }, { pagina: "foto-eventi.html", nome: "Foto", mostra: false },
+    { pagina: "lotteria.html", nome: "Lotteria", mostra: true }, { pagina: "archivio.html", nome: "Notizie", mostra: true },
+    { pagina: "la-piazza.html", nome: "La Piazza", mostra: true }, { pagina: "storia.html", nome: "Storia", mostra: true },
+    { pagina: "chi-siamo.html", nome: "Chi siamo", mostra: true }, { pagina: "contatti.html", nome: "Contatti", mostra: true },
+    { pagina: "tesseramento.html", nome: "Diventa socio", mostra: true }];
+  function menuItems(C) {
+    var known = {}, out = [];
+    MENU_DEFAULT.forEach(function (m) { known[m.pagina] = m; });
+    arr((C.sito || {}).menu).forEach(function (m) {
+      if (m && known[m.pagina] && !out.some(function (x) { return x.pagina === m.pagina; }))
+        out.push({ pagina: m.pagina, nome: String(m.nome || "").trim() || known[m.pagina].nome, mostra: m.mostra !== false });
+    });
+    MENU_DEFAULT.forEach(function (m) { if (!out.some(function (x) { return x.pagina === m.pagina; })) out.push({ pagina: m.pagina, nome: m.nome, mostra: m.mostra }); });
+    return out;
+  }
+  var MENU = MENU_DEFAULT.filter(function (m) { return m.mostra && m.pagina !== "tesseramento.html"; }).map(function (m) { return [m.nome, m.pagina]; });
   var STORIA_PAGES = ["storia.html", "archivio-foto.html", "almanacco.html", "la-piazza-arretrati.html"];
   function header(C, current) {
-    var S = C.sito || {}, links = MENU;
+    var S = C.sito || {}, items = menuItems(C);
+    var links = items.filter(function (m) { return m.mostra && m.pagina !== "tesseramento.html"; }).map(function (m) { return [t(m.nome), m.pagina]; });
+    var socio = items.filter(function (m) { return m.pagina === "tesseramento.html"; })[0];
     return '<a class="skip" href="#contenuto">Vai al contenuto</a>\n<header class="site-header">\n<div class="wrap header-row">\n' +
       '<a class="brand" href="index.html" aria-label="Pro Loco Fabbrico, home">\n<img src="' + LOGO + '" alt="" width="78" height="60">\n' +
       '<span class="brand-text"><strong>Pro Loco Fabbrico</strong><span>APS · Fabbrico (RE)</span></span>\n</a>\n' +
       '<button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu">' + I.menu + "</button>\n" +
       '<nav class="nav" id="menu" aria-label="Menu principale">\n' +
       links.map(function (l) { return '<a href="' + l[1] + '"' + (l[1] === current || (l[1] === "storia.html" && STORIA_PAGES.indexOf(current) !== -1) ? ' aria-current="page"' : "") + ">" + l[0] + "</a>"; }).join("\n") + "\n" +
-      socialIcons(S, "nav-social") + '\n<a class="btn btn-sky" href="tesseramento.html"' + (current === "tesseramento.html" ? ' aria-current="page"' : "") + '>Diventa socio</a>\n</nav>\n</div>\n</header>';
+      socialIcons(S, "nav-social") + (socio.mostra ? '\n<a class="btn btn-sky" href="tesseramento.html"' + (current === "tesseramento.html" ? ' aria-current="page"' : "") + ">" + t(socio.nome) + "</a>" : "") + "\n</nav>\n</div>\n</header>";
   }
 
   function newsletterForm() {
@@ -296,6 +315,10 @@
       ["wide", "chi-siamo.html", "Chi siamo", "I volontari", members + " persone nel direttivo e tanti amici che danno una mano.", "Conoscici"],
       ["wide", "contatti.html", "Contatti", "Scrivici", "Email, telefono, sede, social e newsletter.", "Come trovarci"],
     ];
+    var items = menuItems(C), pos = {};
+    items.forEach(function (m, i) { pos[m.pagina] = i; });
+    cards.forEach(function (c, i) { c.push(i); var m = items[pos[c[1]]]; if (m && m.pagina !== "tesseramento.html") c[2] = t(m.nome); });
+    cards.sort(function (x, y) { return (pos[x[1]] == null ? 99 : pos[x[1]]) - (pos[y[1]] == null ? 99 : pos[y[1]]) || x[6] - y[6]; });
     return '<section class="section" id="esplora">\n<div class="wrap">\n<div class="section-head">\n<div class="reveal"><span class="eyebrow">Scegli cosa cercare</span><h2>Tutto il resto.</h2></div>\n</div>\n<div class="events explore">\n' +
       cards.map(function (c, i) {
         return '<a class="event ' + c[0] + " reveal" + (i % 2 ? " d1" : "") + '" href="' + c[1] + '">\n<span class="month">' + c[2] + "</span>\n<h3>" + c[3] + "</h3>\n<p>" + c[4] + '</p>\n<span class="go">' + c[5] + " " + I.arrow + "</span>\n</a>";
@@ -772,7 +795,7 @@
   }
 
   return {
-    setAsset: function (x) { ASSET = x; }, BASE: BASE, SECTIONS: SECTIONS, PAGES: PAGES, CAT: CAT, MENU: MENU, cleanUrl: cleanUrl,
+    setAsset: function (x) { ASSET = x; }, BASE: BASE, SECTIONS: SECTIONS, PAGES: PAGES, CAT: CAT, MENU: MENU, menuItems: menuItems, cleanUrl: cleanUrl,
     renderPage: renderPage, renderSlots: renderSlots, hash: hash, mediaIds: mediaIds, placeholders: placeholders,
     parseStart: parseStart, dataIt: dataIt, MODULO: MODULO, applyUpdate: applyUpdate, esc: t, attr: a, safeUrl: safeUrl, icons: I,
   };
