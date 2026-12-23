@@ -1017,3 +1017,7 @@ a.event.st-home p { color: #F3E7D6; }
 .fa-card .thumb { aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; background: #eee; }
 .fa-card .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .fa-card small { color: var(--muted); }
+
+/* schede della home: l'ordine si cambia dall'area riservata, la griglia riempie i buchi */
+.events.explore { grid-auto-flow: row dense; }
+@media (max-width: 400px) { .explore .event .month { letter-spacing: .06em; font-size: 11px; } }
