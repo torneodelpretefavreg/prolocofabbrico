@@ -82,12 +82,15 @@
       { n: "hero_testo", l: "Testo sotto il titolo", t: "text" }, { n: "email", l: "Email", t: "string" }, { n: "sede", l: "Indirizzo della sede", t: "string" },
       { n: "telefono", l: "Telefono", t: "string" }, { n: "codice_fiscale", l: "Codice fiscale", t: "string" },
       { n: "quota", l: "Quota annuale (testo breve)", t: "string" }, { n: "instagram", l: "Link Instagram", t: "string" }, { n: "instagram_nome", l: "Nome Instagram (es. @prolocofabbrico)", t: "string" },
-      { n: "facebook", l: "Link Facebook", t: "string" }, { n: "facebook_nome", l: "Nome pagina Facebook", t: "string" },
-      { n: "menu", l: "Menu del sito: ordine e nomi delle pagine", t: "list", fixed: true, item: "nome",
-        d: "Con le frecce ↑ ↓ cambi l’ordine del menu e delle schede della home; puoi rinominare ogni voce o nasconderla dal menu (la pagina resta raggiungibile).",
-        fields: [{ n: "nome", l: "Nome nel menu", t: "string", req: true }, { n: "mostra", l: "Mostra nel menu", t: "bool" }] } ] },
+      { n: "facebook", l: "Link Facebook", t: "string" }, { n: "facebook_nome", l: "Nome pagina Facebook", t: "string" } ] },
   };
-  var ORDER = ["prossimo", "eventi", "articoli", "lotteria", "direttivo", "documenti", "piazza", "associazione", "sito"];
+  // voce a parte nel menu di sinistra, ma i dati stanno nel documento "sito"
+  SCHEMA.menu = { label: "Menu del sito", doc: "sito", fields: [
+{ n: "menu", l: "Menu del sito: ordine e nomi delle pagine", t: "list", fixed: true, item: "nome",
+        d: "Con le frecce ↑ ↓ cambi l’ordine del menu e delle schede della home; puoi rinominare ogni voce o nasconderla dal menu (la pagina resta raggiungibile).",
+        fields: [{ n: "nome", l: "Nome nel menu", t: "string", req: true }, { n: "mostra", l: "Mostra nel menu", t: "bool" }] } ] };
+  var ORDER = ["prossimo", "eventi", "articoli", "lotteria", "direttivo", "documenti", "piazza", "associazione", "menu", "sito"];
+  function docOf(k) { return (SCHEMA[k] && SCHEMA[k].doc) || k; }
 
   /* ------------------------------------------------ utilità */
   function toast(msg, bad) {
@@ -257,17 +260,17 @@
   function viewContent() {
     var v = $("#view");
     v.innerHTML = '<div class="editor">\n<nav class="side" aria-label="Sezioni del sito">' + ORDER.map(function (k) {
-      return '<a href="#contenuti/' + k + '"' + (k === sub ? ' aria-current="page"' : "") + ">" + esc(SCHEMA[k].label) + (dirty[k] ? ' <span class="dot" title="Modifiche non salvate"></span>' : "") + "</a>";
+      return '<a href="#contenuti/' + k + '"' + (k === sub ? ' aria-current="page"' : "") + ">" + esc(SCHEMA[k].label) + (dirty[docOf(k)] ? ' <span class="dot" title="Modifiche non salvate"></span>' : "") + "</a>";
     }).join("") + '</nav>\n<form class="edit-form" id="ef" novalidate></form>\n</div>';
     drawForm();
   }
 
   function drawForm() {
-    var f = $("#ef"), S = SCHEMA[sub], data = C[sub];
+    var f = $("#ef"), S = SCHEMA[sub], doc = docOf(sub), data = C[doc];
     f.innerHTML = '<div class="edit-head"><h2>' + esc(S.label) + '</h2><div class="edit-actions"><button class="btn btn-outline" type="button" id="undo">Annulla modifiche</button>' +
-      '<button class="btn btn-navy" type="submit">Salva e pubblica</button></div></div>' + S.fields.map(function (fd) { return fieldHtml(fd, data, sub + "." + fd.n); }).join("");
-    f.onsubmit = function (e) { e.preventDefault(); save(sub); };
-    $("#undo").onclick = function () { C[sub] = JSON.parse(saved[sub]); dirty[sub] = false; viewContent(); };
+      '<button class="btn btn-navy" type="submit">Salva e pubblica</button></div></div>' + S.fields.map(function (fd) { return fieldHtml(fd, data, doc + "." + fd.n); }).join("");
+    f.onsubmit = function (e) { e.preventDefault(); save(doc); };
+    $("#undo").onclick = function () { C[doc] = JSON.parse(saved[doc]); dirty[doc] = false; viewContent(); };
     hydrateMedia(f);
   }
 
@@ -330,7 +333,8 @@
   }
 
   function listSchema(path) {
-    var parts = path.split("."), fields = SCHEMA[parts[0]].fields, fd = null;
+    var parts = path.split("."), fd = null;
+    var fields = Object.keys(SCHEMA).filter(function (k) { return docOf(k) === parts[0]; }).reduce(function (a, k) { return a.concat(SCHEMA[k].fields); }, []);
     for (var i = 1; i < parts.length; i++) {
       if (/^\d+$/.test(parts[i])) continue;
       fd = fields.filter(function (x) { return x.n === parts[i]; })[0];
