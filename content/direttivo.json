@@ -3,20 +3,20 @@
   "mandato": "Il Consiglio Direttivo resta in carica 3 anni: le prossime elezioni sono previste alla fine del 2029 (indicativamente a ottobre).",
   "cariche": [
     {
-      "ruolo": "Presidente",
-      "nome": "Davide Lodi"
+      "nome": "Davide Lodi",
+      "ruolo": "Presidente"
     },
     {
-      "ruolo": "Vicepresidente",
-      "nome": "Riccardo Nicolini"
+      "nome": "Riccardo Nicolini",
+      "ruolo": "Vicepresidente"
     },
     {
       "nome": "Virginio Bianchi",
       "ruolo": "Tesoriere"
     },
     {
-      "nome": "Maria Grazia Folloni",
-      "ruolo": "Segretaria"
+      "ruolo": "Segretaria",
+      "nome": "Maria Grazia Folloni"
     }
   ],
   "consiglieri": [
