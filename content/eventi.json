@@ -4,31 +4,31 @@
   "sottotitolo": "Gli appuntamenti già fissati. Gli altri eventi dell’anno li annunceremo qui e sui social appena le date saranno confermate.",
   "eventi": [
     {
-      "titolo": "Idea Verde",
-      "testo": "La fiera florovivaistica nelle vie del centro, con la Lotteria a favore delle associazioni.",
-      "mese": "10–11 aprile",
+      "da_definire": false,
       "colore": "scuro",
-      "da_definire": false
+      "mese": "10–11 aprile",
+      "titolo": "Idea Verde",
+      "testo": "La fiera florovivaistica nelle vie del centro, con la Lotteria a favore delle associazioni."
     },
     {
-      "colore": "bianco",
       "mese": "Maggio (indicativo)",
       "testo": "Un giro in bicicletta per il paese, con tappe enogastronomiche lungo il percorso.",
-      "titolo": "Magnalonga",
-      "da_definire": false
+      "colore": "bianco",
+      "da_definire": false,
+      "titolo": "Magnalonga"
     },
     {
-      "colore": "azzurro",
-      "da_definire": false,
       "mese": "Settembre",
+      "da_definire": false,
+      "colore": "azzurro",
       "testo": "Il festival di fine estate in paese.",
       "titolo": "Festival Fabbrico"
     },
     {
       "titolo": "Vigilia di Natale",
       "testo": "La festa della notte di Natale, per farsi gli auguri tutti insieme.",
-      "da_definire": false,
       "colore": "scuro",
+      "da_definire": false,
       "mese": "24 dicembre"
     }
   ]
