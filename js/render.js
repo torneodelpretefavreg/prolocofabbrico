@@ -32,6 +32,14 @@
     return /^(https?:\/\/|mailto:|img\/|documenti\/|scarica\.html#|#|[a-z0-9_-]+\.html)/i.test(u) ? u : "";
   }
   function arr(x) { return Array.isArray(x) ? x : []; }
+  /* anteprima dell'area riservata: segna i testi che si possono riscrivere e le voci delle liste.
+     PV = { doc: sezione che si sta modificando, home: true se è la Home page }; fuori dall'anteprima è null */
+  var PV = null;
+  function mine(path) { return !!PV && String(path).indexOf(PV.doc + ".") === 0; }
+  function pe(path) { return mine(path) ? ' data-pv-edit="' + a(path) + '"' : ""; }
+  function pv(path, html) { return mine(path) ? "<span" + pe(path) + ">" + html + "</span>" : html; }
+  function pit(path, name, nomove) { return mine(path) ? ' data-pv-item="' + a(path) + '" data-pv-name="' + a(name || "") + '"' + (nomove ? " data-pv-nomove" : "") : ""; }
+  function plist(path, add) { return mine(path) ? ' data-pv-list="' + a(path) + '" data-pv-add="' + a(add) + '"' : ""; }
   function dataIt(iso) {
     var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ""));
     if (!m) return "";
@@ -169,7 +177,7 @@
   var STORIA_PAGES = ["storia.html", "archivio-foto.html", "almanacco.html", "la-piazza-arretrati.html"];
   function header(C, current) {
     var S = C.sito || {}, items = menuItems(C);
-    var links = items.filter(function (m) { return m.mostra && m.pagina !== "tesseramento.html"; }).map(function (m) { return [t(m.nome), m.pagina]; });
+    var links = items.map(function (m, i) { return [pv("sito.menu." + i + ".nome", t(m.nome)), m.pagina, m]; }).filter(function (l) { return l[2].mostra && l[1] !== "tesseramento.html"; });
     var socio = items.filter(function (m) { return m.pagina === "tesseramento.html"; })[0];
     return '<a class="skip" href="#contenuto">Vai al contenuto</a>\n<header class="site-header">\n<div class="wrap header-row">\n' +
       '<a class="brand" href="index.html" aria-label="Pro Loco Fabbrico, home">\n<img src="' + LOGO + '" alt="" width="78" height="60">\n' +
@@ -177,7 +185,7 @@
       '<button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu">' + I.menu + "</button>\n" +
       '<nav class="nav" id="menu" aria-label="Menu principale">\n' +
       links.map(function (l) { return '<a href="' + l[1] + '"' + (l[1] === current || (l[1] === "storia.html" && STORIA_PAGES.indexOf(current) !== -1) ? ' aria-current="page"' : "") + ">" + l[0] + "</a>"; }).join("\n") + "\n" +
-      socialIcons(S, "nav-social") + (socio.mostra ? '\n<a class="btn btn-sky" href="tesseramento.html"' + (current === "tesseramento.html" ? ' aria-current="page"' : "") + ">" + t(socio.nome) + "</a>" : "") + "\n</nav>\n</div>\n</header>";
+      socialIcons(S, "nav-social") + (socio.mostra ? '\n<a class="btn btn-sky" href="tesseramento.html"' + (current === "tesseramento.html" ? ' aria-current="page"' : "") + ">" + pv("sito.menu." + items.indexOf(socio) + ".nome", t(socio.nome)) + "</a>" : "") + "\n</nav>\n</div>\n</header>";
   }
 
   function newsletterForm() {
@@ -196,9 +204,9 @@
     }
     return '<div class="foot-head">\n<a class="foot-brand" href="index.html"><img src="' + LOGO + '" alt="" width="56" height="60"><span><strong>Pro Loco Fabbrico APS</strong><small>Associazione di Promozione Sociale</small></span></a>\n' +
       '<div class="foot-social"><span>Seguici</span>' + socialIcons(S, "social-pills") + "</div>\n</div>\n" +
-      '<div class="footer-info">\n' + item("pin", "Sede", t(S.sede), mapsLink("Pro Loco " + (S.sede || "Fabbrico"))) + "\n" +
-      item("phone", "Telefono", t(S.telefono), tel.length > 5 ? "tel:" + tel : "") + "\n" +
-      item("mail", "Email", t(S.email), S.email ? "mailto:" + a(S.email) : "") + "\n</div>\n" +
+      '<div class="footer-info">\n' + item("pin", "Sede", pv("sito.sede", t(S.sede)), mapsLink("Pro Loco " + (S.sede || "Fabbrico"))) + "\n" +
+      item("phone", "Telefono", pv("sito.telefono", t(S.telefono)), tel.length > 5 ? "tel:" + tel : "") + "\n" +
+      item("mail", "Email", pv("sito.email", t(S.email)), S.email ? "mailto:" + a(S.email) : "") + "\n</div>\n" +
       '<div class="legal">\n<span>© ' + (C._anno || new Date().getFullYear()) + " Pro Loco Fabbrico APS</span>\n" +
       '<span><a href="contatti.html">Newsletter</a> · <a href="trasparenza.html">Trasparenza</a> · <a href="privacy.html">Privacy e cookie</a> · <a href="admin.html">Area riservata</a></span>\n</div>';
   }
@@ -207,12 +215,14 @@
     return '<footer class="site-footer" id="contatti">\n<div class="wrap">\n' + slot("footer", footerSlot(C)) + "\n</div>\n</footer>";
   }
 
-  function postCard(p, extra, ctx) {
+  function postCard(p, extra, ctx, path) {
     var key = CAT[p.categoria] || "notizie";
     var url = mediaUrl(ctx, p.file) || safeUrl(p.link) || "archivio.html";
-    return '<a class="post reveal' + (extra || "") + '" href="' + a(url) + '" data-cat="' + key + '">\n<span class="meta"><span>' + dataIt(p.data) +
-      '</span><span class="pill">' + t(p.categoria) + "</span></span>\n<h3>" + t(p.titolo) + "</h3>\n<p>" + t(p.riassunto) + '</p>\n<span class="more">Leggi ' + I.arrow + "</span>\n</a>";
+    path = path || "-";
+    return '<a class="post reveal' + (extra || "") + '" href="' + a(url) + '" data-cat="' + key + '"' + pit(path, p.titolo, true) + '>\n<span class="meta"><span>' + dataIt(p.data) +
+      '</span><span class="pill">' + t(p.categoria) + "</span></span>\n<h3" + pe(path + ".titolo") + ">" + t(p.titolo) + "</h3>\n<p" + pe(path + ".riassunto") + ">" + t(p.riassunto) + '</p>\n<span class="more">Leggi ' + I.arrow + "</span>\n</a>";
   }
+  function postPath(C, p) { var i = arr((C.articoli || {}).articoli).indexOf(p); return i < 0 ? "" : "articoli.articoli." + i; }
   function sortedPosts(C) {
     return arr((C.articoli || {}).articoli).slice().sort(function (x, y) { return String(y.data || "").localeCompare(String(x.data || "")); });
   }
@@ -232,10 +242,10 @@
   function heroSlot(C) {
     var S = C.sito || {}, ASS = C.associazione || {}, nx = nextInfo(C);
     var btn = nx ? '<a class="btn btn-sky" href="#prossimo">Il prossimo evento ' + I.arrow + "</a>" : '<a class="btn btn-sky" href="eventi.html">Il calendario ' + I.arrow + "</a>";
-    var sticker = nx ? '<a class="sticker" href="#prossimo"><small>Prossimo evento</small><strong>' + t(nx.N.etichetta) + "</strong></a>" : "";
-    return '<section class="hero">\n<div class="wrap hero-grid">\n<div class="hero-text">\n<span class="eyebrow light reveal">Dal ' + t(ASS.anno_fondazione) + " per il nostro paese</span>\n" +
-      '<h1 class="reveal d1">' + t(S.hero_titolo) + ' <span class="accent">' + t(S.hero_titolo_colorato) + "</span></h1>\n" +
-      '<p class="lead reveal d2">' + t(S.hero_testo) + "</p>\n" +
+    var sticker = nx ? '<a class="sticker" href="#prossimo"><small>Prossimo evento</small><strong' + pe("prossimo.etichetta") + ">" + t(nx.N.etichetta) + "</strong></a>" : "";
+    return '<section class="hero">\n<div class="wrap hero-grid">\n<div class="hero-text">\n<span class="eyebrow light reveal">Dal ' + pv("associazione.anno_fondazione", t(ASS.anno_fondazione)) + " per il nostro paese</span>\n" +
+      '<h1 class="reveal d1">' + pv("sito.hero_titolo", t(S.hero_titolo)) + ' <span class="accent"' + pe("sito.hero_titolo_colorato") + ">" + t(S.hero_titolo_colorato) + "</span></h1>\n" +
+      '<p class="lead reveal d2"' + pe("sito.hero_testo") + ">" + t(S.hero_testo) + "</p>\n" +
       '<div class="actions reveal d3">\n' + btn + '\n<a class="btn btn-ghost" href="tesseramento.html">Diventa socio</a>\n</div>\n' +
       '<div class="hero-social reveal d3"><span>Seguici</span>' + socialIcons(S, "social-pills") + "</div>\n</div>\n" +
       '<div class="hero-art reveal d2">\n<div class="arch"><img src="' + LOGO + '" alt="Logo della Pro Loco Fabbrico" width="440" height="340"></div>\n' + sticker + "\n</div>\n</div>\n</section>";
@@ -260,10 +270,10 @@
     var cd = nx.start ? '<div class="countdown reveal d2" data-target="' + nx.start.iso + '">\n<div><b data-unit="d">–</b><small>giorni</small></div>\n<div><b data-unit="h">–</b><small>ore</small></div>\n<div><b data-unit="m">–</b><small>minuti</small></div>\n<div><b data-unit="s">–</b><small>secondi</small></div>\n</div>' : "";
     var dl = big ? '<a class="btn btn-outline" href="' + a(big) + '" download>' + I.download + " Locandina</a>" : "";
     return '<section class="section next" id="prossimo">\n<div class="wrap next-grid' + (big ? "" : " no-poster") + '">\n' + poster + '\n<div class="next-info">\n' +
-      '<span class="eyebrow reveal">Prossimo evento</span>\n<h2 class="reveal d1">' + t(N.titolo) + " <span>" + t(N.titolo_colorato) + "</span></h2>\n" +
-      '<div class="when reveal d2">\n<div><small>Quando</small><strong>' + t(nx.giorno) + "</strong><span>" + t(nx.orario) + "</span></div>\n" +
-      "<div><small>Dove</small><strong>" + t(N.luogo) + "</strong><span>" + t(N.comune) + "</span></div>\n" +
-      "<div><small>Com’è</small><strong>" + t(N.tipo) + "</strong></div>\n</div>\n" + cd + '\n<div class="actions reveal d3">\n' +
+      '<span class="eyebrow reveal">Prossimo evento</span>\n<h2 class="reveal d1">' + pv("prossimo.titolo", t(N.titolo)) + " <span" + pe("prossimo.titolo_colorato") + ">" + t(N.titolo_colorato) + "</span></h2>\n" +
+      '<div class="when reveal d2">\n<div><small>Quando</small><strong' + pe("prossimo.giorno") + ">" + t(nx.giorno) + "</strong><span" + pe("prossimo.orario") + ">" + t(nx.orario) + "</span></div>\n" +
+      "<div><small>Dove</small><strong" + pe("prossimo.luogo") + ">" + t(N.luogo) + "</strong><span" + pe("prossimo.comune") + ">" + t(N.comune) + "</span></div>\n" +
+      "<div><small>Com’è</small><strong" + pe("prossimo.tipo") + ">" + t(N.tipo) + "</strong></div>\n</div>\n" + cd + '\n<div class="actions reveal d3">\n' +
       '<a class="btn btn-navy" href="' + maps + '">' + I.pin + " Come arrivare</a>\n" + dl + "\n</div>\n" +
       '<div class="follow reveal">\n<span>Foto e aggiornamenti della serata:</span>\n<div class="follow-links">\n' +
       (safeUrl(S.instagram) ? '<a href="' + a(S.instagram) + '">' + I.camera + " Instagram</a>\n" : "") +
@@ -275,7 +285,8 @@
     var EV = C.eventi || {}, events = arr(EV.eventi), LOT = C.lotteria || {}, DIR = C.direttivo || {}, ASS = C.associazione || {};
     var members = arr(DIR.cariche).length + arr(DIR.consiglieri).length;
     var cards = events.map(function (ev, i) {
-      return '<article class="event ' + (COLORE[ev.colore] || "") + " reveal" + (i % 2 ? " d1" : "") + '">\n<span class="month">' + t(ev.mese) + "</span>\n<h3>" + t(ev.titolo) + "</h3>\n<p>" + t(ev.testo) + "</p>\n" +
+      var ep = "eventi.eventi." + i;
+      return '<article class="event ' + (COLORE[ev.colore] || "") + " reveal" + (i % 2 ? " d1" : "") + '"' + pit(ep, ev.titolo) + '>\n<span class="month"' + pe(ep + ".mese") + ">" + t(ev.mese) + "</span>\n<h3" + pe(ep + ".titolo") + ">" + t(ev.titolo) + "</h3>\n<p" + pe(ep + ".testo") + ">" + t(ev.testo) + "</p>\n" +
         (ev.da_definire ? '<span class="pill pill-red">Da definire</span>\n' : "") + "</article>";
     }).join("\n");
     return '<section class="section' + (page ? " tight" : "") + '" id="eventi">\n<div class="wrap">\n<div class="stats">\n' +
@@ -284,7 +295,7 @@
       '<div class="stat reveal d2"><strong>' + members + "</strong><span>volontari nel direttivo</span></div>\n" +
       '<div class="stat reveal d3"><strong>' + t(ASS.anno_fondazione) + "</strong><span>l’anno in cui siamo nati</span></div>\n</div>\n" +
       (page ? "" : '<div class="section-head">\n<div class="reveal"><span class="eyebrow">Calendario ' + t(EV.anno) + "</span><h2>Un anno di feste.</h2></div>\n" +
-      '<p class="reveal d1">' + t(EV.sottotitolo) + "</p>\n</div>\n") + '<div class="events">\n' + cards + "\n</div>\n</div>\n</section>";
+      '<p class="reveal d1"' + pe("eventi.sottotitolo") + ">" + t(EV.sottotitolo) + "</p>\n</div>\n") + '<div class="events"' + plist("eventi.eventi", "Aggiungi evento") + '>\n' + cards + "\n</div>\n</div>\n</section>";
   }
 
   /* pagina eventi: gli album delle foto degli eventi già fatti */
@@ -303,8 +314,8 @@
     var al = visibleAlbums(C);
     if (opt.max) al = al.slice(0, opt.max);
     if (!al.length) return "";
-    return '<section class="section' + (opt.home ? "" : " tight") + '" id="' + (opt.home ? "foto-eventi" : "foto") + '">\n<div class="wrap">\n<div class="section-head">\n<div class="reveal"><span class="eyebrow">Foto degli eventi</span><h2' + (opt.preview ? ' data-pv-edit="foto_titolo"' : "") + ">" + t(opt.titolo || "Com’è andata.") + "</h2></div>\n" +
-      '<p class="reveal d1"' + (opt.preview ? ' data-pv-edit="foto_testo"' : "") + ">" + t(opt.testo || "Una selezione di foto per ogni evento. Le apri, le sfogli con le frecce e le scarichi.") + '</p>\n</div>\n<div class="albums">\n' +
+    return '<section class="section' + (opt.home ? "" : " tight") + '" id="' + (opt.home ? "foto-eventi" : "foto") + '">\n<div class="wrap">\n<div class="section-head">\n<div class="reveal"><span class="eyebrow">Foto degli eventi</span><h2' + pe("sito.home_foto_titolo") + ">" + t(opt.titolo || "Com’è andata.") + "</h2></div>\n" +
+      '<p class="reveal d1"' + pe("sito.home_foto_testo") + ">" + t(opt.testo || "Una selezione di foto per ogni evento. Le apri, le sfogli con le frecce e le scarichi.") + '</p>\n</div>\n<div class="albums">\n' +
       al.map(function (x) {
         return '<a class="album reveal" href="foto-eventi.html#c=' + a(x.k) + '">\n<div class="album-mosaic">' + arr(x.cover).map(function (id) {
           return '<img src="' + ARCH + "eventi/mini/" + a(id) + '.jpg" alt="" loading="lazy" decoding="async" width="400" height="267">'; }).join("") + "</div>\n" +
@@ -364,10 +375,10 @@
   }
   /* ctx.preview: anteprima dell'area riservata, con anche le parti nascoste (sbiadite) da poter rimettere */
   function homeSlot(C, ctx) {
-    var S = C.sito || {}, pv = !!(ctx && ctx.preview);
+    var S = C.sito || {}, pv = !!(PV && PV.home);
     return homeBlocks(C).filter(function (b) { return pv || b.mostra; }).map(function (b) {
       var h = b.k === "prossimo" ? nextSlot(C, ctx)
-        : b.k === "foto" ? albumsSlot(C, { home: true, max: Math.max(1, +S.home_foto_album || 3), titolo: S.home_foto_titolo, testo: S.home_foto_testo, preview: pv })
+        : b.k === "foto" ? albumsSlot(C, { home: true, max: Math.max(1, +S.home_foto_album || 3), titolo: S.home_foto_titolo, testo: S.home_foto_testo })
         : exploreSlot(C, pv);
       if (!pv) return h;
       if (!h) h = '<section class="section"><div class="wrap"><p class="muted">' + (b.k === "prossimo" ? "Nessun prossimo evento in programma: questa parte ora non si vede." : "Niente da mostrare per ora.") + "</p></div></section>";
@@ -378,17 +389,17 @@
     var defs = {}, items = menuItems(C), mpos = {};
     cardDefs(C).forEach(function (d) { defs[d.pagina] = d; });
     items.forEach(function (m) { mpos[m.pagina] = m; });
-    var cards = homeCards(C).filter(function (x) { return pv || x.mostra; }).map(function (x) {
+    var cards = homeCards(C).map(function (x, i) { x._i = i; return x; }).filter(function (x) { return pv || x.mostra; }).map(function (x) {
       var d = defs[x.pagina], m = mpos[x.pagina];
       var label = x.etichetta || (m && m.pagina !== "tesseramento.html" ? t(m.nome) : d.etichetta);
-      return [COLORI[x.colore], x.pagina, x.etichetta ? t(x.etichetta) : label, x.titolo ? t(x.titolo) : d.titolo, x.testo ? t(x.testo) : d.testo, x.link ? t(x.link) : d.link, x.mostra];
+      return [COLORI[x.colore], x.pagina, x.etichetta ? t(x.etichetta) : label, x.titolo ? t(x.titolo) : d.titolo, x.testo ? t(x.testo) : d.testo, x.link ? t(x.link) : d.link, x.mostra, x._i];
     });
     if (!cards.length) return "";
-    var ed = function (pg, f) { return pv ? ' data-pv-edit="card:' + a(pg) + ":" + f + '"' : ""; };
-    return '<section class="section" id="esplora">\n<div class="wrap">\n<div class="section-head">\n<div class="reveal"><span class="eyebrow">Scegli cosa cercare</span><h2' + (pv ? ' data-pv-edit="schede_titolo"' : "") + ">" + t((C.sito || {}).home_schede_titolo || "Tutto il resto.") + '</h2></div>\n</div>\n<div class="events explore">\n' +
+    var ed = function (i, f) { return pv ? pe("sito.home_schede." + i + "." + f) : ""; };
+    return '<section class="section" id="esplora">\n<div class="wrap">\n<div class="section-head">\n<div class="reveal"><span class="eyebrow">Scegli cosa cercare</span><h2' + (pv ? pe("sito.home_schede_titolo") : "") + ">" + t((C.sito || {}).home_schede_titolo || "Tutto il resto.") + '</h2></div>\n</div>\n<div class="events explore">\n' +
       cards.map(function (c, i) {
         var tag = pv ? "div" : "a";
-        return "<" + tag + ' class="event ' + c[0] + " reveal" + (i % 2 ? " d1" : "") + (pv && !c[6] ? " pv-off" : "") + '"' + (pv ? ' data-pv-card="' + a(c[1]) + '"' : ' href="' + c[1] + '"') + ">\n<span class=\"month\"" + ed(c[1], "etichetta") + ">" + c[2] + "</span>\n<h3" + ed(c[1], "titolo") + ">" + c[3] + "</h3>\n<p" + ed(c[1], "testo") + ">" + c[4] + '</p>\n<span class="go"><span' + ed(c[1], "link") + ">" + c[5] + "</span> " + I.arrow + "</span>\n</" + tag + ">";
+        return "<" + tag + ' class="event ' + c[0] + " reveal" + (i % 2 ? " d1" : "") + (pv && !c[6] ? " pv-off" : "") + '"' + (pv ? ' data-pv-card="' + a(c[1]) + '"' : ' href="' + c[1] + '"') + ">\n<span class=\"month\"" + ed(c[7], "etichetta") + ">" + c[2] + "</span>\n<h3" + ed(c[7], "titolo") + ">" + c[3] + "</h3>\n<p" + ed(c[7], "testo") + ">" + c[4] + '</p>\n<span class="go"><span' + ed(c[7], "link") + ">" + c[5] + "</span> " + I.arrow + "</span>\n</" + tag + ">";
       }).join("\n") + "\n</div>\n</div>\n</section>";
   }
 
@@ -396,7 +407,7 @@
     var LOT = C.lotteria || {};
     var actions = home ? '<div class="actions">\n<a class="btn btn-sky" href="lotteria.html#estrazione">Numeri estratti ' + I.arrow + '</a>\n<a class="btn btn-ghost" href="lotteria.html#premi">Tutti i premi</a>\n</div>' : "";
     var anno = String(LOT.anno || "").trim();
-    var title = home ? "Lotteria di Idea Verde" : anno ? "Edizione " + t(anno) : "Prossima edizione";
+    var title = home ? "Lotteria di Idea Verde" : anno ? "Edizione " + pv("lotteria.anno", t(anno)) : "Prossima edizione";
     var text = home ? "L’intero incasso viene ripartito tra le associazioni di volontariato di Fabbrico. I premi li offrono artisti, negozi e artigiani del paese."
       : anno ? "I biglietti si trovano nei negozi e nelle attività di Fabbrico. L’elenco dei premi " + t(anno) + " sarà pubblicato qui prima dell’inizio della vendita."
       : "Date, vendita dei biglietti ed estrazione della prossima edizione le comunicheremo più avanti, qui sul sito e sui social. Intanto qui sotto trovi i premi e i numeri vincenti dell’ultima edizione.";
@@ -406,8 +417,8 @@
   }
   /* i dati della prossima edizione compaiono solo quando sono decisi (anno compilato nell'area riservata) */
   function stub(LOT, anno) {
-    if (!anno) return '<dl>\n<div><dt>Prossima edizione</dt><dd>Date in arrivo</dd></div>\n<div><dt>Ultima estrazione</dt><dd>' + t(LOT.premi_anno) + "</dd></div>\n</dl>";
-    var rows = [["Biglietti", LOT.inizio_vendita ? "Da " + t(LOT.inizio_vendita) + " nei negozi di Fabbrico" : ""], ["Prezzo", t(LOT.prezzo)], ["Estrazione", t(LOT.estrazione)]]
+    if (!anno) return '<dl>\n<div><dt>Prossima edizione</dt><dd>Date in arrivo</dd></div>\n<div><dt>Ultima estrazione</dt><dd>' + pv("lotteria.premi_anno", t(LOT.premi_anno)) + "</dd></div>\n</dl>";
+    var rows = [["Biglietti", LOT.inizio_vendita ? "Da " + pv("lotteria.inizio_vendita", t(LOT.inizio_vendita)) + " nei negozi di Fabbrico" : ""], ["Prezzo", pv("lotteria.prezzo", t(LOT.prezzo))], ["Estrazione", pv("lotteria.estrazione", t(LOT.estrazione))]]
       .filter(function (r) { return String(r[1]).trim(); });
     return "<dl>\n" + rows.map(function (r) { return "<div><dt>" + r[0] + "</dt><dd>" + r[1] + "</dd></div>"; }).join("\n") + "\n</dl>";
   }
@@ -417,7 +428,7 @@
   }
 
   function newsSlot(C, ctx) {
-    var posts = sortedPosts(C).slice(0, 3).map(function (p, i) { return postCard(p, " d" + i, ctx); }).join("\n");
+    var posts = sortedPosts(C).slice(0, 3).map(function (p, i) { return postCard(p, " d" + i, ctx, postPath(C, p)); }).join("\n");
     return '<section class="section tight" id="notizie">\n<div class="wrap">\n<div class="section-head">\n<div class="reveal"><span class="eyebrow">Bacheca</span><h2>Ultimi articoli</h2></div>\n' +
       '<a class="btn btn-outline reveal d1" href="archivio.html">Tutti gli articoli ' + I.arrow + "</a>\n</div>\n" + '<div class="posts">\n' + posts + "\n</div>\n</div>\n</section>";
   }
@@ -445,28 +456,30 @@
   }
   function piazzaSlot(C, ctx) {
     var PZ = C.piazza || {}, link = safeUrl(PZ.link);
-    var tags = arr(PZ.sezioni).map(function (x) { return '<span class="pill">' + t(x) + "</span>"; }).join("");
+    var tags = arr(PZ.sezioni).map(function (x, i) { return '<span class="pill"' + pe("piazza.sezioni." + i) + ">" + t(x) + "</span>"; }).join("");
     return '<section class="section tight" id="lapiazza">\n<div class="wrap">\n<div class="piazza lp reveal">\n' + piazzaCover(C, ctx) + "\n" +
-      '<div class="copy">\n' + (PZ.ultimo_numero && PZ.copertina ? '<span class="eyebrow">Ultimo numero</span>\n<h2 class="lp-num">' + t(PZ.ultimo_numero) + "</h2>" :
-        '<span class="eyebrow">Il giornale del paese</span>\n' + piazzaLogo("big")) + "\n<p>" + t(PZ.testo) + "</p>\n" +
+      '<div class="copy">\n' + (PZ.ultimo_numero && PZ.copertina ? '<span class="eyebrow">Ultimo numero</span>\n<h2 class="lp-num"' + pe("piazza.ultimo_numero") + ">" + t(PZ.ultimo_numero) + "</h2>" :
+        '<span class="eyebrow">Il giornale del paese</span>\n' + piazzaLogo("big")) + "\n<p" + pe("piazza.testo") + ">" + t(PZ.testo) + "</p>\n" +
       '<div class="tags">' + tags + '</div>\n<div class="row">\n<a class="btn btn-lp" href="' + a(link || "#") + '">Leggi La Piazza online ' + I.arrow + "</a>\n" +
       '<span class="lp-when">' +
-      "<span><strong>Prossima uscita:</strong> " + t(PZ.prossima_uscita) + '</span><a href="la-piazza-arretrati.html">I numeri arretrati dal 2014 ' + I.arrow + "</a></span>\n</div>\n</div>\n</div>\n</div>\n</section>";
+      "<span><strong>Prossima uscita:</strong> " + pv("piazza.prossima_uscita", t(PZ.prossima_uscita)) + '</span><a href="la-piazza-arretrati.html">I numeri arretrati dal 2014 ' + I.arrow + "</a></span>\n</div>\n</div>\n</div>\n</div>\n</section>";
   }
 
   function aboutSlot(C, ctx, page) {
     var ASS = C.associazione || {}, DIR = C.direttivo || {}, S = C.sito || {};
-    var board = arr(DIR.cariche).map(function (m) {
-      return '<div class="member"><span class="avatar" aria-hidden="true">' + t(initials(m.nome)) + "</span><span><small>" + t(m.ruolo) + "</small><strong>" + t(m.nome) + "</strong></span></div>";
+    var board = arr(DIR.cariche).map(function (m, i) {
+      var mp = "direttivo.cariche." + i;
+      return '<div class="member"' + pit(mp, m.nome) + '><span class="avatar" aria-hidden="true">' + t(initials(m.nome)) + "</span><span><small" + pe(mp + ".ruolo") + ">" + t(m.ruolo) + "</small><strong" + pe(mp + ".nome") + ">" + t(m.nome) + "</strong></span></div>";
     }).join("\n");
     var council = arr(DIR.consiglieri).filter(Boolean);
+    var councilHtml = mine("direttivo.consiglieri") ? arr(DIR.consiglieri).map(function (n, i) { return pv("direttivo.consiglieri." + i, t(n)); }).join(", ") : t(council.join(", "));
     return '<section class="section tight" id="associazione">\n<div class="wrap about">\n<div class="text">\n' + (page ? "" : '<span class="eyebrow reveal">Chi siamo</span>\n' +
-      '<h2 class="reveal d1">Un gruppo di volontari, aperto a tutti.</h2>\n') + '<p class="reveal">' + t(ASS.testo) + "</p>\n" + '<p class="small reveal">' + t(ASS.nota) + "</p>\n" +
-      '<h3 class="board-title reveal">Il consiglio direttivo</h3>\n<div class="board reveal">\n' + board + "\n</div>\n" +
-      (council.length ? '<p class="council reveal"><strong>Consiglieri:</strong> ' + t(council.join(", ")) + ".</p>\n" : "") +
-      ((C.direttivo || {}).mandato ? '<p class="council reveal">' + t(C.direttivo.mandato) + "</p>\n" : "") +
+      '<h2 class="reveal d1">Un gruppo di volontari, aperto a tutti.</h2>\n') + '<p class="reveal"' + pe("associazione.testo") + ">" + t(ASS.testo) + "</p>\n" + '<p class="small reveal"' + pe("associazione.nota") + ">" + t(ASS.nota) + "</p>\n" +
+      '<h3 class="board-title reveal">Il consiglio direttivo</h3>\n<div class="board reveal"' + plist("direttivo.cariche", "Aggiungi carica") + '>\n' + board + "\n</div>\n" +
+      (council.length ? '<p class="council reveal"><strong>Consiglieri:</strong> ' + councilHtml + ".</p>\n" : "") +
+      ((C.direttivo || {}).mandato || mine("direttivo.mandato") ? '<p class="council reveal"' + pe("direttivo.mandato") + ">" + t((C.direttivo || {}).mandato) + "</p>\n" : "") +
       (page ? '<p class="reveal"><a class="btn btn-outline" href="trasparenza.html">Statuto e documenti ' + I.arrow + "</a></p>\n" : "") + "</div>\n" +
-      '<aside class="join reveal d2" id="socio">\n<h3>Diventa socio o volontario</h3>\n<ol><li>Compila la domanda di adesione online</li><li>Vieni in sede o a uno degli eventi del tesseramento, che comunicheremo</li><li>Versa la quota annuale di ' + t(S.quota) + ", ritira la tessera e firma il modulo</li></ol>\n" +
+      '<aside class="join reveal d2" id="socio">\n<h3>Diventa socio o volontario</h3>\n<ol><li>Compila la domanda di adesione online</li><li>Vieni in sede o a uno degli eventi del tesseramento, che comunicheremo</li><li>Versa la quota annuale di ' + pv("sito.quota", t(S.quota)) + ", ritira la tessera e firma il modulo</li></ol>\n" +
       "<p>Possono iscriversi anche i non residenti, come soci ordinari o sostenitori. Vuoi solo dare una mano? Puoi entrare come volontario anche senza essere socio.</p>\n" +
       '<a class="btn btn-navy" href="tesseramento.html">Compila il modulo ' + I.arrow + "</a>\n</aside>\n</div>\n</section>";
   }
@@ -539,13 +552,14 @@
       'Preferisci la carta? <a href="documenti/modulo-adesione-socio.pdf" download>Scarica il modulo (PDF)</a>.</p>\n' + fees(C) + form + "\n</div>\n</section>";
   }
 
-  function docRow(d, ctx) {
+  function docRow(d, ctx, path) {
     var url = mediaUrl(ctx, d.file) || safeUrl(d.link);
-    return '<a class="doc" href="' + a(url || "trasparenza.html") + '"><span class="ico-box">' + I.doc + "</span><span>" + t(d.titolo) + '</span><span class="kind">' + (url ? "PDF" : "Da caricare") + "</span></a>";
+    path = path || "-";
+    return '<a class="doc" href="' + a(url || "trasparenza.html") + '"' + pit(path, d.titolo) + '><span class="ico-box">' + I.doc + "</span><span" + pe(path + ".titolo") + ">" + t(d.titolo) + '</span><span class="kind">' + (url ? "PDF" : "Da caricare") + "</span></a>";
   }
   function docsSlot(C, ctx, page) {
-    var rows = arr((C.documenti || {}).documenti).map(function (d) { return docRow(d, ctx); }).join("\n");
-    if (page) return '<div class="doc-list reveal">\n' + rows + "\n</div>";
+    var rows = arr((C.documenti || {}).documenti).map(function (d, i) { return docRow(d, ctx, "documenti.documenti." + i); }).join("\n");
+    if (page) return '<div class="doc-list reveal"' + plist("documenti.documenti", "Aggiungi documento") + '>\n' + rows + "\n</div>";
     return '<section class="section" id="trasparenza">\n<div class="wrap docs">\n<div class="reveal">\n<span class="eyebrow">Trasparenza</span>\n<h2>Documenti dell’associazione.</h2>\n' +
       '<p class="lead">Bilanci, rendiconti e contributi pubblici ricevuti, come previsto per gli enti del Terzo settore.</p>\n</div>\n<div class="doc-list reveal d1">\n' + rows + "\n</div>\n</div>\n</section>";
   }
@@ -563,16 +577,16 @@
     var S = C.sito || {}, PZ = C.piazza || {};
     var maps = "https://www.google.com/maps/search/?api=1&amp;query=" + encodeURIComponent("Pro Loco " + (S.sede || "Fabbrico")).replace(/%20/g, "+");
     var tel = String(S.telefono || "").replace(/[^0-9+]/g, "");
-    var info = [["mail", "Email", t(S.email), S.email ? "mailto:" + a(S.email) : ""], ["phone", "Telefono", t(S.telefono), tel.length > 5 ? "tel:" + tel : ""],
-      ["pin", "Sede", t(S.sede), maps]];
-    var social = [["camera", "Instagram", S.instagram_nome, S.instagram], ["people", "Facebook", S.facebook_nome, S.facebook], ["news", "La Piazza", "Il giornale del paese", PZ.link]];
+    var info = [["mail", "Email", pv("sito.email", t(S.email)), S.email ? "mailto:" + a(S.email) : ""], ["phone", "Telefono", pv("sito.telefono", t(S.telefono)), tel.length > 5 ? "tel:" + tel : ""],
+      ["pin", "Sede", pv("sito.sede", t(S.sede)), maps]];
+    var social = [["camera", "Instagram", pv("sito.instagram_nome", t(S.instagram_nome)), S.instagram], ["people", "Facebook", pv("sito.facebook_nome", t(S.facebook_nome)), S.facebook], ["news", "La Piazza", "Il giornale del paese", PZ.link]];
     function card(ico, label, value, href, i) {
       var inner = '<span class="ico-box">' + (I[ico] || I.doc) + "</span><span><small>" + label + "</small><strong>" + value + "</strong></span>";
       return href ? '<a class="info-card reveal d' + (i % 4) + '" href="' + href + '">' + inner + "</a>" : '<div class="info-card reveal d' + (i % 4) + '">' + inner + "</div>";
     }
     return '<div class="info-grid">\n' + info.map(function (x, i) { return card(x[0], x[1], x[2], x[3], i); }).join("\n") + "\n</div>\n" +
       '<section>\n<span class="eyebrow reveal">Social</span>\n<h2 class="title reveal">Seguici.</h2>\n<div class="info-grid">\n' +
-      social.filter(function (x) { return safeUrl(x[3]); }).map(function (x, i) { return card(x[0], x[1], t(x[2]), a(x[3]), i); }).join("\n") + "\n</div>\n</section>\n" +
+      social.filter(function (x) { return safeUrl(x[3]); }).map(function (x, i) { return card(x[0], x[1], x[2], a(x[3]), i); }).join("\n") + "\n</div>\n</section>\n" +
       prestitoBox(C) + "\n" +
       '<section class="nl-card on-dark reveal">\n<span class="eyebrow light">Newsletter</span>\n<h2 class="title">Le novità nella tua email.</h2>\n' + newsletterForm() + "\n</section>";
   }
@@ -720,24 +734,25 @@
       if (!years.length || years[years.length - 1][0] !== y) years.push([y, []]);
       years[years.length - 1][1].push(p);
     });
-    return '<div class="filters" role="group" aria-label="Filtra per categoria">\n' + filters + "\n</div>\n" +
-      years.map(function (y) { return '<section class="year"><h2>' + t(y[0]) + '</h2><div class="timeline">' + y[1].map(function (p) { return postCard(p, "", ctx); }).join("\n") + "</div></section>"; }).join("\n");
+    return '<div class="filters" role="group" aria-label="Filtra per categoria"' + plist("articoli.articoli", "Nuovo articolo") + '>\n' + filters + "\n</div>\n" +
+      years.map(function (y) { return '<section class="year"><h2>' + t(y[0]) + '</h2><div class="timeline">' + y[1].map(function (p) { return postCard(p, "", ctx, postPath(C, p)); }).join("\n") + "</div></section>"; }).join("\n");
   }
 
   function lotteryPageSlot(C) {
     var LOT = C.lotteria || {}, S = C.sito || {};
     var nums = arr(LOT.numeri_estratti).map(function (n) { return String(n).trim(); }).filter(Boolean);
     var estr = nums.length
-      ? '<ol class="numbers">' + nums.map(function (n, i) { return "<li><small>" + (i + 1) + "° premio</small><b>" + t(n) + "</b></li>"; }).join("") + "</ol>"
+      ? '<ol class="numbers">' + nums.map(function (n, i) { return "<li><small>" + (i + 1) + "° premio</small><b" + pe("lotteria.numeri_estratti." + i) + ">" + t(n) + "</b></li>"; }).join("") + "</ol>"
       : '<p class="box reveal">I numeri vincenti verranno pubblicati qui subito dopo l’estrazione. Per informazioni sul ritiro dei premi scrivi a <a href="mailto:' + a(S.email) + '?subject=Lotteria%20Idea%20Verde">' + t(S.email) + "</a>.</p>";
     var prizes = arr(LOT.premi).map(function (p, i) {
-      return '<li class="prize"><b>' + (i + 1) + "</b><span>" + t(p.premio) + "<small>Offerto da " + t(p.offerto_da) + "</small></span>" +
-        (String(p.numero || "").trim() ? '<em class="won">N. ' + t(p.numero) + "</em>" : "") + "</li>";
+      var pp = "lotteria.premi." + i;
+      return '<li class="prize"' + pit(pp, p.premio) + "><b>" + (i + 1) + "</b><span>" + pv(pp + ".premio", t(p.premio)) + "<small>Offerto da " + pv(pp + ".offerto_da", t(p.offerto_da)) + "</small></span>" +
+        (String(p.numero || "").trim() ? '<em class="won">N. ' + pv(pp + ".numero", t(p.numero)) + "</em>" : "") + "</li>";
     }).join("\n");
     var prossima = String(LOT.anno || "").trim();
     return ticket(C, false) + (prossima || nums.length ? '\n<section id="estrazione">\n<span class="eyebrow reveal">Estrazione</span>\n<h2 class="title reveal">Numeri estratti</h2>\n' + estr + "\n</section>\n" : '\n<span id="estrazione"></span>\n') +
-      '<section id="premi">\n<span class="eyebrow reveal">Edizione ' + t(LOT.premi_anno) + '</span>\n<h2 class="title reveal">I ' + arr(LOT.premi).length + " premi dell’ultima edizione</h2>\n" + (LOT.premi_nota ? '<p class="lead reveal">' + t(LOT.premi_nota) + "</p>\n" : "") +
-      '<ol class="prizes">\n' + prizes + "\n</ol>\n</section>";
+      '<section id="premi">\n<span class="eyebrow reveal">Edizione ' + pv("lotteria.premi_anno", t(LOT.premi_anno)) + '</span>\n<h2 class="title reveal">I ' + arr(LOT.premi).length + " premi dell’ultima edizione</h2>\n" + (LOT.premi_nota || mine("lotteria.premi_nota") ? '<p class="lead reveal"' + pe("lotteria.premi_nota") + ">" + t(LOT.premi_nota) + "</p>\n" : "") +
+      '<ol class="prizes"' + plist("lotteria.premi", "Aggiungi premio") + '>\n' + prizes + "\n</ol>\n</section>";
   }
 
   function privacySlot(C) {
@@ -769,7 +784,7 @@
       desc: "Pro Loco Fabbrico APS: il prossimo evento, il calendario, la Lotteria di Idea Verde, La Piazza, il tesseramento e i contatti.",
       slots: [["hero", heroSlot], ["home", homeSlot]] },
     "eventi.html": { body: "inner", page: "eventi", title: "Calendario eventi – Pro Loco Fabbrico", desc: "Il calendario delle feste e degli eventi organizzati dalla Pro Loco a Fabbrico.",
-      hero: function (C) { var EV = C.eventi || {}; return pageHero("Calendario " + t(EV.anno), "Un anno di feste.", t(EV.sottotitolo)); },
+      hero: function (C) { var EV = C.eventi || {}; return pageHero("Calendario " + pv("eventi.anno", t(EV.anno)), "Un anno di feste.", pv("eventi.sottotitolo", t(EV.sottotitolo))); },
       content: "page-body", slots: [["eventi", function (C, ctx) { return eventsSlot(C, ctx, true) + albumsSlot(C); }]] },
     "foto-eventi.html": { body: "inner", page: "foto-eventi", title: "Foto degli eventi – Pro Loco Fabbrico",
       desc: "Le foto delle feste e degli eventi di Fabbrico: una selezione per ogni serata.",
@@ -827,11 +842,20 @@
       hero: function () { return pageHero("Documento", "Apro il documento…", "Se non si apre da solo, controlla la connessione e ricarica la pagina."); }, slots: [] },
   };
 
+  function withPreview(ctx, fn) {
+    PV = ctx && ctx.preview && ctx.preview.doc ? ctx.preview : null;
+    try { return fn(); } finally { PV = null; }
+  }
   function renderSlots(name, C, ctx) {
     var P = PAGES[name], out = {};
-    (P.slots || []).concat([["footer", footerSlot]]).forEach(function (s) { out[s[0]] = cleanLinks(s[1](C, ctx)); });
-    return out;
+    return withPreview(ctx, function () {
+      (P.slots || []).concat([["footer", footerSlot]]).forEach(function (s) { out[s[0]] = cleanLinks(s[1](C, ctx)); });
+      return out;
+    });
   }
+  /* parte alta delle pagine interne e menu, ridisegnati con i contenuti aggiornati */
+  function renderHero(name, C, ctx) { var P = PAGES[name]; return P && P.hero ? withPreview(ctx, function () { return cleanLinks(P.hero(C)); }) : ""; }
+  function renderHeader(name, C, ctx) { return withPreview(ctx, function () { return header(C, name); }); }
 
   function renderPage(name, C, ctx) {
     var P = PAGES[name], url = BASE + cleanUrl(name).slice(1), S = C.sito || {};
@@ -864,7 +888,7 @@
 
   return {
     setAsset: function (x) { ASSET = x; }, BASE: BASE, SECTIONS: SECTIONS, PAGES: PAGES, CAT: CAT, MENU: MENU, menuItems: menuItems, homeCards: homeCards, homeBlocks: homeBlocks, COLORI: COLORI, ARCH: ARCH, cleanUrl: cleanUrl, header: header,
-    renderPage: renderPage, renderSlots: renderSlots, hash: hash, mediaIds: mediaIds, placeholders: placeholders,
+    renderPage: renderPage, renderSlots: renderSlots, renderHero: renderHero, renderHeader: renderHeader, hash: hash, mediaIds: mediaIds, placeholders: placeholders,
     parseStart: parseStart, dataIt: dataIt, MODULO: MODULO, applyUpdate: applyUpdate, esc: t, attr: a, safeUrl: safeUrl, icons: I,
   };
 });

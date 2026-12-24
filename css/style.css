@@ -1048,3 +1048,16 @@ body.pv .event:hover { transform: none; }
 [data-pv-edit] { cursor: text; border-radius: 6px; outline: 1px dashed rgba(91, 170, 230, .7); outline-offset: 3px; }
 [data-pv-edit]:hover { background: rgba(91, 170, 230, .12); }
 [data-pv-edit]:focus { outline: 2px solid var(--sky); background: rgba(91, 170, 230, .16); }
+/* anteprima: voci delle liste e testi vuoti */
+body.pv [data-pv-item] { position: relative; overflow: visible; }
+body.pv [data-pv-item]:hover { outline: 2px dashed var(--sky); outline-offset: 4px; }
+.pv-item-bar { top: 0; right: 10px; transform: translateY(-55%); flex-wrap: nowrap; white-space: nowrap; padding: 3px; gap: 3px; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity .15s; }
+.pv-item-bar button { padding: 7px 10px; }
+[data-pv-item]:hover > .pv-item-bar, [data-pv-item]:focus-within > .pv-item-bar { opacity: 1; pointer-events: auto; }
+.pv-add { display: block; margin: 14px 0 0; padding: 12px 18px; border: 2px dashed var(--sky); border-radius: 14px; background: rgba(91, 170, 230, .08); color: var(--navy); font: 700 15px/1.2 var(--body); cursor: pointer; }
+.pv-add:hover { background: rgba(91, 170, 230, .2); }
+[data-pv-edit]:empty { display: inline-block; min-width: 5em; min-height: 1em; }
+[data-pv-edit]:empty::before { content: "Scrivi qui"; opacity: .45; font-weight: 400; }
+.pv-flash { animation: pvflash 1.2s ease; }
+@keyframes pvflash { 0%, 60% { box-shadow: 0 0 0 4px var(--sky); } 100% { box-shadow: none; } }
+.pv-bar, .pv-add { zoom: var(--pvz, 1); }

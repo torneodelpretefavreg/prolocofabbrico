@@ -255,7 +255,7 @@
 
   function isVisible(el) { var r = el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }
   function apply(C, data, preview) {
-    var ctx = { preview: !!preview, media: function (id) { return built[id] || data[id] || "/scarica#" + id; } };
+    var ctx = { preview: preview || null, media: function (id) { return built[id] || data[id] || "/scarica#" + id; } };
     var html = PLF.renderSlots(PAGE, C, ctx);
     Object.keys(html).forEach(function (name) {
       var el = document.querySelector('[data-slot="' + name + '"]');
@@ -267,13 +267,20 @@
       before.querySelectorAll(".reveal").forEach(function (x) { x.classList.remove("in"); });
       if (tmp.innerHTML === before.innerHTML) return;
       el.innerHTML = html[name];
-      reveal(el, preview || isVisible(el));
+      reveal(el, !!preview || isVisible(el));
     });
+    // parte alta delle pagine interne (es. anno e frase del calendario)
+    var hero = document.querySelector("main > .page-hero"), hh = PLF.renderHero ? PLF.renderHero(PAGE, C, ctx) : "";
+    if (hero && hh) {
+      var ht = document.createElement("div"); ht.innerHTML = hh;
+      var nh = ht.firstElementChild;
+      if (nh && nh.innerHTML !== hero.innerHTML) hero.innerHTML = nh.innerHTML;
+    }
     // menu: ordine e nomi salvati nell'area riservata valgono subito, senza aspettare la ricostruzione del sito
     var nav = document.querySelector(".site-header .nav");
     if (nav && PLF.header) {
       var h = document.createElement("div");
-      h.innerHTML = PLF.header(C, PAGE);
+      h.innerHTML = PLF.renderHeader ? PLF.renderHeader(PAGE, C, ctx) : PLF.header(C, PAGE);
       var nn = h.querySelector(".nav");
       if (nn) {
         nn.querySelectorAll("a[href]").forEach(function (x) { var u = x.getAttribute("href"); if (!/^(https?:|mailto:|tel:|#)/.test(u)) x.setAttribute("href", PLF.cleanUrl(u)); });
@@ -323,6 +330,20 @@
         x.classList.add("pv-card-bar");
         el.insertBefore(x, el.firstChild);
       });
+      document.querySelectorAll("[data-pv-item]").forEach(function (el) {
+        if (el.querySelector(":scope > .pv-bar")) return;
+        var x = bar((el.hasAttribute("data-pv-nomove") ? "" : b("su", "↑", "Sposta prima") + b("giu", "↓", "Sposta dopo")) + b("modifica", "Modifica", "Apri tutti i campi (date, immagini, colori…)") + b("via", "✕", "Elimina"));
+        x.classList.add("pv-item-bar");
+        el.appendChild(x);
+      });
+      document.querySelectorAll("[data-pv-list]").forEach(function (el) {
+        var nx = el.nextElementSibling;
+        if (nx && nx.classList.contains("pv-add")) return;
+        var add = document.createElement("button");
+        add.type = "button"; add.className = "pv-add"; add.setAttribute("data-pv-nuovo", el.getAttribute("data-pv-list"));
+        add.textContent = "+ " + el.getAttribute("data-pv-add");
+        el.parentNode.insertBefore(add, el.nextSibling);
+      });
       document.querySelectorAll("[data-pv-edit]").forEach(function (el) {
         el.setAttribute("contenteditable", "plaintext-only");
         if (el.contentEditable !== "plaintext-only") el.setAttribute("contenteditable", "true");
@@ -334,6 +355,8 @@
       if (e.origin !== to || e.source !== window.parent) return;
       var m = e.data || {};
       if (m.type !== "plf-preview" || !m.C) return;
+      // anteprima rimpicciolita nell'area riservata: i pulsanti restano di misura leggibile
+      document.documentElement.style.setProperty("--pvz", String(Math.min(1.6, 1 / (m.scala || 1))));
       var a = document.activeElement;
       if (a && a.isContentEditable) return; // non disturbo chi sta scrivendo
       var need = PLF.mediaIds(m.C).filter(function (id) { return !built[id] && !(id in media); });
@@ -342,25 +365,34 @@
           var x = d ? decFields(d.fields) : null; media[id] = x && /^data:image\//.test(x.data || "") ? x.data : "";
         }).catch(function () { media[id] = ""; });
       })).then(function () {
-        apply(m.C, media, true); decorate();
-        if (m.vai) { var t = document.querySelector('[data-pv-block="' + m.vai + '"],[data-pv-card="' + m.vai + '"]'); if (t) t.scrollIntoView({ block: "center" }); }
+        apply(m.C, media, m.pv || { doc: "-" }); decorate();
+        if (m.vai) {
+          var t = null;
+          document.querySelectorAll("[data-pv-block],[data-pv-card],[data-pv-item]").forEach(function (x) {
+            if ([x.getAttribute("data-pv-block"), x.getAttribute("data-pv-card"), x.getAttribute("data-pv-item")].indexOf(m.vai) !== -1) t = x;
+          });
+          if (t) { t.scrollIntoView({ block: "center" }); t.classList.add("pv-flash"); setTimeout(function () { t.classList.remove("pv-flash"); }, 1200); }
+          if (t && m.scrivi) { var f = t.querySelector("[data-pv-edit]"); if (f) f.focus(); }
+        }
       });
     });
     document.addEventListener("click", function (e) {
       var btn = e.target.closest(".pv-bar button");
       if (btn) {
         e.preventDefault(); e.stopPropagation();
-        var host = btn.closest("[data-pv-block],[data-pv-card]");
-        send({ act: btn.getAttribute("data-pv"), blocco: host.getAttribute("data-pv-block"), scheda: host.getAttribute("data-pv-card") });
+        var host = btn.closest("[data-pv-item],[data-pv-block],[data-pv-card]");
+        send({ act: btn.getAttribute("data-pv"), voce: host.getAttribute("data-pv-item"), blocco: host.getAttribute("data-pv-block"), scheda: host.getAttribute("data-pv-card") });
         return;
       }
+      var nuovo = e.target.closest("[data-pv-nuovo]");
+      if (nuovo) { e.preventDefault(); send({ act: "nuovo", lista: nuovo.getAttribute("data-pv-nuovo") }); return; }
       if (e.target.closest("[data-pv-edit]")) { e.preventDefault(); return; }
       var link = e.target.closest("a[href]");
       if (link && !e.target.closest(".lightbox")) e.preventDefault(); // in anteprima i link non portano via
     }, true);
     document.addEventListener("input", function (e) {
       var el = e.target.closest && e.target.closest("[data-pv-edit]");
-      if (el) send({ act: "testo", chiave: el.getAttribute("data-pv-edit"), valore: el.innerText.replace(/\s+/g, " ").trim() });
+      if (el) send({ act: "testo", chiave: el.getAttribute("data-pv-edit"), valore: el.textContent.replace(/\s+/g, " ").trim() });
     });
     document.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.isContentEditable) { e.preventDefault(); e.target.blur(); } });
     document.addEventListener("focusout", function (e) { if (e.target.isContentEditable) send({ act: "fine-testo" }); });

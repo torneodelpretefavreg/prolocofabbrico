@@ -296,7 +296,8 @@
   }
   function previewHtml() {
     var help = sub === "home" ? "Passa sopra a una parte per spostarla o nasconderla; clicca su un titolo o su un testo e scrivi. Un testo cancellato torna quello automatico. Sul sito va solo quando premi «Salva e pubblica»."
-      : "Così si vedrà la pagina con le modifiche non ancora salvate. Per cambiare i contenuti torna su «Modulo».";
+      : sub === "foto" ? "Così si vedono le foto sul sito. Per aggiungerle o nasconderle torna su «Modulo»."
+      : "Clicca su un testo con il bordo tratteggiato e scrivi. Passando sopra a una voce (un evento, un premio, un documento…) la sposti, la elimini o con «Modifica» apri tutti i suoi campi: date, immagini, colori. Sul sito va solo quando premi «Salva e pubblica».";
     return '<div class="pv-tools"><p class="muted small">' + help + "</p>" + seg("data-device", [["pc", "Computer"], ["tel", "Telefono"]], device) + "</div>" +
       '<div class="pv-frame' + (device === "tel" ? " tel" : "") + '"><iframe id="pv" title="Anteprima della pagina" src="' + PV_PAGE[sub] + '?anteprima=1"></iframe></div>';
   }
@@ -304,15 +305,15 @@
     var fr = $("#pv"), box = fr && fr.parentNode;
     if (!fr) return;
     if (device === "tel") { fr.style.width = ""; fr.style.height = ""; fr.style.transform = ""; return; }
-    var k = Math.min(1, box.clientWidth / 1100);
-    fr.style.width = "1100px"; fr.style.height = Math.round(box.clientHeight / k) + "px"; fr.style.transform = "scale(" + k + ")";
+    var k = Math.min(1, box.clientWidth / 1280);
+    fr.style.width = "1280px"; fr.style.height = Math.round(box.clientHeight / k) + "px"; fr.style.transform = "scale(" + k + ")";
   }
   window.addEventListener("resize", fitPreview);
-  function sendPreview(vai) {
+  function sendPreview(vai, scrivi) {
     var fr = $("#pv");
     if (!fr || !fr.contentWindow) return;
     var data = clone(C); data.storia = SNAPSHOT.storia || {};
-    fr.contentWindow.postMessage({ type: "plf-preview", C: data, vai: vai || "" }, location.origin);
+    fr.contentWindow.postMessage({ type: "plf-preview", C: data, vai: vai || "", scrivi: !!scrivi, scala: device === "tel" ? 1 : Math.min(1, fr.parentNode.clientWidth / 1280), pv: { doc: docOf(sub), home: sub === "home" } }, location.origin);
   }
   window.addEventListener("message", function (e) {
     var fr = $("#pv");
@@ -323,16 +324,19 @@
   });
   function pvAct(m) {
     var S = C.sito, L, i, x;
+    var doc = docOf(sub);
     if (m.act === "testo") {
-      var k = String(m.chiave || ""), v = String(m.valore || "").slice(0, 400), map = { foto_titolo: "home_foto_titolo", foto_testo: "home_foto_testo", schede_titolo: "home_schede_titolo" };
-      if (map[k]) S[map[k]] = v;
-      else if (/^card:/.test(k)) {
-        var p = k.split(":"); x = (S.home_schede || []).filter(function (c) { return c.pagina === p[1]; })[0];
-        if (x && ["etichetta", "titolo", "testo", "link"].indexOf(p[2]) !== -1) x[p[2]] = v;
-      }
-      markDirty("sito"); return;
+      var k = String(m.chiave || ""), v = String(m.valore || "").slice(0, 2000), w = writable(k);
+      if (!w) return;
+      if (w.line) { var lines = get(w.base) || []; lines[w.ix] = v; set(w.base, lines); } else set(k, v);
+      return;
     }
-    if (m.act === "fine-testo") { sendPreview(); return; }
+    if (m.act === "fine-testo") {
+      // le righe svuotate (es. un consigliere cancellato) spariscono dalla lista
+      Object.keys(SCHEMA).filter(function (k) { return docOf(k) === doc; }).reduce(function (a, k) { return a.concat(SCHEMA[k].fields); }, []).forEach(function (fd) { if (fd.t === "lines" && Array.isArray(C[doc][fd.n])) C[doc][fd.n] = C[doc][fd.n].filter(function (r) { return String(r).trim(); }); });
+      sendPreview(); return;
+    }
+    if (m.act === "nuovo" || m.voce) return pvList(m);
     if (m.blocco) { L = S.home_blocchi; i = L.map(function (b) { return b.k; }).indexOf(m.blocco); }
     else if (m.scheda) { L = S.home_schede; i = L.map(function (c) { return c.pagina; }).indexOf(m.scheda); }
     if (!L || i < 0) return;
@@ -351,6 +355,51 @@
       return;
     }
     markDirty("sito"); sendPreview(m.blocco || m.scheda);
+  }
+
+  /* il testo scritto nell'anteprima va solo in un campo di testo della sezione aperta */
+  function writable(path) {
+    var parts = path.split("."), doc = docOf(sub);
+    if (parts[0] !== doc || parts.some(function (x) { return !/^[a-z0-9_]+$/.test(x); })) return null;
+    var fields = Object.keys(SCHEMA).filter(function (k) { return docOf(k) === doc; }).reduce(function (a, k) { return a.concat(SCHEMA[k].fields); }, []), fd = null;
+    for (var i = 1; i < parts.length; i++) {
+      if (/^\d+$/.test(parts[i])) {
+        if (fd && fd.t === "lines" && i === parts.length - 1) return { line: true, base: parts.slice(0, i).join("."), ix: +parts[i] };
+        if (!fd || fd.t !== "list") return null;
+        continue;
+      }
+      fd = fields.filter(function (x) { return x.n === parts[i]; })[0];
+      if (!fd) return null;
+      fields = fd.fields || [];
+    }
+    return fd && (!fd.t || fd.t === "string" || fd.t === "text") ? { line: false } : null;
+  }
+  /* voci delle liste nell'anteprima: sposta, elimina, aggiungi, apri nel modulo */
+  function pvList(m) {
+    var path = String(m.voce || m.lista || ""), base = m.voce ? path.slice(0, path.lastIndexOf(".")) : path, ix = m.voce ? +path.slice(path.lastIndexOf(".") + 1) : -1;
+    var fd = listSchema(base), L = get(base);
+    if (!fd || fd.t !== "list" || base.split(".")[0] !== docOf(sub) || !Array.isArray(L)) return;
+    if (m.act === "nuovo") {
+      var item = {};
+      fd.fields.forEach(function (sf) { item[sf.n] = sf.t === "bool" ? false : sf.t === "select" ? sf.o[0] : sf.t === "date" ? dayKey(new Date()) : ""; });
+      if (fd.top) L.unshift(item); else L.push(item);
+      set(base, L); sendPreview(base + "." + (fd.top ? 0 : L.length - 1), true); return;
+    }
+    if (ix < 0 || ix >= L.length) return;
+    if (m.act === "su" || m.act === "giu") {
+      var to = ix + (m.act === "su" ? -1 : 1);
+      if (to < 0 || to >= L.length) return;
+      var tmp = L[ix]; L[ix] = L[to]; L[to] = tmp; set(base, L); sendPreview(base + "." + to); return;
+    }
+    if (m.act === "via") {
+      if (!confirm("Eliminare «" + (L[ix][fd.item] || "questa voce") + "»? Sul sito sparisce quando premi «Salva e pubblica».")) return;
+      L.splice(ix, 1); set(base, L); sendPreview(); return;
+    }
+    if (m.act === "modifica") {
+      view[sub] = "modulo"; drawForm();
+      var el = $('[data-path^="' + path + '."]');
+      if (el) { var d = el.closest("details"); if (d) d.open = true; el.scrollIntoView({ block: "center" }); el.focus(); }
+    }
   }
 
   function drawForm() {
