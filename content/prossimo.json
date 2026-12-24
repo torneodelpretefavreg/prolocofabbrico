@@ -1,14 +1,14 @@
 {
   "titolo_colorato": "al Cascina",
-  "locandina": "img/locandina-vigilia-2026.jpg",
-  "etichetta": "Vigilia · 24/12",
-  "tipo": "Festa al coperto",
-  "inizio": "2026-12-24T23:30",
+  "giorno": "",
   "descrizione_locandina": "Locandina della Vigilia di Natale al Cascina, 24 dicembre, festa al coperto dalle 23:30 in via Cascina 12 a Fabbrico",
-  "attivo": true,
-  "comune": "Fabbrico (RE)",
-  "orario": "",
+  "etichetta": "Vigilia · 24/12",
   "titolo": "Vigilia di Natale",
+  "orario": "",
+  "tipo": "Festa al coperto",
+  "comune": "Fabbrico (RE)",
+  "locandina": "img/locandina-vigilia-2026.jpg",
+  "inizio": "2026-12-24T23:30",
   "luogo": "Via Cascina 12",
-  "giorno": ""
+  "attivo": true
 }
