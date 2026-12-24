@@ -287,12 +287,84 @@
     drawForm();
   }
 
+  /* ------------------------------------------------ anteprima: la pagina del sito con le modifiche non ancora salvate */
+  var PV_PAGE = { home: "index.html", prossimo: "index.html", eventi: "eventi.html", foto: "foto-eventi.html", articoli: "archivio.html", lotteria: "lotteria.html",
+    direttivo: "chi-siamo.html", documenti: "trasparenza.html", piazza: "la-piazza.html", associazione: "chi-siamo.html", menu: "index.html", sito: "index.html" };
+  var view = { home: "anteprima" }, device = "pc";
+  function seg(attrName, opts, cur) {
+    return '<span class="seg" role="group">' + opts.map(function (o) { return '<button type="button" ' + attrName + '="' + o[0] + '" aria-pressed="' + (o[0] === cur) + '">' + o[1] + "</button>"; }).join("") + "</span>";
+  }
+  function previewHtml() {
+    var help = sub === "home" ? "Passa sopra a una parte per spostarla o nasconderla; clicca su un titolo o su un testo e scrivi. Un testo cancellato torna quello automatico. Sul sito va solo quando premi «Salva e pubblica»."
+      : "Così si vedrà la pagina con le modifiche non ancora salvate. Per cambiare i contenuti torna su «Modulo».";
+    return '<div class="pv-tools"><p class="muted small">' + help + "</p>" + seg("data-device", [["pc", "Computer"], ["tel", "Telefono"]], device) + "</div>" +
+      '<div class="pv-frame' + (device === "tel" ? " tel" : "") + '"><iframe id="pv" title="Anteprima della pagina" src="' + PV_PAGE[sub] + '?anteprima=1"></iframe></div>';
+  }
+  function fitPreview() {
+    var fr = $("#pv"), box = fr && fr.parentNode;
+    if (!fr) return;
+    if (device === "tel") { fr.style.width = ""; fr.style.height = ""; fr.style.transform = ""; return; }
+    var k = Math.min(1, box.clientWidth / 1100);
+    fr.style.width = "1100px"; fr.style.height = Math.round(box.clientHeight / k) + "px"; fr.style.transform = "scale(" + k + ")";
+  }
+  window.addEventListener("resize", fitPreview);
+  function sendPreview(vai) {
+    var fr = $("#pv");
+    if (!fr || !fr.contentWindow) return;
+    var data = clone(C); data.storia = SNAPSHOT.storia || {};
+    fr.contentWindow.postMessage({ type: "plf-preview", C: data, vai: vai || "" }, location.origin);
+  }
+  window.addEventListener("message", function (e) {
+    var fr = $("#pv");
+    if (!fr || e.source !== fr.contentWindow || e.origin !== location.origin) return;
+    var m = e.data || {};
+    if (m.type === "plf-ready") sendPreview();
+    else if (m.type === "plf-act") pvAct(m);
+  });
+  function pvAct(m) {
+    var S = C.sito, L, i, x;
+    if (m.act === "testo") {
+      var k = String(m.chiave || ""), v = String(m.valore || "").slice(0, 400), map = { foto_titolo: "home_foto_titolo", foto_testo: "home_foto_testo", schede_titolo: "home_schede_titolo" };
+      if (map[k]) S[map[k]] = v;
+      else if (/^card:/.test(k)) {
+        var p = k.split(":"); x = (S.home_schede || []).filter(function (c) { return c.pagina === p[1]; })[0];
+        if (x && ["etichetta", "titolo", "testo", "link"].indexOf(p[2]) !== -1) x[p[2]] = v;
+      }
+      markDirty("sito"); return;
+    }
+    if (m.act === "fine-testo") { sendPreview(); return; }
+    if (m.blocco) { L = S.home_blocchi; i = L.map(function (b) { return b.k; }).indexOf(m.blocco); }
+    else if (m.scheda) { L = S.home_schede; i = L.map(function (c) { return c.pagina; }).indexOf(m.scheda); }
+    if (!L || i < 0) return;
+    x = L[i];
+    if (m.act === "su" || m.act === "giu") {
+      var to = i + (m.act === "su" ? -1 : 1);
+      if (to < 0 || to >= L.length) return;
+      L[i] = L[to]; L[to] = x;
+    } else if (m.act === "mostra") x.mostra = x.mostra === false;
+    else if (m.act === "colore") { var cs = Object.keys(PLF.COLORI); x.colore = cs[(cs.indexOf(x.colore) + 1) % cs.length]; }
+    else if (m.act === "modifica") {
+      if (m.blocco === "prossimo") { location.hash = "#contenuti/prossimo"; return; }
+      view.home = "modulo"; drawForm();
+      var el = $('[data-path="sito.' + (m.blocco === "foto" ? "home_foto_titolo" : "home_schede_titolo") + '"]');
+      if (el) { el.scrollIntoView({ block: "center" }); el.focus(); }
+      return;
+    }
+    markDirty("sito"); sendPreview(m.blocco || m.scheda);
+  }
+
   function drawForm() {
-    var f = $("#ef"), S = SCHEMA[sub], doc = docOf(sub), data = C[doc];
-    f.innerHTML = '<div class="edit-head"><h2>' + esc(S.label) + '</h2><div class="edit-actions"><button class="btn btn-outline" type="button" id="undo">Annulla modifiche</button>' +
-      '<button class="btn btn-navy" type="submit">Salva e pubblica</button></div></div>' + S.fields.map(function (fd) { return fieldHtml(fd, data, doc + "." + fd.n); }).join("");
+    var f = $("#ef"), S = SCHEMA[sub], doc = docOf(sub), data = C[doc], pv = view[sub] === "anteprima" && PV_PAGE[sub];
+    f.innerHTML = '<div class="edit-head"><h2>' + esc(S.label) + "</h2>" + (PV_PAGE[sub] ? seg("data-view", [["modulo", "Modulo"], ["anteprima", "Anteprima"]], pv ? "anteprima" : "modulo") : "") +
+      '<div class="edit-actions"><button class="btn btn-outline" type="button" id="undo">Annulla modifiche</button>' +
+      '<button class="btn btn-navy" type="submit">Salva e pubblica</button></div></div>' + (pv ? previewHtml() : S.fields.map(function (fd) { return fieldHtml(fd, data, doc + "." + fd.n); }).join(""));
+    f.classList.toggle("pv-on", !!pv);
     f.onsubmit = function (e) { e.preventDefault(); save(doc); };
     $("#undo").onclick = function () { C[doc] = JSON.parse(saved[doc]); dirty[doc] = false; viewContent(); };
+    var top = function () { var y = f.getBoundingClientRect().top + window.scrollY - 90; if (window.scrollY > y || f.getBoundingClientRect().top > window.innerHeight * .4) window.scrollTo(0, y); };
+    $$("[data-view]", f).forEach(function (b) { b.onclick = function () { view[sub] = b.getAttribute("data-view"); drawForm(); top(); }; });
+    $$("[data-device]", f).forEach(function (b) { b.onclick = function () { device = b.getAttribute("data-device"); drawForm(); top(); }; });
+    if (pv) { fitPreview(); return; }
     hydrateMedia(f);
     var fa = $("[data-fotoeventi]", f);
     if (fa) fotoAdmin(fa);

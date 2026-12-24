@@ -303,8 +303,8 @@
     var al = visibleAlbums(C);
     if (opt.max) al = al.slice(0, opt.max);
     if (!al.length) return "";
-    return '<section class="section' + (opt.home ? "" : " tight") + '" id="' + (opt.home ? "foto-eventi" : "foto") + '">\n<div class="wrap">\n<div class="section-head">\n<div class="reveal"><span class="eyebrow">Foto degli eventi</span><h2>' + t(opt.titolo || "Com’è andata.") + "</h2></div>\n" +
-      '<p class="reveal d1">' + t(opt.testo || "Una selezione di foto per ogni evento. Le apri, le sfogli con le frecce e le scarichi.") + '</p>\n</div>\n<div class="albums">\n' +
+    return '<section class="section' + (opt.home ? "" : " tight") + '" id="' + (opt.home ? "foto-eventi" : "foto") + '">\n<div class="wrap">\n<div class="section-head">\n<div class="reveal"><span class="eyebrow">Foto degli eventi</span><h2' + (opt.preview ? ' data-pv-edit="foto_titolo"' : "") + ">" + t(opt.titolo || "Com’è andata.") + "</h2></div>\n" +
+      '<p class="reveal d1"' + (opt.preview ? ' data-pv-edit="foto_testo"' : "") + ">" + t(opt.testo || "Una selezione di foto per ogni evento. Le apri, le sfogli con le frecce e le scarichi.") + '</p>\n</div>\n<div class="albums">\n' +
       al.map(function (x) {
         return '<a class="album reveal" href="foto-eventi.html#c=' + a(x.k) + '">\n<div class="album-mosaic">' + arr(x.cover).map(function (id) {
           return '<img src="' + ARCH + "eventi/mini/" + a(id) + '.jpg" alt="" loading="lazy" decoding="async" width="400" height="267">'; }).join("") + "</div>\n" +
@@ -362,27 +362,33 @@
     });
     return out;
   }
+  /* ctx.preview: anteprima dell'area riservata, con anche le parti nascoste (sbiadite) da poter rimettere */
   function homeSlot(C, ctx) {
-    var S = C.sito || {};
-    return homeBlocks(C).filter(function (b) { return b.mostra; }).map(function (b) {
-      if (b.k === "prossimo") return nextSlot(C, ctx);
-      if (b.k === "foto") return albumsSlot(C, { home: true, max: Math.max(1, +S.home_foto_album || 3), titolo: S.home_foto_titolo, testo: S.home_foto_testo });
-      return exploreSlot(C);
+    var S = C.sito || {}, pv = !!(ctx && ctx.preview);
+    return homeBlocks(C).filter(function (b) { return pv || b.mostra; }).map(function (b) {
+      var h = b.k === "prossimo" ? nextSlot(C, ctx)
+        : b.k === "foto" ? albumsSlot(C, { home: true, max: Math.max(1, +S.home_foto_album || 3), titolo: S.home_foto_titolo, testo: S.home_foto_testo, preview: pv })
+        : exploreSlot(C, pv);
+      if (!pv) return h;
+      if (!h) h = '<section class="section"><div class="wrap"><p class="muted">' + (b.k === "prossimo" ? "Nessun prossimo evento in programma: questa parte ora non si vede." : "Niente da mostrare per ora.") + "</p></div></section>";
+      return '<div class="pv-block' + (b.mostra ? "" : " pv-off") + '" data-pv-block="' + a(b.k) + '" data-pv-name="' + a(b.nome) + '">' + h + "</div>";
     }).join("\n");
   }
-  function exploreSlot(C) {
+  function exploreSlot(C, pv) {
     var defs = {}, items = menuItems(C), mpos = {};
     cardDefs(C).forEach(function (d) { defs[d.pagina] = d; });
     items.forEach(function (m) { mpos[m.pagina] = m; });
-    var cards = homeCards(C).filter(function (x) { return x.mostra; }).map(function (x) {
+    var cards = homeCards(C).filter(function (x) { return pv || x.mostra; }).map(function (x) {
       var d = defs[x.pagina], m = mpos[x.pagina];
       var label = x.etichetta || (m && m.pagina !== "tesseramento.html" ? t(m.nome) : d.etichetta);
-      return [COLORI[x.colore], x.pagina, x.etichetta ? t(x.etichetta) : label, x.titolo ? t(x.titolo) : d.titolo, x.testo ? t(x.testo) : d.testo, x.link ? t(x.link) : d.link];
+      return [COLORI[x.colore], x.pagina, x.etichetta ? t(x.etichetta) : label, x.titolo ? t(x.titolo) : d.titolo, x.testo ? t(x.testo) : d.testo, x.link ? t(x.link) : d.link, x.mostra];
     });
     if (!cards.length) return "";
-    return '<section class="section" id="esplora">\n<div class="wrap">\n<div class="section-head">\n<div class="reveal"><span class="eyebrow">Scegli cosa cercare</span><h2>' + t((C.sito || {}).home_schede_titolo || "Tutto il resto.") + '</h2></div>\n</div>\n<div class="events explore">\n' +
+    var ed = function (pg, f) { return pv ? ' data-pv-edit="card:' + a(pg) + ":" + f + '"' : ""; };
+    return '<section class="section" id="esplora">\n<div class="wrap">\n<div class="section-head">\n<div class="reveal"><span class="eyebrow">Scegli cosa cercare</span><h2' + (pv ? ' data-pv-edit="schede_titolo"' : "") + ">" + t((C.sito || {}).home_schede_titolo || "Tutto il resto.") + '</h2></div>\n</div>\n<div class="events explore">\n' +
       cards.map(function (c, i) {
-        return '<a class="event ' + c[0] + " reveal" + (i % 2 ? " d1" : "") + '" href="' + c[1] + '">\n<span class="month">' + c[2] + "</span>\n<h3>" + c[3] + "</h3>\n<p>" + c[4] + '</p>\n<span class="go">' + c[5] + " " + I.arrow + "</span>\n</a>";
+        var tag = pv ? "div" : "a";
+        return "<" + tag + ' class="event ' + c[0] + " reveal" + (i % 2 ? " d1" : "") + (pv && !c[6] ? " pv-off" : "") + '"' + (pv ? ' data-pv-card="' + a(c[1]) + '"' : ' href="' + c[1] + '"') + ">\n<span class=\"month\"" + ed(c[1], "etichetta") + ">" + c[2] + "</span>\n<h3" + ed(c[1], "titolo") + ">" + c[3] + "</h3>\n<p" + ed(c[1], "testo") + ">" + c[4] + '</p>\n<span class="go"><span' + ed(c[1], "link") + ">" + c[5] + "</span> " + I.arrow + "</span>\n</" + tag + ">";
       }).join("\n") + "\n</div>\n</div>\n</section>";
   }
 

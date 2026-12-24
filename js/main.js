@@ -224,6 +224,8 @@
     if (!PROJECT || !window.PLF || !PLF.PAGES[PAGE]) return;
     var upd = fetch("content/aggiornamenti.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
     Promise.all([fetch(DOCS + "/sito_contenuti?pageSize=50&key=" + KEY).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }), upd]).then(function (both) {
+      return storiaData().then(function (st) { both.push(st); return both; });
+    }).then(function (both) {
       var res = both[0], C = {}, n = 0;
       (res.documents || []).forEach(function (d) {
         var id = d.name.split("/").pop();
@@ -232,6 +234,7 @@
       if (n < PLF.SECTIONS.length) return; // il database non è ancora stato riempito dall'area admin
       PLF.applyUpdate(C, both[1]);
       if (PLF.hash(C) === body.getAttribute("data-version")) return; // niente di nuovo
+      C.storia = both[2] || {}; // archivio storico e album degli eventi: non stanno su Firebase
       var data = {};
       var need = PLF.mediaIds(C).filter(function (id) { return !built[id]; });
       return Promise.all(need.map(function (id) {
@@ -243,9 +246,16 @@
     }).catch(function () {});
   }
 
+  /* archivio storico e album delle foto: li prepara la costruzione del sito in content/storia.json */
+  var storiaP = null;
+  function storiaData() {
+    if (!storiaP) storiaP = fetch("content/storia.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
+    return storiaP;
+  }
+
   function isVisible(el) { var r = el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }
-  function apply(C, data) {
-    var ctx = { media: function (id) { return built[id] || data[id] || "/scarica#" + id; } };
+  function apply(C, data, preview) {
+    var ctx = { preview: !!preview, media: function (id) { return built[id] || data[id] || "/scarica#" + id; } };
     var html = PLF.renderSlots(PAGE, C, ctx);
     Object.keys(html).forEach(function (name) {
       var el = document.querySelector('[data-slot="' + name + '"]');
@@ -257,7 +267,7 @@
       before.querySelectorAll(".reveal").forEach(function (x) { x.classList.remove("in"); });
       if (tmp.innerHTML === before.innerHTML) return;
       el.innerHTML = html[name];
-      reveal(el, isVisible(el));
+      reveal(el, preview || isVisible(el));
     });
     // menu: ordine e nomi salvati nell'area riservata valgono subito, senza aspettare la ricostruzione del sito
     var nav = document.querySelector(".site-header .nav");
@@ -290,8 +300,77 @@
     });
   }
 
+  /* ------------------------------------------------ anteprima dentro l'area riservata
+     La pagina riceve dall'area riservata i contenuti non ancora salvati e li mostra.
+     In home ogni parte ha i suoi pulsanti (sposta, nascondi, colore) e i testi si scrivono direttamente. */
+  function previewMode() {
+    body.classList.add("pv");
+    var media = {}, to = location.origin;
+    function send(m) { m.type = "plf-act"; window.parent.postMessage(m, to); }
+    function bar(html) { var d = document.createElement("div"); d.className = "pv-bar"; d.innerHTML = html; return d; }
+    function b(act, label, title) { return '<button type="button" data-pv="' + act + '" title="' + title + '">' + label + "</button>"; }
+    function decorate() {
+      document.querySelectorAll("[data-pv-block]").forEach(function (el) {
+        if (el.querySelector(":scope > .pv-bar")) return;
+        var off = el.classList.contains("pv-off");
+        el.insertBefore(bar("<b>" + el.getAttribute("data-pv-name").replace(/[<&]/g, "") + (off ? " · nascosta" : "") + "</b>" + b("su", "↑", "Sposta su") + b("giu", "↓", "Sposta giù") +
+          b("mostra", off ? "Mostra" : "Nascondi", off ? "Rimetti in home" : "Togli dalla home") + b("modifica", "Modifica", "Apri le impostazioni")), el.firstChild);
+      });
+      document.querySelectorAll("[data-pv-card]").forEach(function (el) {
+        if (el.querySelector(":scope > .pv-bar")) return;
+        var off = el.classList.contains("pv-off");
+        var x = bar(b("su", "←", "Sposta prima") + b("giu", "→", "Sposta dopo") + b("colore", "Colore", "Cambia colore e misura") + b("mostra", off ? "Mostra" : "Nascondi", off ? "Rimetti in home" : "Togli dalla home"));
+        x.classList.add("pv-card-bar");
+        el.insertBefore(x, el.firstChild);
+      });
+      document.querySelectorAll("[data-pv-edit]").forEach(function (el) {
+        el.setAttribute("contenteditable", "plaintext-only");
+        if (el.contentEditable !== "plaintext-only") el.setAttribute("contenteditable", "true");
+        el.setAttribute("spellcheck", "true");
+        el.title = "Clicca e scrivi";
+      });
+    }
+    window.addEventListener("message", function (e) {
+      if (e.origin !== to || e.source !== window.parent) return;
+      var m = e.data || {};
+      if (m.type !== "plf-preview" || !m.C) return;
+      var a = document.activeElement;
+      if (a && a.isContentEditable) return; // non disturbo chi sta scrivendo
+      var need = PLF.mediaIds(m.C).filter(function (id) { return !built[id] && !(id in media); });
+      Promise.all(need.map(function (id) {
+        return fetch(DOCS + "/sito_media/" + id + "?key=" + KEY).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+          var x = d ? decFields(d.fields) : null; media[id] = x && /^data:image\//.test(x.data || "") ? x.data : "";
+        }).catch(function () { media[id] = ""; });
+      })).then(function () {
+        apply(m.C, media, true); decorate();
+        if (m.vai) { var t = document.querySelector('[data-pv-block="' + m.vai + '"],[data-pv-card="' + m.vai + '"]'); if (t) t.scrollIntoView({ block: "center" }); }
+      });
+    });
+    document.addEventListener("click", function (e) {
+      var btn = e.target.closest(".pv-bar button");
+      if (btn) {
+        e.preventDefault(); e.stopPropagation();
+        var host = btn.closest("[data-pv-block],[data-pv-card]");
+        send({ act: btn.getAttribute("data-pv"), blocco: host.getAttribute("data-pv-block"), scheda: host.getAttribute("data-pv-card") });
+        return;
+      }
+      if (e.target.closest("[data-pv-edit]")) { e.preventDefault(); return; }
+      var link = e.target.closest("a[href]");
+      if (link && !e.target.closest(".lightbox")) e.preventDefault(); // in anteprima i link non portano via
+    }, true);
+    document.addEventListener("input", function (e) {
+      var el = e.target.closest && e.target.closest("[data-pv-edit]");
+      if (el) send({ act: "testo", chiave: el.getAttribute("data-pv-edit"), valore: el.innerText.replace(/\s+/g, " ").trim() });
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.isContentEditable) { e.preventDefault(); e.target.blur(); } });
+    document.addEventListener("focusout", function (e) { if (e.target.isContentEditable) send({ act: "fine-testo" }); });
+    window.parent.postMessage({ type: "plf-ready" }, to);
+  }
+
   reveal();
   countdowns();
+  var PREVIEW = /[?&]anteprima=1/.test(location.search) && window.parent !== window;
   if (PAGE === "scarica.html") download();
+  else if (PREVIEW) previewMode();
   else if (PAGE !== "admin.html") { stats(); loadContent(); }
 })();
