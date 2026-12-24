@@ -298,11 +298,13 @@
       return Object.assign({}, x, { n: ids ? ids.length : x.n, cover: cover });
     }).filter(function (x) { return x.n; });
   }
-  function albumsSlot(C) {
+  function albumsSlot(C, opt) {
+    opt = opt || {};
     var al = visibleAlbums(C);
+    if (opt.max) al = al.slice(0, opt.max);
     if (!al.length) return "";
-    return '<section class="section tight" id="foto">\n<div class="wrap">\n<div class="section-head">\n<div class="reveal"><span class="eyebrow">Foto degli eventi</span><h2>Com’è andata.</h2></div>\n' +
-      '<p class="reveal d1">Una selezione di foto per ogni evento. Le apri, le sfogli con le frecce e le scarichi.</p>\n</div>\n<div class="albums">\n' +
+    return '<section class="section' + (opt.home ? "" : " tight") + '" id="' + (opt.home ? "foto-eventi" : "foto") + '">\n<div class="wrap">\n<div class="section-head">\n<div class="reveal"><span class="eyebrow">Foto degli eventi</span><h2>' + t(opt.titolo || "Com’è andata.") + "</h2></div>\n" +
+      '<p class="reveal d1">' + t(opt.testo || "Una selezione di foto per ogni evento. Le apri, le sfogli con le frecce e le scarichi.") + '</p>\n</div>\n<div class="albums">\n' +
       al.map(function (x) {
         return '<a class="album reveal" href="foto-eventi.html#c=' + a(x.k) + '">\n<div class="album-mosaic">' + arr(x.cover).map(function (id) {
           return '<img src="' + ARCH + "eventi/mini/" + a(id) + '.jpg" alt="" loading="lazy" decoding="async" width="400" height="267">'; }).join("") + "</div>\n" +
@@ -310,12 +312,15 @@
       }).join("\n") + '\n</div>\n<p class="small reveal"><a href="foto-eventi.html">Tutte le foto degli eventi ' + I.arrow + "</a></p>\n</div>\n</section>";
   }
 
-  /* home: una scheda per ogni pagina del sito */
-  function exploreSlot(C) {
+  /* home: blocchi e schede si sistemano dall'area riservata (Home page) */
+  var COLORI = { "Blu grande": "big", "Azzurro": "sky", "Blu scuro": "ink", "Marrone (Storia)": "big st-home", "Bianco": "", "Bordeaux (La Piazza)": "lp-card", "Bianco largo": "wide" };
+  var HOME_BLOCCHI = [{ k: "prossimo", nome: "Prossimo evento" }, { k: "foto", nome: "Foto degli ultimi eventi" }, { k: "schede", nome: "Schede delle pagine (Tutto il resto)" }];
+  function cardDefs(C) {
     var EV = C.eventi || {}, LOT = C.lotteria || {}, S = C.sito || {}, DIR = C.direttivo || {};
     var events = arr(EV.eventi), members = arr(DIR.cariche).length + arr(DIR.consiglieri).length;
     var names = events.slice(0, 4).map(function (e) { return e.titolo; }).filter(Boolean).join(", ");
-    var cards = [
+    var al = visibleAlbums(C), nf = al.reduce(function (n, x) { return n + x.n; }, 0);
+    return [
       ["big", "eventi.html", "Calendario " + t(EV.anno), "Un anno di feste.", events.length + " appuntamenti: " + t(names) + (events.length > 4 ? " e altri." : "."), "Tutti gli eventi"],
       ["sky", "lotteria.html", "Solidarietà", "Lotteria di Idea Verde", arr(LOT.premi).length + " premi offerti dal paese, l’incasso va alle associazioni di volontariato.", "Premi e numeri"],
       ["ink", "tesseramento.html", "Tesseramento", "Diventa socio", "La domanda si compila online in 3 minuti; quota e tessera in sede o agli eventi del tesseramento. Quota annuale: " + t(S.quota) + ".", "Iscriviti"],
@@ -324,12 +329,58 @@
       ["lp-card", "la-piazza.html", "Il giornale", "La Piazza", "Il giornale del paese, da leggere online.", "Sfoglia"],
       ["wide", "chi-siamo.html", "Chi siamo", "I volontari", members + " persone nel direttivo e tanti amici che danno una mano.", "Conoscici"],
       ["wide", "contatti.html", "Contatti", "Scrivici", "Email, telefono, sede, social e newsletter.", "Come trovarci"],
-    ];
-    var items = menuItems(C), pos = {};
-    items.forEach(function (m, i) { pos[m.pagina] = i; });
-    cards.forEach(function (c, i) { c.push(i); var m = items[pos[c[1]]]; if (m && m.pagina !== "tesseramento.html") c[2] = t(m.nome); });
-    cards.sort(function (x, y) { return (pos[x[1]] == null ? 99 : pos[x[1]]) - (pos[y[1]] == null ? 99 : pos[y[1]]) || x[6] - y[6]; });
-    return '<section class="section" id="esplora">\n<div class="wrap">\n<div class="section-head">\n<div class="reveal"><span class="eyebrow">Scegli cosa cercare</span><h2>Tutto il resto.</h2></div>\n</div>\n<div class="events explore">\n' +
+      ["", "foto-eventi.html", "Foto degli eventi", "Com’è andata.", nf + " foto delle ultime feste, divise per evento.", "Guarda le foto"]
+    ].map(function (c) { return { cls: c[0], pagina: c[1], etichetta: c[2], titolo: c[3], testo: c[4], link: c[5] }; });
+  }
+  function colorName(cls) { for (var k in COLORI) if (COLORI[k] === cls) return k; return "Bianco"; }
+  /* l'elenco completo delle schede, nell'ordine salvato (le voci vuote usano il testo automatico) */
+  function homeCards(C) {
+    var S = C.sito || {}, defs = cardDefs(C), byPage = {}, out = [];
+    defs.forEach(function (d) { byPage[d.pagina] = d; });
+    var saved = arr(S.home_schede).filter(function (x) { return x && byPage[x.pagina]; });
+    if (!saved.length) {
+      // prima volta: stesso ordine del menu
+      var pos = {}; menuItems(C).forEach(function (m, i) { pos[m.pagina] = i; });
+      saved = defs.slice().sort(function (x, y) { return (pos[x.pagina] == null ? 99 : pos[x.pagina]) - (pos[y.pagina] == null ? 99 : pos[y.pagina]); })
+        .map(function (d) { return { pagina: d.pagina, mostra: d.pagina !== "foto-eventi.html" }; });
+    }
+    saved.concat(defs.filter(function (d) { return !saved.some(function (x) { return x.pagina === d.pagina; }); }).map(function (d) { return { pagina: d.pagina, mostra: false }; }))
+      .forEach(function (x) {
+        if (out.some(function (o) { return o.pagina === x.pagina; })) return;
+        var d = byPage[x.pagina];
+        out.push({ pagina: x.pagina, nome: d.titolo + " (" + x.pagina.replace(".html", "") + ")", colore: COLORI.hasOwnProperty(x.colore) ? x.colore : colorName(d.cls),
+          mostra: x.mostra !== false, etichetta: x.etichetta || "", titolo: x.titolo || "", testo: x.testo || "", link: x.link || "" });
+      });
+    return out;
+  }
+  function homeBlocks(C) {
+    var saved = arr((C.sito || {}).home_blocchi).filter(function (x) { return x && HOME_BLOCCHI.some(function (b) { return b.k === x.k; }); }), out = [];
+    saved.concat(HOME_BLOCCHI).forEach(function (x) {
+      if (out.some(function (o) { return o.k === x.k; })) return;
+      var b = HOME_BLOCCHI.filter(function (b) { return b.k === x.k; })[0];
+      out.push({ k: x.k, nome: b.nome, mostra: x.mostra !== false });
+    });
+    return out;
+  }
+  function homeSlot(C, ctx) {
+    var S = C.sito || {};
+    return homeBlocks(C).filter(function (b) { return b.mostra; }).map(function (b) {
+      if (b.k === "prossimo") return nextSlot(C, ctx);
+      if (b.k === "foto") return albumsSlot(C, { home: true, max: Math.max(1, +S.home_foto_album || 3), titolo: S.home_foto_titolo, testo: S.home_foto_testo });
+      return exploreSlot(C);
+    }).join("\n");
+  }
+  function exploreSlot(C) {
+    var defs = {}, items = menuItems(C), mpos = {};
+    cardDefs(C).forEach(function (d) { defs[d.pagina] = d; });
+    items.forEach(function (m) { mpos[m.pagina] = m; });
+    var cards = homeCards(C).filter(function (x) { return x.mostra; }).map(function (x) {
+      var d = defs[x.pagina], m = mpos[x.pagina];
+      var label = x.etichetta || (m && m.pagina !== "tesseramento.html" ? t(m.nome) : d.etichetta);
+      return [COLORI[x.colore], x.pagina, x.etichetta ? t(x.etichetta) : label, x.titolo ? t(x.titolo) : d.titolo, x.testo ? t(x.testo) : d.testo, x.link ? t(x.link) : d.link];
+    });
+    if (!cards.length) return "";
+    return '<section class="section" id="esplora">\n<div class="wrap">\n<div class="section-head">\n<div class="reveal"><span class="eyebrow">Scegli cosa cercare</span><h2>' + t((C.sito || {}).home_schede_titolo || "Tutto il resto.") + '</h2></div>\n</div>\n<div class="events explore">\n' +
       cards.map(function (c, i) {
         return '<a class="event ' + c[0] + " reveal" + (i % 2 ? " d1" : "") + '" href="' + c[1] + '">\n<span class="month">' + c[2] + "</span>\n<h3>" + c[3] + "</h3>\n<p>" + c[4] + '</p>\n<span class="go">' + c[5] + " " + I.arrow + "</span>\n</a>";
       }).join("\n") + "\n</div>\n</div>\n</section>";
@@ -710,7 +761,7 @@
   var PAGES = {
     "index.html": { body: "home", page: "home", title: "Pro Loco Fabbrico – Eventi, lotteria e tesseramento",
       desc: "Pro Loco Fabbrico APS: il prossimo evento, il calendario, la Lotteria di Idea Verde, La Piazza, il tesseramento e i contatti.",
-      slots: [["hero", heroSlot], ["prossimo", nextSlot], ["esplora", exploreSlot]] },
+      slots: [["hero", heroSlot], ["home", homeSlot]] },
     "eventi.html": { body: "inner", page: "eventi", title: "Calendario eventi – Pro Loco Fabbrico", desc: "Il calendario delle feste e degli eventi organizzati dalla Pro Loco a Fabbrico.",
       hero: function (C) { var EV = C.eventi || {}; return pageHero("Calendario " + t(EV.anno), "Un anno di feste.", t(EV.sottotitolo)); },
       content: "page-body", slots: [["eventi", function (C, ctx) { return eventsSlot(C, ctx, true) + albumsSlot(C); }]] },
@@ -806,7 +857,7 @@
   }
 
   return {
-    setAsset: function (x) { ASSET = x; }, BASE: BASE, SECTIONS: SECTIONS, PAGES: PAGES, CAT: CAT, MENU: MENU, menuItems: menuItems, ARCH: ARCH, cleanUrl: cleanUrl, header: header,
+    setAsset: function (x) { ASSET = x; }, BASE: BASE, SECTIONS: SECTIONS, PAGES: PAGES, CAT: CAT, MENU: MENU, menuItems: menuItems, homeCards: homeCards, homeBlocks: homeBlocks, COLORI: COLORI, ARCH: ARCH, cleanUrl: cleanUrl, header: header,
     renderPage: renderPage, renderSlots: renderSlots, hash: hash, mediaIds: mediaIds, placeholders: placeholders,
     parseStart: parseStart, dataIt: dataIt, MODULO: MODULO, applyUpdate: applyUpdate, esc: t, attr: a, safeUrl: safeUrl, icons: I,
   };

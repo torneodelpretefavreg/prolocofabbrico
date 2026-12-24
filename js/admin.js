@@ -89,9 +89,26 @@
 { n: "menu", l: "Menu del sito: ordine e nomi delle pagine", t: "list", fixed: true, item: "nome",
         d: "Con le frecce ↑ ↓ cambi l’ordine del menu e delle schede della home; puoi rinominare ogni voce o nasconderla dal menu (la pagina resta raggiungibile).",
         fields: [{ n: "nome", l: "Nome nel menu", t: "string", req: true }, { n: "mostra", l: "Mostra nel menu", t: "bool" }] } ] };
+  // home page: sezioni e schede (dati nel documento "sito")
+  SCHEMA.home = { label: "Home page", doc: "sito", fields: [
+    { n: "home_blocchi", l: "Sezioni della home, in ordine", t: "list", fixed: true, item: "nome",
+      d: "Sotto la parte iniziale con il logo. Con le frecce ↑ ↓ cambi l’ordine; togli la spunta per nascondere una sezione.",
+      fields: [{ n: "mostra", l: "Mostra in home", t: "bool" }] },
+    { n: "home_foto_titolo", l: "Foto degli ultimi eventi: titolo", t: "string", ph: "Com’è andata." },
+    { n: "home_foto_testo", l: "Foto degli ultimi eventi: testo", t: "text", ph: "Una selezione di foto per ogni evento. Le apri, le sfogli con le frecce e le scarichi." },
+    { n: "home_foto_album", l: "Quanti album mostrare (i più recenti)", t: "select", o: ["1", "2", "3", "4", "6"] },
+    { n: "home_schede_titolo", l: "Schede delle pagine: titolo della sezione", t: "string", ph: "Tutto il resto." },
+    { n: "home_schede", l: "Schede delle pagine", t: "list", fixed: true, item: "nome",
+      d: "Ordine con le frecce, spunta per mostrarla. I testi lasciati vuoti si compilano da soli (es. numero di eventi o di premi).",
+      fields: [{ n: "mostra", l: "Mostra in home", t: "bool" },
+        { n: "colore", l: "Colore e misura", t: "select", o: Object.keys(PLF.COLORI) },
+        { n: "etichetta", l: "Scritta piccola in alto", t: "string", ph: "automatica" },
+        { n: "titolo", l: "Titolo", t: "string", ph: "automatico" },
+        { n: "testo", l: "Testo", t: "text", ph: "automatico" },
+        { n: "link", l: "Scritta del collegamento", t: "string", ph: "automatica" }] }] };
   // foto degli eventi: i dati (foto nascoste e foto nuove da importare) stanno nel documento "eventi"
   SCHEMA.foto = { label: "Foto degli eventi", doc: "eventi", fields: [{ n: "foto_admin", l: "Foto degli eventi", t: "fotoeventi" }] };
-  var ORDER = ["prossimo", "eventi", "foto", "articoli", "lotteria", "direttivo", "documenti", "piazza", "associazione", "menu", "sito"];
+  var ORDER = ["home", "prossimo", "eventi", "foto", "articoli", "lotteria", "direttivo", "documenti", "piazza", "associazione", "menu", "sito"];
   function docOf(k) { return (SCHEMA[k] && SCHEMA[k].doc) || k; }
 
   /* ------------------------------------------------ utilità */
@@ -170,6 +187,9 @@
       missing = SECTIONS.filter(function (k) { return !have[k]; });
       SECTIONS.forEach(function (k) { C[k] = clone(have[k] || SNAPSHOT[k] || {}); });
       C.sito.menu = clone(PLF.menuItems(C)); // sempre tutte le pagine, nell'ordine salvato
+      C.sito.home_blocchi = clone(PLF.homeBlocks(C));
+      C.sito.home_schede = clone(PLF.homeCards(C));
+      if (!C.sito.home_foto_album) C.sito.home_foto_album = "3";
       UPD = res[1] && res[1].id && res[1].campi ? res[1] : null;
       pending = UPD ? Object.keys(UPD.campi).filter(function (k) { return SECTIONS.indexOf(k) !== -1 && applied[k] !== UPD.id; }) : [];
       pending.forEach(function (k) {
@@ -401,7 +421,7 @@
       case "bool":
         return '<div class="ef-field"><label class="switch"><input type="checkbox" id="' + id + '" data-path="' + path + '" data-type="bool"' + (v ? " checked" : "") + "><span>" + esc(fd.l) + "</span></label>" + help + "</div>";
       case "text":
-        return '<div class="ef-field">' + lab + '<textarea id="' + id + '" rows="3" data-path="' + path + '">' + esc(v || "") + "</textarea>" + help + "</div>";
+        return '<div class="ef-field">' + lab + '<textarea id="' + id + '" rows="3"' + (fd.ph ? ' placeholder="' + attr(fd.ph) + '"' : "") + ' data-path="' + path + '">' + esc(v || "") + "</textarea>" + help + "</div>";
       case "lines":
         return '<div class="ef-field">' + lab + '<textarea id="' + id + '" rows="5" data-path="' + path + '" data-type="lines">' + esc((Array.isArray(v) ? v : []).join("\n")) + "</textarea>" + help + "</div>";
       case "select":
@@ -426,13 +446,13 @@
           items.map(function (it, i) {
             var p = path + "." + i;
             return '<details class="ef-item"' + (!fd.fixed && (items.length <= 8 || i === 0) ? " open" : "") + '><summary><b>' + (i + 1) + "</b> " + esc(it && it[fd.item] || "(senza titolo)") +
-              (fd.fixed && it.pagina ? ' <small class="muted">' + esc(it.pagina.replace(".html", "")) + (it.mostra === false ? " · nascosta" : "") + "</small>" : "") +
+              (fd.fixed && (it.pagina || it.mostra === false) ? ' <small class="muted">' + esc(fd.n === "menu" && it.pagina ? it.pagina.replace(".html", "") : "") + (it.mostra === false ? (fd.n === "menu" && it.pagina ? " · " : "") + "nascosta" : "") + "</small>" : "") +
               '<span class="item-btns"><button type="button" class="icon-btn" data-move="' + p + '" data-dir="-1" aria-label="Sposta su">↑</button><button type="button" class="icon-btn" data-move="' + p + '" data-dir="1" aria-label="Sposta giù">↓</button>' +
               (fd.fixed ? "" : '<button type="button" class="icon-btn del" data-del="' + p + '" aria-label="Elimina">✕</button>') + "</span></summary><div class=\"ef-item-body\">" +
               fd.fields.map(function (sf) { return fieldHtml(sf, it, p + "." + sf.n); }).join("") + "</div></details>";
           }).join("") + "</fieldset>";
       default:
-        return '<div class="ef-field">' + lab + '<input id="' + id + '" value="' + attr(v || "") + '" data-path="' + path + '">' + help + "</div>";
+        return '<div class="ef-field">' + lab + '<input id="' + id + '" value="' + attr(v || "") + '"' + (fd.ph ? ' placeholder="' + attr(fd.ph) + '"' : "") + ' data-path="' + path + '">' + help + "</div>";
     }
   }
 
