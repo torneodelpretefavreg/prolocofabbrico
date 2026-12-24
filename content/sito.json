@@ -1,46 +1,44 @@
 {
-  "hero_titolo": "Fare qualcosa in più",
-  "hero_titolo_colorato": "per Fabbrico.",
-  "facebook_nome": "Pagina Facebook",
-  "codice_fiscale": "91178240353",
-  "sede": "Via Piave 56/B, 42042 Fabbrico (RE)",
   "instagram": "https://www.instagram.com/prolocofabbrico",
-  "hero_testo": "Siamo i volontari che animano piazze e vie del paese tutto l’anno: da Idea Verde alla Magnalonga, fino alla Vigilia. Insieme alle associazioni, ai negozi e al Comune.",
-  "telefono": "370 3518540",
-  "goatcounter": "",
-  "facebook": "https://www.facebook.com/GenesioRighi/",
   "email": "prolocofabbrico@gmail.com",
-  "quota": "10 € per i privati, 30 € per le imprese, 50 € per le associazioni",
+  "goatcounter": "",
+  "telefono": "370 3518540",
+  "sede": "Via Piave 56/B, 42042 Fabbrico (RE)",
+  "facebook_nome": "Pagina Facebook",
+  "hero_titolo": "Fare qualcosa in più",
   "instagram_nome": "@prolocofabbrico",
+  "facebook": "https://www.facebook.com/GenesioRighi/",
+  "codice_fiscale": "91178240353",
+  "hero_testo": "Siamo i volontari che animano piazze e vie del paese tutto l’anno: da Idea Verde alla Magnalonga, fino alla Vigilia. Insieme alle associazioni, ai negozi e al Comune.",
   "menu": [
     {
       "pagina": "eventi.html",
-      "mostra": true,
-      "nome": "Eventi"
-    },
-    {
-      "pagina": "foto-eventi.html",
-      "mostra": false,
-      "nome": "Foto"
-    },
-    {
-      "pagina": "archivio.html",
-      "mostra": true,
-      "nome": "Notizie"
-    },
-    {
-      "pagina": "la-piazza.html",
-      "mostra": true,
-      "nome": "La Piazza"
-    },
-    {
-      "nome": "Storia",
-      "pagina": "storia.html",
+      "nome": "Eventi",
       "mostra": true
     },
     {
-      "nome": "Lotteria",
+      "pagina": "foto-eventi.html",
+      "nome": "Foto",
+      "mostra": false
+    },
+    {
+      "mostra": true,
+      "nome": "Notizie",
+      "pagina": "archivio.html"
+    },
+    {
+      "nome": "La Piazza",
+      "mostra": true,
+      "pagina": "la-piazza.html"
+    },
+    {
+      "pagina": "storia.html",
+      "nome": "Storia",
+      "mostra": true
+    },
+    {
       "pagina": "lotteria.html",
+      "nome": "Lotteria",
       "mostra": true
     },
     {
@@ -49,14 +47,16 @@
       "nome": "Chi siamo"
     },
     {
+      "nome": "Contatti",
       "pagina": "contatti.html",
-      "mostra": true,
-      "nome": "Contatti"
+      "mostra": true
     },
     {
       "nome": "Diventa socio",
-      "pagina": "tesseramento.html",
-      "mostra": true
+      "mostra": true,
+      "pagina": "tesseramento.html"
     }
-  ]
+  ],
+  "quota": "10 € per i privati, 30 € per le imprese, 50 € per le associazioni",
+  "hero_titolo_colorato": "per Fabbrico."
 }
