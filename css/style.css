@@ -911,11 +911,16 @@ a.info-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
   .g-search { height: 50px; }
   .lb-stage { padding: 0; }
   .lb-stage img { border-radius: 0; }
-  .lb-arrow { width: 50px; height: 50px; margin-top: -25px; background: rgba(255, 255, 255, .94); color: #1E140A; border-color: rgba(0, 0, 0, .12); box-shadow: 0 4px 16px rgba(0, 0, 0, .5); }
+  /* sul telefono le frecce stanno sotto la foto, ai lati della didascalia: non coprono niente */
+  .lightbox { background: #0C0804; }
+  .lb-stage { position: static; }
+  .lb-arrow { top: auto; bottom: calc(22px + env(safe-area-inset-bottom)); margin-top: 0; width: 54px; height: 54px; background: rgba(255, 255, 255, .94); color: #1E140A; border-color: rgba(0, 0, 0, .12); box-shadow: 0 4px 16px rgba(0, 0, 0, .5); }
   .lb-arrow:hover { background: #fff; }
-  .lb-prev { left: 8px; }
-  .lb-next { right: 8px; }
+  .lb-prev { left: 12px; }
+  .lb-next { right: 12px; }
+  .lb-cap { width: 100%; min-height: 104px; justify-content: center; padding-left: 78px; padding-right: 78px; }
   .lb-cap strong { font-size: 17px; }
+  .lb-links { flex-direction: column; gap: 6px; }
   .explore .event.wide { grid-column: auto; }
 }
 .g-sub[hidden] { display: none; }
