@@ -1,32 +1,23 @@
 {
-  "instagram_nome": "@prolocofabbrico",
-  "hero_titolo": "Fare qualcosa in più",
-  "instagram": "https://www.instagram.com/prolocofabbrico",
-  "facebook_nome": "Pagina Facebook",
-  "email": "prolocofabbrico@gmail.com",
-  "facebook": "https://www.facebook.com/GenesioRighi/",
-  "hero_testo": "Siamo i volontari che animano piazze e vie del paese tutto l’anno: da Idea Verde alla Magnalonga, fino alla Vigilia. Insieme alle associazioni, ai negozi e al Comune.",
-  "hero_titolo_colorato": "per Fabbrico.",
-  "goatcounter": "",
   "menu": [
     {
-      "pagina": "eventi.html",
       "nome": "Eventi",
-      "mostra": true
+      "mostra": true,
+      "pagina": "eventi.html"
     },
     {
-      "pagina": "foto-eventi.html",
       "mostra": false,
+      "pagina": "foto-eventi.html",
       "nome": "Foto"
     },
     {
-      "pagina": "archivio.html",
+      "mostra": true,
       "nome": "Notizie",
-      "mostra": true
+      "pagina": "archivio.html"
     },
     {
-      "pagina": "la-piazza.html",
       "mostra": true,
+      "pagina": "la-piazza.html",
       "nome": "La Piazza"
     },
     {
@@ -36,13 +27,13 @@
     },
     {
       "pagina": "lotteria.html",
-      "mostra": true,
-      "nome": "Lotteria"
+      "nome": "Lotteria",
+      "mostra": true
     },
     {
       "nome": "Chi siamo",
-      "pagina": "chi-siamo.html",
-      "mostra": true
+      "mostra": true,
+      "pagina": "chi-siamo.html"
     },
     {
       "pagina": "contatti.html",
@@ -50,13 +41,22 @@
       "nome": "Contatti"
     },
     {
-      "nome": "Diventa socio",
       "pagina": "tesseramento.html",
-      "mostra": true
+      "mostra": true,
+      "nome": "Diventa socio"
     }
   ],
-  "codice_fiscale": "91178240353",
+  "email": "prolocofabbrico@gmail.com",
   "sede": "Via Piave 56/B, 42042 Fabbrico (RE)",
+  "instagram_nome": "@prolocofabbrico",
+  "hero_titolo_colorato": "per Fabbrico.",
+  "hero_titolo": "Fare qualcosa in più",
+  "hero_testo": "Siamo i volontari che animano piazze e vie del paese tutto l’anno: da Idea Verde alla Magnalonga, fino alla Vigilia. Insieme alle associazioni, ai negozi e al Comune.",
+  "codice_fiscale": "91178240353",
   "quota": "10 € per i privati, 30 € per le imprese, 50 € per le associazioni",
+  "facebook": "https://www.facebook.com/GenesioRighi/",
+  "facebook_nome": "Pagina Facebook",
+  "goatcounter": "",
+  "instagram": "https://www.instagram.com/prolocofabbrico",
   "telefono": "370 3518540"
 }
