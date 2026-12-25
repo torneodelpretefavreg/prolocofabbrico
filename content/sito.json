@@ -1,31 +1,25 @@
 {
-  "goatcounter": "",
-  "sede": "Via Piave 56/B, 42042 Fabbrico (RE)",
-  "telefono": "370 3518540",
-  "codice_fiscale": "91178240353",
-  "hero_titolo": "Fare qualcosa in più",
-  "instagram": "https://www.instagram.com/prolocofabbrico",
   "email": "prolocofabbrico@gmail.com",
   "menu": [
     {
-      "pagina": "eventi.html",
       "mostra": true,
-      "nome": "Eventi"
+      "nome": "Eventi",
+      "pagina": "eventi.html"
     },
     {
       "mostra": false,
-      "nome": "Foto",
-      "pagina": "foto-eventi.html"
+      "pagina": "foto-eventi.html",
+      "nome": "Foto"
     },
     {
       "pagina": "archivio.html",
-      "nome": "Notizie",
-      "mostra": true
+      "mostra": true,
+      "nome": "Notizie"
     },
     {
-      "pagina": "la-piazza.html",
       "nome": "La Piazza",
-      "mostra": true
+      "mostra": true,
+      "pagina": "la-piazza.html"
     },
     {
       "pagina": "storia.html",
@@ -33,30 +27,36 @@
       "nome": "Storia"
     },
     {
+      "pagina": "lotteria.html",
       "nome": "Lotteria",
-      "mostra": true,
-      "pagina": "lotteria.html"
-    },
-    {
-      "nome": "Chi siamo",
-      "pagina": "chi-siamo.html",
       "mostra": true
     },
     {
       "mostra": true,
-      "nome": "Contatti",
-      "pagina": "contatti.html"
+      "pagina": "chi-siamo.html",
+      "nome": "Chi siamo"
     },
     {
-      "pagina": "tesseramento.html",
+      "pagina": "contatti.html",
+      "mostra": true,
+      "nome": "Contatti"
+    },
+    {
       "nome": "Diventa socio",
+      "pagina": "tesseramento.html",
       "mostra": true
     }
   ],
-  "facebook": "https://www.facebook.com/GenesioRighi/",
+  "goatcounter": "",
   "quota": "10 € per i privati, 30 € per le imprese, 50 € per le associazioni",
-  "hero_testo": "Siamo i volontari che animano piazze e vie del paese tutto l’anno: da Idea Verde alla Magnalonga, fino alla Vigilia. Insieme alle associazioni, ai negozi e al Comune.",
-  "instagram_nome": "@prolocofabbrico",
+  "facebook_nome": "Pagina Facebook",
   "hero_titolo_colorato": "per Fabbrico.",
-  "facebook_nome": "Pagina Facebook"
+  "sede": "Via Piave 56/B, 42042 Fabbrico (RE)",
+  "instagram_nome": "@prolocofabbrico",
+  "telefono": "370 3518540",
+  "instagram": "https://www.instagram.com/prolocofabbrico",
+  "codice_fiscale": "91178240353",
+  "facebook": "https://www.facebook.com/GenesioRighi/",
+  "hero_titolo": "Fare qualcosa in più",
+  "hero_testo": "Siamo i volontari che animano piazze e vie del paese tutto l’anno: da Idea Verde alla Magnalonga, fino alla Vigilia. Insieme alle associazioni, ai negozi e al Comune."
 }
