@@ -8,6 +8,7 @@
     "Angelo Alberti",
     "Pierluigi Zaniboni"
   ],
+  "mandato": "Il Consiglio Direttivo resta in carica 3 anni: le prossime elezioni sono previste alla fine del 2029 (indicativamente a ottobre).",
   "cariche": [
     {
       "ruolo": "Presidente",
@@ -18,14 +19,13 @@
       "nome": "Riccardo Nicolini"
     },
     {
-      "ruolo": "Tesoriere",
-      "nome": "Virginio Bianchi"
+      "nome": "Virginio Bianchi",
+      "ruolo": "Tesoriere"
     },
     {
-      "ruolo": "Segretaria",
-      "nome": "Maria Grazia Folloni"
+      "nome": "Maria Grazia Folloni",
+      "ruolo": "Segretaria"
     }
   ],
-  "_proposta": "2026-12-11",
-  "mandato": "Il Consiglio Direttivo resta in carica 3 anni: le prossime elezioni sono previste alla fine del 2029 (indicativamente a ottobre)."
+  "_proposta": "2026-12-11"
 }

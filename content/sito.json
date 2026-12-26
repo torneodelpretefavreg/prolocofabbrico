@@ -1,62 +1,62 @@
 {
-  "hero_titolo_colorato": "per Fabbrico.",
-  "hero_titolo": "Fare qualcosa in più",
-  "sede": "Via Piave 56/B, 42042 Fabbrico (RE)",
-  "facebook_nome": "Pagina Facebook",
-  "email": "prolocofabbrico@gmail.com",
-  "instagram_nome": "@prolocofabbrico",
-  "goatcounter": "",
+  "instagram": "https://www.instagram.com/prolocofabbrico",
   "telefono": "370 3518540",
+  "hero_titolo": "Fare qualcosa in più",
+  "facebook_nome": "Pagina Facebook",
   "hero_testo": "Siamo i volontari che animano piazze e vie del paese tutto l’anno: da Idea Verde alla Magnalonga, fino alla Vigilia. Insieme alle associazioni, ai negozi e al Comune.",
-  "facebook": "https://www.facebook.com/GenesioRighi/",
+  "instagram_nome": "@prolocofabbrico",
+  "hero_titolo_colorato": "per Fabbrico.",
+  "sede": "Via Piave 56/B, 42042 Fabbrico (RE)",
   "codice_fiscale": "91178240353",
+  "facebook": "https://www.facebook.com/GenesioRighi/",
+  "quota": "10 € per i privati, 30 € per le imprese, 50 € per le associazioni",
+  "email": "prolocofabbrico@gmail.com",
   "menu": [
     {
-      "nome": "Eventi",
+      "mostra": true,
       "pagina": "eventi.html",
+      "nome": "Eventi"
+    },
+    {
+      "pagina": "foto-eventi.html",
+      "mostra": false,
+      "nome": "Foto"
+    },
+    {
+      "nome": "Notizie",
+      "pagina": "archivio.html",
       "mostra": true
     },
     {
-      "nome": "Foto",
-      "mostra": false,
-      "pagina": "foto-eventi.html"
+      "mostra": true,
+      "nome": "La Piazza",
+      "pagina": "la-piazza.html"
     },
     {
-      "mostra": true,
-      "nome": "Notizie",
-      "pagina": "archivio.html"
-    },
-    {
-      "mostra": true,
-      "pagina": "la-piazza.html",
-      "nome": "La Piazza"
-    },
-    {
-      "mostra": true,
       "pagina": "storia.html",
+      "mostra": true,
       "nome": "Storia"
     },
     {
       "pagina": "lotteria.html",
-      "nome": "Lotteria",
-      "mostra": true
+      "mostra": true,
+      "nome": "Lotteria"
     },
     {
-      "pagina": "chi-siamo.html",
       "mostra": true,
+      "pagina": "chi-siamo.html",
       "nome": "Chi siamo"
     },
     {
-      "pagina": "contatti.html",
+      "nome": "Contatti",
       "mostra": true,
-      "nome": "Contatti"
+      "pagina": "contatti.html"
     },
     {
+      "pagina": "tesseramento.html",
       "mostra": true,
-      "nome": "Diventa socio",
-      "pagina": "tesseramento.html"
+      "nome": "Diventa socio"
     }
   ],
-  "instagram": "https://www.instagram.com/prolocofabbrico",
-  "quota": "10 € per i privati, 30 € per le imprese, 50 € per le associazioni"
+  "goatcounter": ""
 }
