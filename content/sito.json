@@ -1,14 +1,15 @@
 {
-  "telefono": "370 3518540",
-  "instagram_nome": "@prolocofabbrico",
-  "instagram": "https://www.instagram.com/prolocofabbrico",
-  "facebook": "https://www.facebook.com/GenesioRighi/",
-  "goatcounter": "",
-  "facebook_nome": "Pagina Facebook",
   "hero_titolo_colorato": "per Fabbrico.",
-  "email": "prolocofabbrico@gmail.com",
-  "codice_fiscale": "91178240353",
+  "hero_titolo": "Fare qualcosa in più",
   "sede": "Via Piave 56/B, 42042 Fabbrico (RE)",
+  "facebook_nome": "Pagina Facebook",
+  "email": "prolocofabbrico@gmail.com",
+  "instagram_nome": "@prolocofabbrico",
+  "goatcounter": "",
+  "telefono": "370 3518540",
+  "hero_testo": "Siamo i volontari che animano piazze e vie del paese tutto l’anno: da Idea Verde alla Magnalonga, fino alla Vigilia. Insieme alle associazioni, ai negozi e al Comune.",
+  "facebook": "https://www.facebook.com/GenesioRighi/",
+  "codice_fiscale": "91178240353",
   "menu": [
     {
       "nome": "Eventi",
@@ -16,47 +17,46 @@
       "mostra": true
     },
     {
-      "pagina": "foto-eventi.html",
       "nome": "Foto",
-      "mostra": false
+      "mostra": false,
+      "pagina": "foto-eventi.html"
     },
     {
-      "nome": "Notizie",
       "mostra": true,
+      "nome": "Notizie",
       "pagina": "archivio.html"
     },
     {
-      "nome": "La Piazza",
+      "mostra": true,
       "pagina": "la-piazza.html",
-      "mostra": true
+      "nome": "La Piazza"
     },
     {
+      "mostra": true,
       "pagina": "storia.html",
-      "nome": "Storia",
-      "mostra": true
+      "nome": "Storia"
     },
     {
       "pagina": "lotteria.html",
-      "mostra": true,
-      "nome": "Lotteria"
+      "nome": "Lotteria",
+      "mostra": true
     },
     {
-      "nome": "Chi siamo",
+      "pagina": "chi-siamo.html",
       "mostra": true,
-      "pagina": "chi-siamo.html"
+      "nome": "Chi siamo"
     },
     {
-      "nome": "Contatti",
       "pagina": "contatti.html",
-      "mostra": true
+      "mostra": true,
+      "nome": "Contatti"
     },
     {
+      "mostra": true,
       "nome": "Diventa socio",
-      "pagina": "tesseramento.html",
-      "mostra": true
+      "pagina": "tesseramento.html"
     }
   ],
-  "hero_titolo": "Fare qualcosa in più",
-  "quota": "10 € per i privati, 30 € per le imprese, 50 € per le associazioni",
-  "hero_testo": "Siamo i volontari che animano piazze e vie del paese tutto l’anno: da Idea Verde alla Magnalonga, fino alla Vigilia. Insieme alle associazioni, ai negozi e al Comune."
+  "instagram": "https://www.instagram.com/prolocofabbrico",
+  "quota": "10 € per i privati, 30 € per le imprese, 50 € per le associazioni"
 }

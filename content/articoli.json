@@ -1,44 +1,44 @@
 {
   "articoli": [
     {
+      "file": "",
       "categoria": "Avvisi ai soci",
       "data": "2026-10-09",
-      "riassunto": "Avviso di convocazione dell’assemblea dei soci, con il documento in PDF.",
       "titolo": "Assemblea dei Soci",
-      "file": "",
-      "link": "https://prolocofabbrico.it/2026/10/09/291/"
+      "link": "https://prolocofabbrico.it/2026/10/09/291/",
+      "riassunto": "Avviso di convocazione dell’assemblea dei soci, con il documento in PDF."
     },
     {
-      "riassunto": "Pubblicati il rendiconto di cassa 2025 (Mod. D) e la griglia dei contributi pubblici ricevuti.",
-      "data": "2026-07-19",
       "categoria": "Trasparenza",
-      "file": "",
+      "data": "2026-07-19",
+      "link": "https://prolocofabbrico.it/2026/07/19/rendiconto-e-prospetto-contributi-pubblici-2025/",
       "titolo": "Rendiconto e prospetto contributi pubblici 2025",
-      "link": "https://prolocofabbrico.it/2026/07/19/rendiconto-e-prospetto-contributi-pubblici-2025/"
-    },
-    {
-      "data": "2026-04-04",
-      "riassunto": "Convocazione dell’assemblea ordinaria per l’approvazione del bilancio 2025.",
-      "titolo": "Assemblea ordinaria: approvazione del bilancio 2025",
-      "categoria": "Avvisi ai soci",
       "file": "",
-      "link": "https://prolocofabbrico.it/2026/04/04/convocazione-assemblea-ordinaria-dei-soci-per-lapprovazione-del-bilancio-2025/"
+      "riassunto": "Pubblicati il rendiconto di cassa 2025 (Mod. D) e la griglia dei contributi pubblici ricevuti."
     },
     {
-      "data": "2021-03-04",
+      "categoria": "Avvisi ai soci",
+      "titolo": "Assemblea ordinaria: approvazione del bilancio 2025",
+      "file": "",
+      "link": "https://prolocofabbrico.it/2026/04/04/convocazione-assemblea-ordinaria-dei-soci-per-lapprovazione-del-bilancio-2025/",
+      "data": "2026-04-04",
+      "riassunto": "Convocazione dell’assemblea ordinaria per l’approvazione del bilancio 2025."
+    },
+    {
+      "link": "https://prolocofabbrico.it/2021/03/04/8-marzo-giornata-internazionale-delle-donne/",
       "titolo": "8 Marzo: giornata internazionale delle donne",
       "categoria": "Notizie",
+      "data": "2021-03-04",
       "riassunto": "L’impegno delle associazioni di volontariato di Fabbrico contro la violenza sulle donne.",
-      "file": "",
-      "link": "https://prolocofabbrico.it/2021/03/04/8-marzo-giornata-internazionale-delle-donne/"
+      "file": ""
     },
     {
-      "link": "https://prolocofabbrico.it/2021/03/01/mostra-statica-sulla-memoria/",
-      "titolo": "Mostra statica sulla Memoria",
       "file": "",
       "categoria": "Eventi",
       "data": "2021-03-01",
-      "riassunto": "Con le altre associazioni e il Comune per la ricorrenza del 27 febbraio, nel segno della memoria come bene comune."
+      "riassunto": "Con le altre associazioni e il Comune per la ricorrenza del 27 febbraio, nel segno della memoria come bene comune.",
+      "titolo": "Mostra statica sulla Memoria",
+      "link": "https://prolocofabbrico.it/2021/03/01/mostra-statica-sulla-memoria/"
     }
   ]
 }
