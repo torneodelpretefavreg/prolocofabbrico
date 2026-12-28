@@ -1,17 +1,18 @@
 {
-  "facebook": "https://www.facebook.com/GenesioRighi/",
-  "facebook_nome": "Pagina Facebook",
-  "email": "prolocofabbrico@gmail.com",
+  "goatcounter": "",
   "hero_testo": "Siamo i volontari che animano piazze e vie del paese tutto l’anno: da Idea Verde alla Magnalonga, fino alla Vigilia. Insieme alle associazioni, ai negozi e al Comune.",
+  "email": "prolocofabbrico@gmail.com",
   "instagram": "https://www.instagram.com/prolocofabbrico",
-  "hero_titolo": "Fare qualcosa in più",
   "hero_titolo_colorato": "per Fabbrico.",
-  "codice_fiscale": "91178240353",
+  "facebook_nome": "Pagina Facebook",
+  "hero_titolo": "Fare qualcosa in più",
+  "facebook": "https://www.facebook.com/GenesioRighi/",
+  "telefono": "370 3518540",
   "menu": [
     {
+      "nome": "Eventi",
       "pagina": "eventi.html",
-      "mostra": true,
-      "nome": "Eventi"
+      "mostra": true
     },
     {
       "nome": "Foto",
@@ -19,44 +20,43 @@
       "mostra": false
     },
     {
-      "mostra": true,
+      "nome": "Notizie",
       "pagina": "archivio.html",
-      "nome": "Notizie"
+      "mostra": true
     },
     {
+      "nome": "La Piazza",
       "pagina": "la-piazza.html",
-      "mostra": true,
-      "nome": "La Piazza"
+      "mostra": true
     },
     {
-      "mostra": true,
       "nome": "Storia",
+      "mostra": true,
       "pagina": "storia.html"
     },
     {
       "pagina": "lotteria.html",
-      "nome": "Lotteria",
-      "mostra": true
-    },
-    {
-      "nome": "Chi siamo",
-      "pagina": "chi-siamo.html",
-      "mostra": true
-    },
-    {
-      "pagina": "contatti.html",
       "mostra": true,
-      "nome": "Contatti"
+      "nome": "Lotteria"
+    },
+    {
+      "pagina": "chi-siamo.html",
+      "mostra": true,
+      "nome": "Chi siamo"
+    },
+    {
+      "nome": "Contatti",
+      "mostra": true,
+      "pagina": "contatti.html"
     },
     {
       "pagina": "tesseramento.html",
-      "nome": "Diventa socio",
-      "mostra": true
+      "mostra": true,
+      "nome": "Diventa socio"
     }
   ],
-  "instagram_nome": "@prolocofabbrico",
-  "telefono": "370 3518540",
+  "quota": "10 € per i privati, 30 € per le imprese, 50 € per le associazioni",
   "sede": "Via Piave 56/B, 42042 Fabbrico (RE)",
-  "goatcounter": "",
-  "quota": "10 € per i privati, 30 € per le imprese, 50 € per le associazioni"
+  "codice_fiscale": "91178240353",
+  "instagram_nome": "@prolocofabbrico"
 }
