@@ -1,16 +1,19 @@
 {
-  "numeri_estratti": [],
+  "estrazione": "",
+  "premi_nota": "Estrazione del 12 aprile 2026: accanto a ogni premio c’è il numero vincente.",
+  "inizio_vendita": "",
+  "anno": "",
   "prezzo": "1 €",
   "premi": [
     {
+      "numero": "3717",
       "offerto_da": "Dino Fiorini",
-      "premio": "Quadro del pittore naïf Dino Fiorini",
-      "numero": "3717"
+      "premio": "Quadro del pittore naïf Dino Fiorini"
     },
     {
       "premio": "Buoni acquisto",
-      "offerto_da": "Conad Fabbrico",
-      "numero": "4221"
+      "numero": "4221",
+      "offerto_da": "Conad Fabbrico"
     },
     {
       "premio": "Buono teatro Pedrazzoli per la stagione teatrale 2026/27 + specialità dolci in barattolo",
@@ -18,9 +21,9 @@
       "offerto_da": "Noveteatro, Casa Olivari"
     },
     {
-      "offerto_da": "Computers Dreams, Bar Ricchi",
       "premio": "Stampante Canon multifunzione + buono per acquisto o consumazione al Bar Ricchi",
-      "numero": "4578"
+      "numero": "4578",
+      "offerto_da": "Computers Dreams, Bar Ricchi"
     },
     {
       "numero": "3285",
@@ -29,8 +32,8 @@
     },
     {
       "offerto_da": "Tecnogomma",
-      "premio": "Buono per un check-up completo gomme, equilibratura e convergenza",
-      "numero": "4589"
+      "numero": "4589",
+      "premio": "Buono per un check-up completo gomme, equilibratura e convergenza"
     },
     {
       "offerto_da": "Elettrosette snc, Acconciature Andrea",
@@ -39,22 +42,22 @@
     },
     {
       "numero": "2765",
-      "premio": "Buono acquisto gioielli + massaggio corpo di 30 minuti al centro benessere",
-      "offerto_da": "Jocabilab, Cinzia Terzi"
+      "offerto_da": "Jocabilab, Cinzia Terzi",
+      "premio": "Buono acquisto gioielli + massaggio corpo di 30 minuti al centro benessere"
     },
     {
       "offerto_da": "Az. Agricola Luca e Andrea, Libra Vitae, Latif & Sons",
-      "numero": "1181",
-      "premio": "Buono prodotti a km zero + buono sconto in oreficeria"
+      "premio": "Buono prodotti a km zero + buono sconto in oreficeria",
+      "numero": "1181"
     },
     {
-      "numero": "4583",
+      "premio": "Buono acquisto pianta o composizione floreale + una consumazione",
       "offerto_da": "Rossi per il Verde, Ristorante Johal",
-      "premio": "Buono acquisto pianta o composizione floreale + una consumazione"
+      "numero": "4583"
     },
     {
-      "offerto_da": "Cartoleria Spery, Gelateria K2",
       "numero": "3175",
+      "offerto_da": "Cartoleria Spery, Gelateria K2",
       "premio": "Beauty case + buono per 750 g di gelato"
     },
     {
@@ -68,24 +71,24 @@
       "numero": "3271"
     },
     {
-      "offerto_da": "Palestra Tonga, Everyday Market Ponte Vettigano",
       "premio": "Buono per un abbonamento di un mese in palestra + buono spesa",
+      "offerto_da": "Palestra Tonga, Everyday Market Ponte Vettigano",
       "numero": "1124"
     },
     {
       "numero": "3264",
-      "offerto_da": "Elettromeccanica Calzolari, Ottica Cantuti",
-      "premio": "Fornello portatile + buono sconto sulla montatura degli occhiali"
+      "premio": "Fornello portatile + buono sconto sulla montatura degli occhiali",
+      "offerto_da": "Elettromeccanica Calzolari, Ottica Cantuti"
     },
     {
-      "premio": "Buono per un diffusore + buono sconto",
       "numero": "2198",
-      "offerto_da": "Erboristeria Bellesia Roberta, Acconciature Al.Ma"
+      "offerto_da": "Erboristeria Bellesia Roberta, Acconciature Al.Ma",
+      "premio": "Buono per un diffusore + buono sconto"
     },
     {
+      "premio": "3 bottiglie Magnum + un salame",
       "offerto_da": "Cantine Riunite Campagnola, Antica Salumeria Preti",
-      "numero": "3794",
-      "premio": "3 bottiglie Magnum + un salame"
+      "numero": "3794"
     },
     {
       "numero": "3537",
@@ -98,19 +101,19 @@
       "premio": "Specialità salate in barattolo + buono per una messa in piega"
     },
     {
+      "premio": "Buono per prodotti + buono per acquisti da Niko Sport",
       "offerto_da": "Hair Studio di Alessia, Niko Sport",
-      "numero": "2089",
-      "premio": "Buono per prodotti + buono per acquisti da Niko Sport"
+      "numero": "2089"
     },
     {
-      "premio": "5 ingressi al Cinema Castello e 5 sacchetti di gnocco fritto + buono per acquisti da Niko Sport",
       "numero": "1717",
+      "premio": "5 ingressi al Cinema Castello e 5 sacchetti di gnocco fritto + buono per acquisti da Niko Sport",
       "offerto_da": "Oratorio, Niko Sport"
     },
     {
-      "premio": "5 ingressi al Cinema Castello e 5 sacchetti di gnocco fritto + buono per acquisti da Niko Sport",
+      "numero": "1234",
       "offerto_da": "Oratorio, Niko Sport",
-      "numero": "1234"
+      "premio": "5 ingressi al Cinema Castello e 5 sacchetti di gnocco fritto + buono per acquisti da Niko Sport"
     },
     {
       "premio": "Buono acquisto da Ortofrutta Da Ninetta + buono sconto sulla montatura degli occhiali",
@@ -119,8 +122,8 @@
     },
     {
       "premio": "Buono acquisto + candela profumata",
-      "numero": "2398",
-      "offerto_da": "Cooperativa Bettolino, Forno Caramia"
+      "offerto_da": "Cooperativa Bettolino, Forno Caramia",
+      "numero": "2398"
     },
     {
       "offerto_da": "Guidetti ferramenta e casalinghi",
@@ -129,18 +132,18 @@
     },
     {
       "offerto_da": "Le Specialità di Arianna, Gelateria K2",
-      "numero": "2623",
-      "premio": "Buono acquisto specialità gastronomiche + buono per 1 kg di gelato"
+      "premio": "Buono acquisto specialità gastronomiche + buono per 1 kg di gelato",
+      "numero": "2623"
     },
     {
       "offerto_da": "Anna, Gelateria K2",
-      "premio": "Buono per un maglione da uomo + buono per 500 g di gelato",
-      "numero": "2761"
+      "numero": "2761",
+      "premio": "Buono per un maglione da uomo + buono per 500 g di gelato"
     },
     {
-      "premio": "Buono acquisto specialità gastronomiche + completo in argento per il tè",
+      "offerto_da": "Le Specialità di Arianna, Spery",
       "numero": "2331",
-      "offerto_da": "Le Specialità di Arianna, Spery"
+      "premio": "Buono acquisto specialità gastronomiche + completo in argento per il tè"
     },
     {
       "numero": "4525",
@@ -148,15 +151,12 @@
       "premio": "Buono per 2 lavaggi auto + specialità dolci in barattolo"
     },
     {
-      "offerto_da": "Gruppo Podisti, Ottica Cantuti",
       "numero": "1135",
+      "offerto_da": "Gruppo Podisti, Ottica Cantuti",
       "premio": "Buono acquisto da Conad Fabbrico + buono sconto sulla montatura degli occhiali"
     }
   ],
-  "_proposta": "2026-12-23",
-  "premi_nota": "Estrazione del 12 aprile 2026: accanto a ogni premio c’è il numero vincente.",
-  "estrazione": "",
-  "anno": "",
+  "numeri_estratti": [],
   "premi_anno": "2026",
-  "inizio_vendita": ""
+  "_proposta": "2026-12-23"
 }
