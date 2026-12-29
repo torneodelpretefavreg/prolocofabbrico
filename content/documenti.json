@@ -2,13 +2,13 @@
   "documenti": [
     {
       "link": "documenti/rendiconto-di-cassa-2025.pdf",
-      "titolo": "Rendiconto di cassa 2025 (Mod. D)",
-      "file": ""
+      "file": "",
+      "titolo": "Rendiconto di cassa 2025 (Mod. D)"
     },
     {
+      "link": "documenti/griglia-contributi-pubblici-2025.pdf",
       "file": "",
-      "titolo": "Griglia contributi pubblici 2025",
-      "link": "documenti/griglia-contributi-pubblici-2025.pdf"
+      "titolo": "Griglia contributi pubblici 2025"
     },
     {
       "file": "",
@@ -16,14 +16,14 @@
       "link": "documenti/statuto-pro-loco-fabbrico-sintesi.pdf"
     },
     {
+      "titolo": "Modulo di adesione socio",
       "link": "documenti/modulo-adesione-socio.pdf",
-      "file": "",
-      "titolo": "Modulo di adesione socio"
+      "file": ""
     },
     {
+      "file": "",
       "link": "documenti/modulo-prestito-attrezzature.pdf",
-      "titolo": "Modulo di prestito attrezzature (per le associazioni)",
-      "file": ""
+      "titolo": "Modulo di prestito attrezzature (per le associazioni)"
     }
   ],
   "_proposta": "2026-12-16b"
