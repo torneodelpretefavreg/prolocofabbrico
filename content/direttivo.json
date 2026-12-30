@@ -1,20 +1,20 @@
 {
   "cariche": [
     {
-      "nome": "Davide Lodi",
-      "ruolo": "Presidente"
+      "ruolo": "Presidente",
+      "nome": "Davide Lodi"
     },
     {
-      "nome": "Riccardo Nicolini",
-      "ruolo": "Vicepresidente"
+      "ruolo": "Vicepresidente",
+      "nome": "Riccardo Nicolini"
     },
     {
       "ruolo": "Tesoriere",
       "nome": "Virginio Bianchi"
     },
     {
-      "nome": "Maria Grazia Folloni",
-      "ruolo": "Segretaria"
+      "ruolo": "Segretaria",
+      "nome": "Maria Grazia Folloni"
     }
   ],
   "consiglieri": [

@@ -1,15 +1,22 @@
 {
+  "premi_nota": "Estrazione del 12 aprile 2026: accanto a ogni premio c’è il numero vincente.",
   "estrazione": "",
+  "anno": "",
+  "premi_anno": "2026",
+  "_proposta": "2026-12-23",
+  "inizio_vendita": "",
+  "prezzo": "1 €",
+  "numeri_estratti": [],
   "premi": [
     {
-      "numero": "3717",
       "offerto_da": "Dino Fiorini",
+      "numero": "3717",
       "premio": "Quadro del pittore naïf Dino Fiorini"
     },
     {
-      "offerto_da": "Conad Fabbrico",
       "premio": "Buoni acquisto",
-      "numero": "4221"
+      "numero": "4221",
+      "offerto_da": "Conad Fabbrico"
     },
     {
       "offerto_da": "Noveteatro, Casa Olivari",
@@ -17,9 +24,9 @@
       "numero": "4564"
     },
     {
+      "offerto_da": "Computers Dreams, Bar Ricchi",
       "numero": "4578",
-      "premio": "Stampante Canon multifunzione + buono per acquisto o consumazione al Bar Ricchi",
-      "offerto_da": "Computers Dreams, Bar Ricchi"
+      "premio": "Stampante Canon multifunzione + buono per acquisto o consumazione al Bar Ricchi"
     },
     {
       "premio": "Cofanetto beauty box + buono sconto da 10 €",
@@ -32,8 +39,8 @@
       "numero": "4589"
     },
     {
-      "premio": "Aspirapolvere a traino Hoover + buono sconto per prodotti",
       "numero": "1569",
+      "premio": "Aspirapolvere a traino Hoover + buono sconto per prodotti",
       "offerto_da": "Elettrosette snc, Acconciature Andrea"
     },
     {
@@ -43,28 +50,28 @@
     },
     {
       "offerto_da": "Az. Agricola Luca e Andrea, Libra Vitae, Latif & Sons",
-      "numero": "1181",
-      "premio": "Buono prodotti a km zero + buono sconto in oreficeria"
+      "premio": "Buono prodotti a km zero + buono sconto in oreficeria",
+      "numero": "1181"
     },
     {
-      "numero": "4583",
       "offerto_da": "Rossi per il Verde, Ristorante Johal",
-      "premio": "Buono acquisto pianta o composizione floreale + una consumazione"
+      "premio": "Buono acquisto pianta o composizione floreale + una consumazione",
+      "numero": "4583"
     },
     {
+      "numero": "3175",
       "offerto_da": "Cartoleria Spery, Gelateria K2",
-      "premio": "Beauty case + buono per 750 g di gelato",
-      "numero": "3175"
+      "premio": "Beauty case + buono per 750 g di gelato"
     },
     {
-      "offerto_da": "Farmacia Fabbrico, Castellazzo",
       "premio": "Apparecchio per aerosol + buono acquisto",
+      "offerto_da": "Farmacia Fabbrico, Castellazzo",
       "numero": "2573"
     },
     {
-      "numero": "3271",
+      "premio": "Lampada Freedom bianca Melchioni + buono per acquisti da Niko Sport",
       "offerto_da": "Mecofer, Niko Sport",
-      "premio": "Lampada Freedom bianca Melchioni + buono per acquisti da Niko Sport"
+      "numero": "3271"
     },
     {
       "numero": "1124",
@@ -77,9 +84,9 @@
       "premio": "Fornello portatile + buono sconto sulla montatura degli occhiali"
     },
     {
-      "offerto_da": "Erboristeria Bellesia Roberta, Acconciature Al.Ma",
       "numero": "2198",
-      "premio": "Buono per un diffusore + buono sconto"
+      "premio": "Buono per un diffusore + buono sconto",
+      "offerto_da": "Erboristeria Bellesia Roberta, Acconciature Al.Ma"
     },
     {
       "offerto_da": "Cantine Riunite Campagnola, Antica Salumeria Preti",
@@ -92,44 +99,44 @@
       "offerto_da": "Circolo Tennis Fabbrico, Il Capriccio di Cristina"
     },
     {
-      "premio": "Specialità salate in barattolo + buono per una messa in piega",
       "numero": "3875",
+      "premio": "Specialità salate in barattolo + buono per una messa in piega",
       "offerto_da": "Casa Olivari, Acconciature Barbara"
     },
     {
-      "premio": "Buono per prodotti + buono per acquisti da Niko Sport",
+      "numero": "2089",
       "offerto_da": "Hair Studio di Alessia, Niko Sport",
-      "numero": "2089"
+      "premio": "Buono per prodotti + buono per acquisti da Niko Sport"
     },
     {
       "numero": "1717",
+      "offerto_da": "Oratorio, Niko Sport",
+      "premio": "5 ingressi al Cinema Castello e 5 sacchetti di gnocco fritto + buono per acquisti da Niko Sport"
+    },
+    {
+      "numero": "1234",
       "premio": "5 ingressi al Cinema Castello e 5 sacchetti di gnocco fritto + buono per acquisti da Niko Sport",
       "offerto_da": "Oratorio, Niko Sport"
     },
     {
-      "offerto_da": "Oratorio, Niko Sport",
-      "premio": "5 ingressi al Cinema Castello e 5 sacchetti di gnocco fritto + buono per acquisti da Niko Sport",
-      "numero": "1234"
-    },
-    {
-      "offerto_da": "Ortofrutta Da Ninetta, Ottica Cantuti",
+      "premio": "Buono acquisto da Ortofrutta Da Ninetta + buono sconto sulla montatura degli occhiali",
       "numero": "1781",
-      "premio": "Buono acquisto da Ortofrutta Da Ninetta + buono sconto sulla montatura degli occhiali"
+      "offerto_da": "Ortofrutta Da Ninetta, Ottica Cantuti"
     },
     {
+      "premio": "Buono acquisto + candela profumata",
       "offerto_da": "Cooperativa Bettolino, Forno Caramia",
-      "numero": "2398",
-      "premio": "Buono acquisto + candela profumata"
+      "numero": "2398"
     },
     {
-      "offerto_da": "Guidetti ferramenta e casalinghi",
       "premio": "Set di posate per 6 persone + 4 litri di pittura murale",
+      "offerto_da": "Guidetti ferramenta e casalinghi",
       "numero": "2663"
     },
     {
+      "premio": "Buono acquisto specialità gastronomiche + buono per 1 kg di gelato",
       "numero": "2623",
-      "offerto_da": "Le Specialità di Arianna, Gelateria K2",
-      "premio": "Buono acquisto specialità gastronomiche + buono per 1 kg di gelato"
+      "offerto_da": "Le Specialità di Arianna, Gelateria K2"
     },
     {
       "offerto_da": "Anna, Gelateria K2",
@@ -142,21 +149,14 @@
       "offerto_da": "Le Specialità di Arianna, Spery"
     },
     {
-      "premio": "Buono per 2 lavaggi auto + specialità dolci in barattolo",
       "offerto_da": "Autolavaggio Rapido, Casa Olivari",
+      "premio": "Buono per 2 lavaggi auto + specialità dolci in barattolo",
       "numero": "4525"
     },
     {
+      "premio": "Buono acquisto da Conad Fabbrico + buono sconto sulla montatura degli occhiali",
       "numero": "1135",
-      "offerto_da": "Gruppo Podisti, Ottica Cantuti",
-      "premio": "Buono acquisto da Conad Fabbrico + buono sconto sulla montatura degli occhiali"
+      "offerto_da": "Gruppo Podisti, Ottica Cantuti"
     }
-  ],
-  "anno": "",
-  "_proposta": "2026-12-23",
-  "premi_nota": "Estrazione del 12 aprile 2026: accanto a ogni premio c’è il numero vincente.",
-  "inizio_vendita": "",
-  "premi_anno": "2026",
-  "prezzo": "1 €",
-  "numeri_estratti": []
+  ]
 }
