@@ -1,14 +1,13 @@
 {
-  "_proposta": "2026-12-16b",
   "documenti": [
     {
+      "link": "documenti/rendiconto-di-cassa-2025.pdf",
       "titolo": "Rendiconto di cassa 2025 (Mod. D)",
-      "file": "",
-      "link": "documenti/rendiconto-di-cassa-2025.pdf"
+      "file": ""
     },
     {
-      "file": "",
       "titolo": "Griglia contributi pubblici 2025",
+      "file": "",
       "link": "documenti/griglia-contributi-pubblici-2025.pdf"
     },
     {
@@ -23,8 +22,9 @@
     },
     {
       "file": "",
-      "titolo": "Modulo di prestito attrezzature (per le associazioni)",
-      "link": "documenti/modulo-prestito-attrezzature.pdf"
+      "link": "documenti/modulo-prestito-attrezzature.pdf",
+      "titolo": "Modulo di prestito attrezzature (per le associazioni)"
     }
-  ]
+  ],
+  "_proposta": "2026-12-16b"
 }
