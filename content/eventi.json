@@ -1,32 +1,32 @@
 {
   "eventi": [
     {
-      "mese": "10–11 aprile",
-      "colore": "scuro",
-      "titolo": "Idea Verde",
       "testo": "La fiera florovivaistica nelle vie del centro, con la Lotteria a favore delle associazioni.",
-      "da_definire": false
+      "mese": "10–11 aprile",
+      "da_definire": false,
+      "titolo": "Idea Verde",
+      "colore": "scuro"
     },
     {
+      "da_definire": false,
       "testo": "Un giro in bicicletta per il paese, con tappe enogastronomiche lungo il percorso.",
+      "titolo": "Magnalonga",
       "colore": "bianco",
-      "mese": "Maggio (indicativo)",
-      "da_definire": false,
-      "titolo": "Magnalonga"
+      "mese": "Maggio (indicativo)"
     },
     {
-      "colore": "azzurro",
-      "testo": "Il festival di fine estate in paese.",
-      "da_definire": false,
       "mese": "Settembre",
-      "titolo": "Festival Fabbrico"
+      "da_definire": false,
+      "titolo": "Festival Fabbrico",
+      "colore": "azzurro",
+      "testo": "Il festival di fine estate in paese."
     },
     {
-      "da_definire": false,
-      "colore": "scuro",
+      "testo": "La festa della notte di Natale, per farsi gli auguri tutti insieme.",
       "titolo": "Vigilia di Natale",
-      "mese": "24 dicembre",
-      "testo": "La festa della notte di Natale, per farsi gli auguri tutti insieme."
+      "colore": "scuro",
+      "da_definire": false,
+      "mese": "24 dicembre"
     }
   ],
   "_proposta": "2026-12-15",

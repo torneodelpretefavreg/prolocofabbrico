@@ -1,16 +1,13 @@
 {
-  "email": "prolocofabbrico@gmail.com",
   "facebook": "https://www.facebook.com/GenesioRighi/",
-  "hero_testo": "Siamo i volontari che animano piazze e vie del paese tutto l’anno: da Idea Verde alla Magnalonga, fino alla Vigilia. Insieme alle associazioni, ai negozi e al Comune.",
-  "telefono": "370 3518540",
-  "sede": "Via Piave 56/B, 42042 Fabbrico (RE)",
   "instagram": "https://www.instagram.com/prolocofabbrico",
+  "email": "prolocofabbrico@gmail.com",
+  "codice_fiscale": "91178240353",
+  "instagram_nome": "@prolocofabbrico",
+  "sede": "Via Piave 56/B, 42042 Fabbrico (RE)",
   "facebook_nome": "Pagina Facebook",
   "hero_titolo": "Fare qualcosa in più",
   "quota": "10 € per i privati, 30 € per le imprese, 50 € per le associazioni",
-  "instagram_nome": "@prolocofabbrico",
-  "hero_titolo_colorato": "per Fabbrico.",
-  "codice_fiscale": "91178240353",
   "menu": [
     {
       "nome": "Eventi",
@@ -18,9 +15,9 @@
       "pagina": "eventi.html"
     },
     {
-      "mostra": false,
       "nome": "Foto",
-      "pagina": "foto-eventi.html"
+      "pagina": "foto-eventi.html",
+      "mostra": false
     },
     {
       "nome": "Notizie",
@@ -28,24 +25,24 @@
       "pagina": "archivio.html"
     },
     {
+      "nome": "La Piazza",
       "pagina": "la-piazza.html",
-      "mostra": true,
-      "nome": "La Piazza"
+      "mostra": true
     },
     {
-      "mostra": true,
       "nome": "Storia",
+      "mostra": true,
       "pagina": "storia.html"
     },
     {
-      "mostra": true,
       "nome": "Lotteria",
+      "mostra": true,
       "pagina": "lotteria.html"
     },
     {
-      "mostra": true,
       "nome": "Chi siamo",
-      "pagina": "chi-siamo.html"
+      "pagina": "chi-siamo.html",
+      "mostra": true
     },
     {
       "nome": "Contatti",
@@ -54,9 +51,12 @@
     },
     {
       "pagina": "tesseramento.html",
-      "mostra": true,
-      "nome": "Diventa socio"
+      "nome": "Diventa socio",
+      "mostra": true
     }
   ],
-  "goatcounter": ""
+  "telefono": "370 3518540",
+  "goatcounter": "",
+  "hero_titolo_colorato": "per Fabbrico.",
+  "hero_testo": "Siamo i volontari che animano piazze e vie del paese tutto l’anno: da Idea Verde alla Magnalonga, fino alla Vigilia. Insieme alle associazioni, ai negozi e al Comune."
 }
