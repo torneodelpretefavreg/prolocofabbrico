@@ -1,43 +1,43 @@
 {
-  "goatcounter": "",
-  "facebook": "https://www.facebook.com/GenesioRighi/",
-  "quota": "10 € per i privati, 30 € per le imprese, 50 € per le associazioni",
-  "sede": "Via Piave 56/B, 42042 Fabbrico (RE)",
   "facebook_nome": "Pagina Facebook",
-  "hero_testo": "Siamo i volontari che animano piazze e vie del paese tutto l’anno: da Idea Verde alla Magnalonga, fino alla Vigilia. Insieme alle associazioni, ai negozi e al Comune.",
-  "codice_fiscale": "91178240353",
   "instagram": "https://www.instagram.com/prolocofabbrico",
+  "goatcounter": "",
+  "quota": "10 € per i privati, 30 € per le imprese, 50 € per le associazioni",
+  "facebook": "https://www.facebook.com/GenesioRighi/",
+  "codice_fiscale": "91178240353",
+  "sede": "Via Piave 56/B, 42042 Fabbrico (RE)",
+  "hero_testo": "Siamo i volontari che animano piazze e vie del paese tutto l’anno: da Idea Verde alla Magnalonga, fino alla Vigilia. Insieme alle associazioni, ai negozi e al Comune.",
   "instagram_nome": "@prolocofabbrico",
   "menu": [
     {
-      "pagina": "eventi.html",
+      "mostra": true,
       "nome": "Eventi",
-      "mostra": true
+      "pagina": "eventi.html"
     },
     {
-      "pagina": "foto-eventi.html",
       "nome": "Foto",
-      "mostra": false
+      "mostra": false,
+      "pagina": "foto-eventi.html"
     },
     {
       "pagina": "archivio.html",
-      "nome": "Notizie",
+      "mostra": true,
+      "nome": "Notizie"
+    },
+    {
+      "nome": "La Piazza",
+      "pagina": "la-piazza.html",
       "mostra": true
     },
     {
-      "mostra": true,
-      "pagina": "la-piazza.html",
-      "nome": "La Piazza"
-    },
-    {
-      "mostra": true,
       "pagina": "storia.html",
-      "nome": "Storia"
+      "nome": "Storia",
+      "mostra": true
     },
     {
-      "nome": "Lotteria",
+      "pagina": "lotteria.html",
       "mostra": true,
-      "pagina": "lotteria.html"
+      "nome": "Lotteria"
     },
     {
       "mostra": true,
@@ -45,9 +45,9 @@
       "pagina": "chi-siamo.html"
     },
     {
-      "pagina": "contatti.html",
       "mostra": true,
-      "nome": "Contatti"
+      "nome": "Contatti",
+      "pagina": "contatti.html"
     },
     {
       "mostra": true,
@@ -55,8 +55,8 @@
       "pagina": "tesseramento.html"
     }
   ],
-  "hero_titolo_colorato": "per Fabbrico.",
-  "hero_titolo": "Fare qualcosa in più",
   "email": "prolocofabbrico@gmail.com",
+  "hero_titolo": "Fare qualcosa in più",
+  "hero_titolo_colorato": "per Fabbrico.",
   "telefono": "370 3518540"
 }
